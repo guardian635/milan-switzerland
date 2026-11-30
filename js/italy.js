@@ -5,12 +5,12 @@
   const $$ = (s, r = document) => Array.from(r.querySelectorAll(s));
   const WEEK = ["日", "一", "二", "三", "四", "五", "六"];
   const CITY = { 台北: "fly", 台北方向: "fly", 羅馬: "rome", 龐貝: "rome", 佛羅倫斯: "florence", 威尼斯: "venice", 米蘭: "milan" };
-  const SHORT = ["起飛", "落地", "梵蒂岡", "競技場", "龐貝", "到佛羅倫斯", "烏菲茲", "留城／斜塔", "大衛", "到威尼斯", "總督宮", "Murano", "到米蘭", "最後的晚餐", "Outlet", "回程"];
+  const SHORT = ["起飛", "落地", "梵蒂岡", "競技場", "龐貝", "到佛羅倫斯", "烏菲茲", "留城／斜塔", "大衛", "到威尼斯", "總督宮", "到米蘭", "最後的晚餐", "Outlet", "金四角", "回程"];
   const GROUPS = [
     { key: "rome", name: "羅馬", days: [2, 3, 4, 5] },
     { key: "florence", name: "佛羅倫斯", days: [6, 7, 8, 9] },
-    { key: "venice", name: "威尼斯", days: [10, 11, 12] },
-    { key: "milan", name: "米蘭", days: [13, 14, 15] },
+    { key: "venice", name: "威尼斯", days: [10, 11] },
+    { key: "milan", name: "米蘭", days: [12, 13, 14, 15] },
   ];
   const VIEWS = ["overview", "days", "book", "stay", "move", "budget", "pack"];
   const ALIAS = {
@@ -63,7 +63,7 @@
   function renderStats() {
     $("#stats").innerHTML = [
       ["16", "天", "2/6 夜航到 2/21 起飛"],
-      ["14", "晚", "羅馬 4、佛羅倫斯 4、威尼斯 3、米蘭 3"],
+      ["14", "晚", "羅馬 4、佛羅倫斯 4、威尼斯 2、米蘭 4"],
       ["5", "段火車", "全部 Frecciarossa 對號"],
       ["4", "人", "三大一小，兩顆大箱"],
     ].map(([n, u, d]) => `<div><dt>${d}</dt><dd><b>${n}</b>${u}</dd></div>`).join("");
