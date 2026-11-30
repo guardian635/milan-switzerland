@@ -3,287 +3,269 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>J人行程表｜台北 → 羅馬進（龐貝）→ 佛羅倫斯 → 威尼斯 → 米蘭購物飛回</title>
-  <meta name="description" content="J 人專用義大利 16 日：2027/2/6 華航進羅馬，羅馬 4 晚含龐貝，佛羅倫斯 4 晚，最後三晚米蘭金四角＋Serravalle，2/21 長榮飛回。" />
+  <meta name="color-scheme" content="light dark" />
+  <title>J人行程表｜義大利 16 日：羅馬進、米蘭出</title>
+  <meta name="description" content="2027/2/6 華航進羅馬，羅馬 4 晚含龐貝，佛羅倫斯 4 晚，威尼斯 3 晚，最後三晚米蘭金四角＋Serravalle，2/21 長榮飛回。三大一小。" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&family=Noto+Sans+TC:wght@400;500;600;700&family=Noto+Serif+TC:wght@600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="css/style.css" />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&family=Noto+Sans+TC:wght@400;500;700&family=Noto+Serif+TC:wght@600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/italy.css" />
+  <script>document.documentElement.classList.add("js");</script>
 </head>
 <body>
   <a class="skip" href="#days">跳到每日行程</a>
 
-  <header class="topbar">
-    <div class="brand">
-      <span class="mark">J</span>
-      <div>
-        <p class="eyebrow">16-DAY DOSSIER · 2027.02.06 · CET 冬天時區</p>
-        <h1>羅馬進，最後才米蘭購物飛回</h1>
+  <header class="head" id="head">
+    <div class="bar">
+      <a class="mark" href="#overview" aria-label="回總覽">J</a>
+      <div class="bar-title">
+        <strong>義大利 16 日</strong>
+        <span id="bar-status">2027.02.06 – 02.21</span>
       </div>
-    </div>
-    <nav class="topnav">
       <div class="trip-switch" aria-label="行程切換">
         <a href="index.html">瑞士 1/30</a>
-        <a class="on" href="italy.html">義大利 2/6</a>
+        <a class="on" href="italy.html" aria-current="page">義大利 2/6</a>
       </div>
-      <a href="#tickets">艙等／早鳥</a>
-      <a href="#hotels">住宿／必住</a>
-      <a href="#nights">晚上</a>
-      <a href="#shop">逛街／Outlet</a>
+    </div>
+    <nav class="tabs" id="tabs" aria-label="分頁">
+      <a href="#overview">總覽</a>
+      <a href="#days">每日</a>
+      <a href="#book">待訂<b id="tab-count"></b></a>
+      <a href="#stay">住宿</a>
+      <a href="#move">交通</a>
       <a href="#budget">預算</a>
+      <a href="#pack">清單</a>
     </nav>
   </header>
 
-  <section class="hero">
-    <figure class="hero-media">
-      <img id="hero-img" src="photos/italy/milan-montenapoleone.jpg" alt="米蘭 Via Montenapoleone" />
-      <figcaption>真實照片來源：Wikimedia Commons</figcaption>
-    </figure>
-    <div class="hero-copy">
-      <p class="kicker">2027.02.06 出發 · 放棄嘉年華 · 最後才米蘭購物 · 華航進／長榮出</p>
-      <h2>給把時間寫進行事曆的人。</h2>
-      <p class="lede">開腳：<strong>2/6 華航飛羅馬</strong>（你查商務 121,636）、<strong>2/21 長榮從米蘭飛回</strong>（約 1,940 €）。由南往北：羅馬 4 晚（含龐貝當日來回）→佛羅倫斯 4 晚→威尼斯→<strong>最後三晚米蘭逛街</strong>。Serravalle 袋子隔天托運，不用拖兩週。</p>
-      <div class="hero-controls">
-        <label>
-          第 1 天出發日（已固定）
-          <input type="date" id="start-date" value="2027-02-06" readonly />
-        </label>
-        <p class="hint">去程 2/6 TPE→FCO（先確認週六華航直飛）。回程 2/21 BR96 MXP 約 11:00→TPE 次日清晨，每天有。CET＝台灣 −7。</p>
+  <main>
+    <!-- ───────── 總覽 ───────── -->
+    <section class="view" id="overview">
+      <div class="hero">
+        <img id="hero-img" src="photos/italy/rome-colosseum.jpg" alt="羅馬競技場" />
+        <div class="hero-text">
+          <p class="chip" id="hero-chip">2027.02.06 出發</p>
+          <h1>羅馬進，米蘭出。<br />購物放最後。</h1>
+          <p>2/6（六）華航飛羅馬，2/21（日）長榮從米蘭回。由南往北，三大一小，全程火車加計程車。</p>
+        </div>
+        <p class="hero-cap" id="hero-cap">羅馬競技場　·　Wikimedia Commons</p>
       </div>
-      <dl class="stats" id="stats"></dl>
-    </div>
-  </section>
 
-  <section class="season" id="season">
-    <h2>2/6 出發，你會看到什麼</h2>
-    <p class="lede">答案：<strong>冬天城市，購物放最後</strong>。人數是三大一小。羅馬四晚：梵蒂岡、競技場、龐貝（不進拿坡里）。佛羅倫斯四晚：烏菲茲、可選的斜塔外觀、大衛。米蘭金四角與 Serravalle 放回家前兩天。</p>
-    <div class="season-grid" id="season-grid"></div>
-  </section>
+      <div class="wrap">
+        <dl class="stats" id="stats"></dl>
 
-  <section class="route" id="route">
-    <h2>路線一覽</h2>
-    <ol class="route-line" id="route-line"></ol>
-    <svg class="route-svg" viewBox="0 0 900 220" role="img" aria-label="台北進羅馬，龐貝當日來回，佛羅倫斯、威尼斯、米蘭購物飛回">
-      <defs>
-        <linearGradient id="track" x1="0" x2="1">
-          <stop offset="0" stop-color="#c45c26" />
-          <stop offset="0.4" stop-color="#1a1f2e" />
-          <stop offset="1" stop-color="#8a3b2a" />
-        </linearGradient>
-      </defs>
-      <path d="M40 150 C 140 50, 240 40, 330 100 S 470 200, 560 120 S 700 40, 860 80" fill="none" stroke="url(#track)" stroke-width="4" />
-      <g font-family="Noto Sans TC, sans-serif" font-size="13" fill="#1a1f2e">
-        <circle cx="40" cy="150" r="7" fill="#c45c26" /><text x="40" y="178" text-anchor="middle">台北 TPE</text>
-        <circle cx="330" cy="100" r="7" fill="#8a3b2a" /><text x="330" y="82" text-anchor="middle">羅馬 FCO</text>
-        <circle cx="500" cy="168" r="7" fill="#8a3b2a" /><text x="500" y="198" text-anchor="middle">佛羅倫斯</text>
-        <circle cx="640" cy="95" r="7" fill="#8a3b2a" /><text x="640" y="78" text-anchor="middle">威尼斯</text>
-        <circle cx="780" cy="55" r="7" fill="#1a1f2e" /><text x="780" y="38" text-anchor="middle">米蘭購物</text>
-        <circle cx="860" cy="80" r="7" fill="#c45c26" /><text x="860" y="108" text-anchor="middle">MXP 飛回</text>
-      </g>
-    </svg>
-  </section>
+        <div class="split">
+          <section class="panel">
+            <header class="panel-head">
+              <h2>現在要做的</h2>
+              <a href="#book">全部待訂 →</a>
+            </header>
+            <ul class="now-list" id="now-list"></ul>
+          </section>
 
-  <section class="verdict" id="verdict">
-    <div class="verdict-card">
-      <p class="kicker">J 人交通裁決</p>
-      <h2>不自己開車。城裡叫計程車。</h2>
-      <p>各城有 <strong>ZTL</strong>，威尼斯沒車，全程不租自駕車。城際仍坐 <strong>Freccia</strong>。三大一小加兩顆箱，城內預設 <strong>一台白色計程車</strong>（Free Now／itTaxi）。義大利<strong>沒有便宜 UberX</strong>。</p>
-      <ul class="verdict-list">
-        <li><span>抵達日</span>FCO → Leonardo Express → Termini，出站一台計程車。2/7 週日梵蒂岡休，當恢復日。</li>
-        <li><span>羅馬四晚</span>2/8 梵蒂岡、2/9 競技場、2/10 只去龐貝。拿坡里車站轉車，市區不進。</li>
-        <li><span>北上</span>2/11 羅馬→佛羅倫斯、2/15 佛羅倫斯→威尼斯、2/18 威尼斯→米蘭。2/13 預設留城；天氣好再臨時去斜塔外觀。威尼斯進出帶箱：碼頭現場叫水上計程車。</li>
-        <li><span>購物與起飛</span>2/19 金四角、2/20 Serravalle、2/21 06:50 一台計程車或 Free Now 去 MXP T1。先 Otello 退稅再報到。冬令 BR96 目前 11:00。</li>
-        <li><span>Uber？</span>羅馬／米蘭有 Uber，多半是 Black／Van，比白計程車貴。佛羅倫斯幾乎只有 Black。拿坡里用車站排班或 Free Now。先裝 <strong>Free Now</strong> 和 <strong>itTaxi</strong>。</li>
-      </ul>
-    </div>
-    <aside class="compare">
-      <h3>轉場時間對照</h3>
-      <table>
-        <thead>
-          <tr><th>路段</th><th>火車／大眾運輸</th><th>計程車（不自己開）</th></tr>
-        </thead>
-        <tbody id="compare-body"></tbody>
-      </table>
-      <p class="fine">第三欄是計程車，不是自駕、也不是預包 van。各城有 ZTL。火車以 Trenitalia／Italo App 為準。</p>
-    </aside>
-  </section>
+          <section class="panel">
+            <header class="panel-head">
+              <h2>路線</h2>
+              <span class="muted">14 晚，換 4 次住宿</span>
+            </header>
+            <div class="nightbar" id="nightbar" aria-hidden="true"></div>
+            <ol class="stops" id="stops"></ol>
+          </section>
+        </div>
 
-  <nav class="day-rail" id="day-rail" aria-label="16 日快速跳轉"></nav>
+        <section class="block">
+          <header class="block-head">
+            <h2>16 天一眼看完</h2>
+            <p class="muted">點任何一天看時刻表。</p>
+          </header>
+          <div class="cal" id="cal"></div>
+        </section>
 
-  <section class="days" id="days">
-    <div class="days-head">
-      <h2>16 日時間表</h2>
-      <p>點開每一天看景點照片、時刻、租車裁決、飯店抵達。白天館約 16:30–18:00 關；晚上 18:00–21:30 夜走。D1 桃園夜航，地面 14 晚。<strong>購物在最後三晚米蘭</strong>。</p>
-    </div>
-    <div id="day-list"></div>
-  </section>
+        <section class="block">
+          <header class="block-head">
+            <h2>行前要先確認的事</h2>
+            <p class="muted">會動到整趟安排的放前面。</p>
+          </header>
+          <div class="risks" id="risks"></div>
+        </section>
 
-  <section class="tickets" id="tickets">
-    <h2>必須提前買票 · 有高級艙的會標出來</h2>
-    <p>機票：<strong>華航 2/6 去羅馬商務 ＋ 長榮 2/21 米蘭回商務</strong>。先確認 2/6 週六是直飛。住宿現在訂羅馬 2/7–11（4 晚）、佛羅倫斯 2/11–15（4 晚）、威尼斯 2/15–18、米蘭 2/18–21。梵蒂岡鎖定 2/8 週一。龐貝訂 2/10。烏菲茲 2/12。《最後的晚餐》放票日當天搶，搶不到立刻改含票導覽。</p>
-    <div class="ticket-grid" id="ticket-list"></div>
-  </section>
+        <section class="block">
+          <header class="block-head">
+            <h2>這趟的原則</h2>
+          </header>
+          <div class="cards" id="season-grid"></div>
+        </section>
 
-  <section class="hotels" id="hotels">
-    <h2>住宿：包棟分擔 vs 飯店三間 vs 必住</h2>
-    <p>人數是 <strong>3 大 1 小</strong>。兩間雙人房就住得下，整套兩房仍方便做早餐。不必再找三房六人的公寓。</p>
-    <p><strong>按鈕會用入住日、3 成人 1 小孩（搜尋先用 8 歲）打開 Booking 整套房或 Airbnb。</strong> 小孩不是 8 歲就跟我說，連結要改。羅馬住 metro A／Termini。米蘭最後三晚住杜奧莫，2/21 一台計程車去 MXP。</p>
-    <p>冬天老公寓仍要問：<strong>熱水是瞬熱還是儲水桶</strong>（四人連洗，50 升會冷）、<strong>暖氣每天開幾小時</strong>、<strong>電梯是否先走半層</strong>。威尼斯問最近碼頭。</p>
-    <p class="fine">房價是 2 房／4 人的冬季參考，比舊的 3 房六人報價低一截，仍不是即時報價。匯率 EUR 1＝NT$36（2026-08-24）。</p>
-    <div id="hotel-list"></div>
-  </section>
+        <section class="block">
+          <header class="block-head">
+            <h2>購物節奏</h2>
+            <p class="muted">前面只買小的，大買留最後兩天。</p>
+          </header>
+          <ol class="shop" id="shop"></ol>
+        </section>
+      </div>
+    </section>
 
-  <section class="tickets" id="nights">
-    <h2>晚上不是空白：16:30 只是館關門</h2>
-    <p>二月日落約 17:30–17:45。烏菲茲、梵蒂岡、競技場這時候關，所以白天表會停在下午——那是<strong>室內行程結束</strong>，不是一天結束。義大利城裡晚上才開始：燈光、spritz、19:30 開廚。家庭預設 <strong>21:00–21:30 回公寓</strong>，不是 16:30。2/10 龐貝當天提早睡。</p>
-    <div class="season-grid">
-      <article class="season-card">
-        <p class="tag">每天預設三段</p>
-        <h3>18:00　aperitivo</h3>
-        <p>Spritz 或氣泡水＋小食。米蘭 Navigli／金四角、威尼斯 Cannaregio、佛羅倫斯 Santo Spirito、羅馬 Trastevere。</p>
-      </article>
-      <article class="season-card">
-        <p class="tag">19:30–21:00</p>
-        <h3>晚餐（義大利人這個點才開）</h3>
-        <p>走到吃到。不用追情人節套餐，也不用每晚訂位。小孩累就回公寓附近吃。</p>
-      </article>
-      <article class="season-card">
-        <p class="tag">21:00–21:30</p>
-        <h3>燈光夜走，然後回</h3>
-        <p>米蘭杜奧莫夜燈、威尼斯河岸、佛羅倫斯舊橋、羅馬競技場外牆／特雷維。免費。隔天有 8 點館，不要再加第二個夜區。</p>
-      </article>
-      <article class="season-card">
-        <p class="tag">晚上不要排</p>
-        <h3>博物館、Boboli、屋頂、Outlet</h3>
-        <p>這些會關。夜店、€800 舞會、22:00 才開的餐廳不排。</p>
-      </article>
-    </div>
-  </section>
+    <!-- ───────── 每日 ───────── -->
+    <section class="view" id="days">
+      <nav class="strip" id="strip" aria-label="16 日快速跳轉"></nav>
+      <div class="wrap">
+        <header class="view-head">
+          <div>
+            <h2>每日時刻表</h2>
+            <p class="muted">白天的館 16:30–18:00 關，那是室內行程結束，不是一天結束。</p>
+          </div>
+          <button type="button" class="btn ghost" id="toggle-all">全部展開</button>
+        </header>
 
-  <section class="tickets" id="shop">
-    <h2>逛街與 Outlet：每天有走走，Outlet 要整天</h2>
-    <p>大買放最後：2/19 金四角進店、2/20 Serravalle，2/21 托運。前面羅馬／佛羅倫斯只買小的、吃的、工坊小件。</p>
-    <div class="season-grid">
-      <article class="season-card">
-        <p class="tag">2/9 羅馬</p>
-        <h3>競技場後 Monti 短走</h3>
-        <p>2/10 去龐貝，不逛街。旗艦櫥窗留米蘭。</p>
-      </article>
-      <article class="season-card">
-        <p class="tag">2/13 佛羅倫斯</p>
-        <h3>留城，或斜塔外觀</h3>
-        <p>預設工坊慢慢走。出太陽再當天買火車票去斜塔，只拍照，不爬、不先訂票。</p>
-      </article>
-      <article class="season-card">
-        <p class="tag">2/16 威尼斯</p>
-        <h3>Mercerie → 里亞托</h3>
-        <p>嘉年華已過。面具工坊可以進。仍不要大包。</p>
-      </article>
-      <article class="season-card">
-        <p class="tag">2/18 傍晚米蘭</p>
-        <h3>迴廊＋Montenapoleone 櫥窗</h3>
-        <p>轉場日只看窗、記店。</p>
-      </article>
-      <article class="season-card">
-        <p class="tag">2/19 米蘭</p>
-        <h3>金四角進店</h3>
-        <p>最後的晚餐＋屋頂之後進店。平價走 Corso Buenos Aires。</p>
-      </article>
-      <article class="season-card">
-        <p class="tag">2/20 週六</p>
-        <h3>Serravalle Outlet</h3>
-        <p>週六人多，但袋子隔天托運。接駁 9:00，回程寫死。現場退稅。</p>
-      </article>
-    </div>
-  </section>
+        <ol class="rhythm">
+          <li><time>18:00</time><b>aperitivo</b><span>Spritz 或氣泡水配小食</span></li>
+          <li><time>19:30</time><b>晚餐</b><span>走到吃到，不用每晚訂位</span></li>
+          <li><time>21:00</time><b>夜走，回公寓</b><span>隔天有 8 點館就不加第二段</span></li>
+        </ol>
 
-  <section class="luggage" id="luggage">
-    <h2>冬天行李：義大利沒有瑞士那種後天取件</h2>
-    <p>三大一小、換 <strong>4 次住宿</strong>。前面只拖衣服箱；<strong>Serravalle 放最後一天</strong>，隔天托運。</p>
+        <div id="day-list"></div>
+      </div>
+    </section>
 
-    <div class="season-grid">
-      <article class="season-card">
-        <p class="tag">先減箱</p>
-        <h3>最多 2 顆大箱</h3>
-        <p>兩顆中大型箱＋每人一個背包。一台計程車裝得下。威尼斯石橋仍不好拖，進出用水上計程車。</p>
-      </article>
-      <article class="season-card">
-        <p class="tag">最痛的兩天</p>
-        <h3>2/15 進威尼斯、2/18 出威尼斯</h3>
-        <p>這兩天大箱在碼頭現場叫<strong>水上計程車</strong>（威尼斯的計程車），不要擠 vaporetto。訂房硬條件：最近碼頭步行 5 分、盡量有電梯且不要先走半層。</p>
-      </article>
-      <article class="season-card">
-        <p class="tag">火車行李架</p>
-        <h3>Freccia 有架，仍要自己搬</h3>
-        <p>Standard 車廂兩端有行李區。四人對號盡量同一車。不要指望列車員搬。出站叫一台計程車，不要石板路拖 25 分。</p>
-      </article>
-      <article class="season-card">
-        <p class="tag">Outlet 翌日早飛</p>
-        <h3>2/20 買的東西當晚進託運</h3>
-        <p>Serravalle 做市區退稅。2/21 MXP 海關 Otello 還要感應，否則款會被扣回。只拖箱子上車。</p>
-      </article>
-    </div>
+    <!-- ───────── 待訂 ───────── -->
+    <section class="view" id="book">
+      <div class="wrap">
+        <header class="view-head">
+          <div>
+            <h2>要訂的東西</h2>
+            <p class="muted">按可以動手的日期排。訂好就打勾，會記在這台瀏覽器。</p>
+          </div>
+          <div class="progress" id="book-progress"></div>
+        </header>
+        <div id="task-list"></div>
+      </div>
+    </section>
 
-    <h3 class="subhead">這趟建議怎麼搬</h3>
-    <div class="budget-table-wrap">
-      <table class="budget-table">
-        <thead>
-          <tr><th>日</th><th>路段</th><th>大箱怎麼辦</th></tr>
-        </thead>
-        <tbody>
-          <tr><td>2/7</td><td>FCO → 羅馬公寓</td><td>Leonardo Express 到 Termini，出站一台計程車。</td></tr>
-          <tr><td>2/10</td><td>龐貝當日來回</td><td>大箱留羅馬。車站轉車去遺址，不進拿坡里。下午回羅馬。</td></tr>
-          <tr><td>2/11</td><td>羅馬 → 佛羅倫斯</td><td>跟人走 Freccia。SMN 出站一台計程車。</td></tr>
-          <tr><td>2/15</td><td>佛羅倫斯 → 威尼斯</td><td>跟人上車。S. Lucia 碼頭現場叫水上計程車。</td></tr>
-          <tr><td>2/18</td><td>威尼斯 → 米蘭</td><td>碼頭叫水上計程車去車站，Freccia 到 Centrale，再一台計程車去杜奧莫。</td></tr>
-          <tr><td>2/20</td><td>Serravalle</td><td>大箱留公寓。袋當晚塞進託運。</td></tr>
-          <tr class="hi"><td><strong>2/21</strong></td><td><strong>杜奧莫 → MXP T1</strong></td><td>06:50 一台計程車或 Free Now。先 Otello 退稅再報到。</td></tr>
-        </tbody>
-      </table>
-    </div>
-    <p class="fine">義大利段沒有瑞士 SBB 行李寄送。真的搬不動再找 Carryon／Luggage Forward 這類私人服務，出發前核對取件日——短住不要寄「後天到」。</p>
-  </section>
+    <!-- ───────── 住宿 ───────── -->
+    <section class="view" id="stay">
+      <div class="wrap">
+        <header class="view-head">
+          <div>
+            <h2>住宿四段</h2>
+            <p class="muted">三大一小，兩房整套就夠。按鈕會帶入住日和人數（小孩先用 8 歲）打開搜尋。</p>
+          </div>
+        </header>
 
-  <section class="budget" id="budget">
-    <h2>預算估算：全部普通 vs 全部最高等</h2>
-    <p>以 <strong>3 成人＋1 小孩</strong> 計算。商務開腳用你查的單價：去程羅馬 121,636＋回程米蘭約 1,940 €，小孩先按 75%。不含 Outlet 購物。</p>
-    <div class="budget-summary" id="budget-summary"></div>
-    <div class="budget-table-wrap">
-      <table class="budget-table">
-        <thead>
-          <tr>
-            <th>類</th>
-            <th>項目</th>
-            <th>普通</th>
-            <th>全部最高等</th>
-          </tr>
-        </thead>
-        <tbody id="budget-body"></tbody>
-        <tfoot id="budget-foot"></tfoot>
-      </table>
-    </div>
-    <p class="fine">這不是報價單。機票以長榮官網為準；房價以你點進 Booking 當下為準。嘉年華威尼斯與春節機票波動可以到 ±30%。</p>
-  </section>
+        <section class="panel ask">
+          <h3>冬天老公寓，訂之前問這四件</h3>
+          <ul>
+            <li><b>熱水</b>瞬熱還是儲水桶。四人連洗，50 升會冷，80 升勉強。</li>
+            <li><b>暖氣</b>每天開幾小時、能不能自己調。</li>
+            <li><b>電梯</b>有沒有，是否要先走半層。</li>
+            <li><b>位置</b>羅馬近 metro A 或 Termini；威尼斯離最近碼頭 5 分內；米蘭近杜奧莫。</li>
+          </ul>
+        </section>
 
-  <section class="bookings" id="bookings">
-    <h2>出發前時間軸</h2>
-    <ol id="booking-list"></ol>
-  </section>
+        <div id="hotel-list"></div>
+        <p class="fine">房價是 2 房／4 人的冬季參考，不是即時報價。城市稅入住時另收。匯率 EUR 1＝NT$36（2026-08-24）。</p>
+      </div>
+    </section>
 
-  <section class="checklist" id="checklist">
-    <h2>J 人出發清單</h2>
-    <p>勾選會存在這台瀏覽器（與瑞士頁分開）。沒勾完就不要出門。</p>
-    <div class="check-grid" id="check-grid"></div>
-  </section>
+    <!-- ───────── 交通 ───────── -->
+    <section class="view" id="move">
+      <div class="wrap">
+        <header class="view-head">
+          <div>
+            <h2>交通與行李</h2>
+            <p class="muted">不自己開車。城際坐 Freccia，城內一台白色計程車，威尼斯坐船。</p>
+          </div>
+        </header>
 
-  <section class="credits" id="credits">
-    <h2>照片來源</h2>
-    <p>景點圖為真實攝影，不是 AI。多數來自 Wikimedia Commons；Via Montenapoleone 為你指定的街道實拍。完整出處見下方。</p>
-    <ul id="credit-list"></ul>
-  </section>
+        <div class="cards three">
+          <article class="card">
+            <p class="tag">為什麼不開車</p>
+            <h3>每個老城都有 ZTL</h3>
+            <p>禁行區拍到就罰，威尼斯根本沒車。火車比開車快，也不用找停車位。</p>
+          </article>
+          <article class="card">
+            <p class="tag">城內</p>
+            <h3>Free Now 叫白色計程車</h3>
+            <p>義大利沒有便宜 UberX。羅馬、米蘭的 Uber 多半是 Black，佛羅倫斯幾乎只有 Black。四人加兩顆箱一台車。</p>
+          </article>
+          <article class="card">
+            <p class="tag">行李</p>
+            <h3>最多兩顆大箱</h3>
+            <p>每人再一個背包。Freccia 車廂兩端有行李區，要自己搬。義大利沒有瑞士那種行李寄送。</p>
+          </article>
+        </div>
 
-  <footer class="site-foot">
-    <p>時刻為規劃用。去程華航 2/6 TPE→FCO（先確認週六直飛）。回程長榮 BR96 2/21 MXP→TPE，每天有。這頁與瑞士 1/30 行程互相獨立。</p>
+        <section class="block">
+          <header class="block-head"><h2>每一段怎麼走</h2></header>
+          <div class="legs" id="legs"></div>
+        </section>
+
+        <section class="block">
+          <header class="block-head">
+            <h2>大箱跟著誰走</h2>
+            <p class="muted">最麻煩的是 2/15 進威尼斯、2/18 出威尼斯，兩天都叫水上計程車。</p>
+          </header>
+          <div class="table-wrap">
+            <table class="table">
+              <thead><tr><th>日</th><th>路段</th><th>大箱怎麼辦</th></tr></thead>
+              <tbody id="luggage-body"></tbody>
+            </table>
+          </div>
+        </section>
+      </div>
+    </section>
+
+    <!-- ───────── 預算 ───────── -->
+    <section class="view" id="budget">
+      <div class="wrap">
+        <header class="view-head">
+          <div>
+            <h2>預算估算</h2>
+            <p class="muted">3 成人＋1 小孩。不含購物。小孩機票先按 75%。</p>
+          </div>
+        </header>
+        <div class="budget-summary" id="budget-summary"></div>
+        <section class="panel">
+          <header class="panel-head"><h2>錢花在哪</h2></header>
+          <div id="budget-bars"></div>
+        </section>
+        <section class="block">
+          <header class="block-head"><h2>逐項</h2></header>
+          <div class="table-wrap">
+            <table class="table budget-table">
+              <thead><tr><th>項目</th><th>普通</th><th>全部最高等</th></tr></thead>
+              <tbody id="budget-body"></tbody>
+              <tfoot id="budget-foot"></tfoot>
+            </table>
+          </div>
+        </section>
+        <p class="fine">這不是報價單。機票以華航、長榮官網為準，房價以點進訂房網站當下為準。春節機票波動可以到 ±30%。</p>
+      </div>
+    </section>
+
+    <!-- ───────── 清單 ───────── -->
+    <section class="view" id="pack">
+      <div class="wrap">
+        <header class="view-head">
+          <div>
+            <h2>出發清單</h2>
+            <p class="muted">勾選存在這台瀏覽器，和瑞士頁分開。</p>
+          </div>
+          <div class="progress" id="pack-progress"></div>
+        </header>
+        <div class="check-groups" id="check-groups"></div>
+        <button type="button" class="btn ghost" id="pack-reset">清除所有勾選</button>
+      </div>
+    </section>
+  </main>
+
+  <footer class="foot">
+    <p>時刻為規劃用，以票面為準。這頁和瑞士 1/30 行程互相獨立。</p>
+    <details>
+      <summary>照片來源</summary>
+      <p>景點圖為真實攝影，多數來自 Wikimedia Commons。</p>
+      <ul id="credit-list"></ul>
+    </details>
   </footer>
 
   <div class="lightbox" id="lightbox" hidden>
@@ -292,7 +274,7 @@
     <p></p>
   </div>
 
-  <script src="js/italy-budget.js"></script>
+  <script src="js/italy-data.js"></script>
   <script src="js/italy.js"></script>
 </body>
 </html>

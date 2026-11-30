@@ -1,763 +1,572 @@
-const START_DATE = "2027-02-06";
+(function () {
+  "use strict";
 
-const SEASON = [
-  ["為什麼倒過來", "最後才米蘭，購物袋不用拖兩週", "羅馬進、米蘭出。Outlet 與金四角放最後兩天，2/21 託運就走。不是因為羅馬比較好玩，是行李。"],
-  ["羅馬", "四晚：梵蒂岡、競技場、龐貝", "2/7 落地梵蒂岡休。2/8 梵蒂岡、2/9 競技場、2/10 只去龐貝，不進拿坡里市區。2/11 轉佛羅倫斯。"],
-  ["佛羅倫斯", "四晚：烏菲茲、工坊、大衛", "2/11 轉場、2/12 烏菲茲、2/13 預設留城。出太陽、小孩有力氣，才臨時坐火車去斜塔外觀。2/14 學院大衛。"],
-  ["米蘭", "最後三晚：金四角＋Cenacolo＋Serravalle", "2/18 下午到、2/19 逛街與最後的晚餐、2/20 週六 Serravalle、2/21 早飛。袋子只過一晚。"],
-  ["晚上", "16:30 是館關門，不是一天結束", "18:00 aperitivo、19:30 晚餐、21:00–21:30 夜走。"],
-  ["不要加的", "嘉年華舞會、五漁村、阿瑪菲", "2 月南邊海岸多半關門。大包留到米蘭最後兩天再買。"],
-];
+  const $ = (s, r = document) => r.querySelector(s);
+  const $$ = (s, r = document) => Array.from(r.querySelectorAll(s));
+  const WEEK = ["日", "一", "二", "三", "四", "五", "六"];
+  const CITY = { 台北: "fly", 台北方向: "fly", 羅馬: "rome", 龐貝: "rome", 佛羅倫斯: "florence", 威尼斯: "venice", 米蘭: "milan" };
+  const SHORT = ["起飛", "落地", "梵蒂岡", "競技場", "龐貝", "到佛羅倫斯", "烏菲茲", "留城／斜塔", "大衛", "到威尼斯", "總督宮", "Murano", "到米蘭", "最後的晚餐", "Outlet", "回程"];
+  const GROUPS = [
+    { key: "rome", name: "羅馬", days: [2, 3, 4, 5] },
+    { key: "florence", name: "佛羅倫斯", days: [6, 7, 8, 9] },
+    { key: "venice", name: "威尼斯", days: [10, 11, 12] },
+    { key: "milan", name: "米蘭", days: [13, 14, 15] },
+  ];
+  const VIEWS = ["overview", "days", "book", "stay", "move", "budget", "pack"];
+  const ALIAS = {
+    tickets: "book", bookings: "book", hotels: "stay", luggage: "move", verdict: "move",
+    route: "overview", season: "overview", shop: "overview", credits: "overview",
+    checklist: "pack", nights: "days",
+  };
+  const nt = (n) => "NT$" + Math.round(n).toLocaleString("zh-Hant");
 
-const COMPARE = [
-  ["FCO → Termini", "Leonardo Express 約 32 分（採用）", "出站一台計程車。四人加兩顆箱通常裝得下"],
-  ["羅馬 → 龐貝", "Freccia 到拿坡里車站約 1 時 10 分，再計程車去遺址（採用）", "車站只是轉車，不進拿坡里市區。不要 Circumvesuviana"],
-  ["羅馬 → 佛羅倫斯 SMN", "Frecciarossa 約 1 時 30 分（採用）", "A1 約 3 小時＋ZTL，不自己開"],
-  ["佛羅倫斯 → 威尼斯 S. Lucia", "Frecciarossa 約 2 時 05 分（採用）", "島上沒車"],
-  ["S. Lucia → 公寓（帶大箱）", "vaporetto 有大箱限制", "水上計程車＝威尼斯的計程車，車站碼頭現場叫"],
-  ["威尼斯 → 米蘭 Centrale", "Frecciarossa 約 2 時 25 分（採用）", "A4 約 2 時 45 分，不自己開"],
-  ["米蘭 → Serravalle", "官方接駁約 1 時 15–30 分（回程寫死）", "這天箱留公寓，接駁即可"],
-  ["杜奧莫 → MXP T1", "地鐵搬箱不要", "Free Now／一台計程車約 50 分。Uber 在米蘭是 Black，更貴"],
-];
+  const store = {
+    get(k) { try { return JSON.parse(localStorage.getItem(k) || "{}"); } catch (e) { return {}; } },
+    set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) { /* 私密視窗 */ } },
+  };
+  const TASK_KEY = "j-italy-tasks";
+  const PACK_KEY = "j-italy-pack";
 
-const BOOKINGS = [
-  "現在立刻：開腳商務。去程華航 2/6 TPE→FCO（你查 121,636／人）。先確認是直飛、且週六真的有飛（CI75 冬天常是週二／週日）。回程長榮 BR96 2/21 MXP→TPE（你查約 1,940 €／人），每天有。冬令班次目前 11:00，以機票為準。",
-  "現在立刻：羅馬 2/7–11 整套（4 晚、2 房）、佛羅倫斯 2/11–15、威尼斯 2/15–18、米蘭杜奧莫 2/18–21。訂房必問：瞬熱熱水或 boiler 公升數、暖氣時段、電梯。威尼斯問最近碼頭。",
-  "現在：最後的晚餐 2/19。官方 Vivaticket 四人同一場。搶不到立刻訂 GetYourGuide／Viator 含票英文導覽。",
-  "出發前 8–12 週：梵蒂岡 2/8 週一、競技場 2/9、龐貝 2/10、烏菲茲 2/12、學院 2/14。梵蒂岡不要訂 2/7、不要訂 2/11。",
-  "開賣就訂：Freccia 2/10 羅馬⇄拿坡里、2/11 羅馬→佛羅倫斯、2/15 佛羅倫斯→威尼斯、2/18 威尼斯→米蘭。",
-  "出發前下載：Free Now、itTaxi。義大利沒有便宜 UberX。四人加兩顆箱預設一台白色計程車。",
-  "出發前 7 天：Serravalle 2/20 接駁。週四人多，但袋子隔天就上飛機。Outlet 做市區退稅；MXP 仍要海關 Otello 感應。",
-  "出發前 3 天：核對 BR96、Cenacolo、Freccia。斜塔不先買票，2/13 早上再決定去不去。",
-];
+  // ── 日期 ──
+  const noon = (iso) => new Date(iso + "T12:00:00");
+  const TODAY = (() => { const t = new Date(); t.setHours(12, 0, 0, 0); return t; })();
+  const START = noon(START_DATE);
+  const diff = (a, b) => Math.round((a - b) / 864e5);
+  const dayDate = (i) => { const d = new Date(START); d.setDate(d.getDate() + i); return d; };
+  const md = (d) => `${d.getMonth() + 1}/${d.getDate()}`;
+  const tripIdx = diff(TODAY, START); // 0 = D1
+  const inTrip = tripIdx >= 0 && tripIdx < DAYS.length;
 
-const CHECKS = [
-  "護照有效期 > 6 個月、申根入境空白頁",
-  "華航去程電子登機證（2/6 TPE→FCO；確認直飛）",
-  "長榮 BR96 電子登機證（2/21 MXP）",
-  "Frecciarossa：2/10 羅馬⇄拿坡里、2/11 羅馬→佛羅倫斯、2/15 佛羅倫斯→威尼斯、2/18 威尼斯→米蘭",
-  "Free Now＋itTaxi 已登入（不是台灣那種 UberX）",
-  "2/10 拿坡里車站一台計程車去龐貝（禁止 Circumvesuviana）",
-  "2/21 06:50 一台計程車或 Free Now 去 MXP T1",
-  "梵蒂岡 2/8、競技場 2/9 官方 QR",
-  "龐貝 2/10 官方票 pompeiisites.org",
-  "烏菲茲 2/12、學院 2/14 官方 QR",
-  "《最後的晚餐》2/19 官方或含票導覽確認信",
-  "米蘭大教堂屋頂 QR",
-  "Serravalle 接駁 2/20（回程時刻寫死）",
-  "威尼斯 vaporetto 3 日卡（島上觀光，不帶大箱）",
-  "Leonardo Express（抵達日）",
-  "MXP 海關 Otello：Outlet 退稅條要感應，否則款會被扣回",
-  "包棟確認函 4 段（熱水／暖氣／電梯／威尼斯碼頭已問）",
-  "旅行保險單（含取消）",
-  "國際雙幣卡＋歐元備用現金 €300",
-  "轉換插頭 Type L／C、行動電源",
-  "防水外套＋防滑靴",
-  "薄羽絨、手套、小孩備用乾襪",
-  "Trenitalia／華航／長榮／ACTV／Free Now／itTaxi App 已登入",
-  "大箱不超過 2 顆",
-  "2/20 Outlet 袋當晚進託運；2/21 只拖箱子去機場",
-  "2/21 06:30 鬧鐘；06:50 一台計程車去 MXP；先 Otello 再報到",
-];
+  // ── 待訂狀態 ──
+  function taskState(t, done) {
+    if (done[t.id]) return { key: "done", label: "已完成", order: 9e15 };
+    if (!t.from) return { key: "later", label: "當天現場", order: 8e15 };
+    const from = noon(t.from), due = noon(t.due);
+    const toFrom = diff(from, TODAY), toDue = diff(due, TODAY);
+    if (toFrom > 0) return { key: "later", label: `${md(from)} 起，還有 ${toFrom} 天`, order: +from };
+    if (toDue < 0) return { key: "late", label: `建議 ${md(due)} 前，已過 ${-toDue} 天`, order: +due - 1e12 };
+    if (toDue === 0) return { key: "now", label: "今天是建議期限", order: +due - 5e11 };
+    return { key: "now", label: `現在可訂，建議 ${md(due)} 前`, order: +due - 5e11 };
+  }
+  const sortedTasks = (done) => TASKS.map((t) => ({ t, s: taskState(t, done) })).sort((a, b) => a.s.order - b.s.order);
 
-const TICKETS = [
-  {
-    id: "eva",
-    must: true,
-    when: "現在立刻",
-    title: "開腳商務：華航去羅馬 ＋ 長榮回米蘭",
-    standard: "去程你查 TWD 121,636／人（2/6 TPE→FCO）。回程 EUR 1,939.81／人（2/21 MXP→TPE，約 NT$69,800）。合計約 NT$191,400，接近華航羅馬來回 188,824，但最後可以在米蘭購物。兩個 PNR。",
-    premium: {
-      name: "去程華航商務／回程長榮皇家商務",
-      rec: true,
-      note: "去程夜航落地羅馬。回程 BR96 早班，商務可睡。拆票不能互用里程劃位。"
-    }
-  },
-  {
-    id: "hotel",
-    must: true,
-    when: "現在立刻",
-    title: "住宿——三大一小，兩房整套",
-    standard: "羅馬 4 晚＋佛羅倫斯 4＋威尼斯 3＋米蘭 3。Booking 整套 2 房或 Airbnb。冬天仍問 boiler：四人連洗，50L 會冷、80L 勉強。暖氣時段、電梯也要問。",
-    premium: {
-      name: "米蘭 Park Hyatt；羅馬 Hassler 家庭套房",
-      rec: true,
-      note: "購物三晚住金四角旁邊。問一間家庭套房。飯店熱水通常比老公寓穩。"
-    }
-  },
-  {
-    id: "vatican",
-    must: true,
-    when: "出發前 8–12 週",
-    title: "梵蒂岡　2/8（一）",
-    standard: "2/7 週日休、2/11 拉特朗條約休。鎖定週一。museivaticani.va。",
-    premium: { name: "官方早場", rec: true, note: "落地隔天，早場較空。" }
-  },
-  {
-    id: "colosseo",
-    must: true,
-    when: "出發前 8 週",
-    title: "競技場聯票　2/9（二）",
-    standard: "colosseo.it。四人同一場。",
-    premium: { name: "地下／競技場層", rec: true, note: "早賣完。" }
-  },
-  {
-    id: "pompeii",
-    must: true,
-    when: "出發前 2–4 週",
-    title: "龐貝　2/10（不進拿坡里）",
-    standard: "官方 pompeiisites.org。Freccia 到 Napoli Centrale 只為轉車，出站叫一台計程車去 Pompei Scavi。遺址門口或回程車站吃，不進拿坡里老城、不排披薩名店。禁止 Circumvesuviana。",
-    premium: null
-  },
-  {
-    id: "uffizi",
-    must: true,
-    when: "出發前 8 週",
-    title: "烏菲茲　2/12　學院　2/14",
-    standard: "官方。兩館不要同一天。學院要時段票，因為名額，不是因為情人節。",
-    premium: null
-  },
-  {
-    id: "supper",
-    must: true,
-    when: "約 2026/09 下旬",
-    title: "《最後的晚餐》2/19",
-    standard: "官方 Vivaticket 每季放票，四人同一 slot 接近秒殺。放票日當天搶。不要排 2/18 抵達當天早場。",
-    premium: { name: "GetYourGuide／Viator 含票英文導覽", rec: true, note: "官方沒搶到立刻訂正規團，不要第三方黃牛。15 分鐘仍是那幅畫。" }
-  },
-  {
-    id: "duomo-mi",
-    must: true,
-    when: "出發前 2–4 週",
-    title: "米蘭大教堂屋頂　2/19",
-    standard: "最後的晚餐之後走屋頂＋金四角。",
-    premium: null
-  },
-  {
-    id: "serravalle",
-    must: true,
-    when: "出發前 7 天",
-    title: "Serravalle　2/20 週六",
-    standard: "官方接駁 Centrale 9:00／9:30，回程寫死。週四人多，但袋子隔天托運。成人約 €25。",
-    premium: { name: "Fidenza 較早回", rec: false, note: "品牌較少。有整天就 Serravalle。" }
-  },
-  {
-    id: "freccia",
-    must: true,
-    when: "開賣就訂",
-    title: "Frecciarossa　羅馬⇄拿坡里＋三段北上",
-    standard: "2/10 羅馬⇄拿坡里當日來回、2/11 羅馬→佛羅倫斯、2/15 佛羅倫斯→威尼斯、2/18 威尼斯→米蘭。城際仍坐火車。",
-    premium: { name: "Business", rec: false, note: "家庭意義不大。" }
-  },
-  {
-    id: "taxiapp",
-    must: true,
-    when: "出發前下載",
-    title: "叫車 App：Free Now／itTaxi",
-    standard: "義大利沒有台灣那種便宜 UberX。羅馬、米蘭：Free Now 叫白色計程車最穩；Uber 多半是 Black，更貴。佛羅倫斯幾乎只有 Uber Black。拿坡里用車站排班或 Free Now。威尼斯沒有車。四人加兩顆箱一台車。",
-    premium: { name: "Uber Black（羅馬／米蘭）", rec: false, note: "比白計程車貴，不當預設。" }
-  },
-  {
-    id: "watertaxi",
-    must: false,
-    when: "當天現場",
-    title: "威尼斯水上計程車　進出帶大箱時",
-    standard: "這是威尼斯的計程車，不是預包一日遊。S. Lucia 碼頭現場叫，一艘坐四人加行李。島上觀光三天仍用 3 日卡。",
-    premium: null
-  },
-];
-const DAYS = [
-  {
-    n: 1, city: "台北", title: "大年夜夜航，飛羅馬",
-    stay: "華航機上過夜",
-    cover: "photos/italy/rome-colosseum.jpg",
-    rent: { yes: false, label: "不租車", reason: "出國日只處理桃園。" },
-    hotel: { name: "機上", arrive: "次日清晨羅馬 FCO", checkIn: "—" },
-    photos: [
-      { src: "photos/italy/rome-colosseum.jpg", cap: "明天落地羅馬，不是米蘭" },
-      { src: "photos/italy/frecciarossa.jpg", cap: "之後由南往北坐 Freccia" },
-    ],
-    transport: {
-      mode: "飛機",
-      detail: "華航 TPE→FCO（你查的 2/6 商務）。典型 CI75 約 23:25→07:15+1，以你訂到的那班為準。先確認週六是直飛。",
-      drive: "不適用",
-    },
-    slots: [
-      { t: "19:00", title: "離開台北市區", d: "大年夜塞車。華航在 T1，不是長榮 T2。" },
-      { t: "20:30", title: "桃園 T1 報到", d: "起飛前 3 小時。大箱不超過 2 顆。" },
-      { t: "23:00", title: "登機", d: "落地羅馬週日，梵蒂岡休，節奏可以慢。" },
-      { t: "23:25", title: "起飛（以機票為準）", d: "CET＝台灣 −7。", buf: true },
-    ],
-  },
-  {
-    n: 2, city: "羅馬", title: "落地、特拉斯提弗列（梵蒂岡休）",
-    stay: "Prati／metro A，連住 4 晚",
-    cover: "photos/italy/rome-trastevere.jpg",
-    rent: { yes: false, label: "不租車", reason: "Leonardo Express。週日梵蒂岡休，當恢復日。" },
-    hotel: { name: "整套公寓，能到 Termini 或 metro A", arrive: "15:00 入住；先寄行李", checkIn: "15:00" },
-    photos: [
-      { src: "photos/italy/rome-trastevere.jpg", cap: "特拉斯提弗列，週日晚上吃飯走路" },
-      { src: "photos/italy/rome-pantheon.jpg", cap: "路過萬神殿外觀即可" },
-      { src: "photos/italy/rome-vatican.jpg", cap: "梵蒂岡明天再進" },
-    ],
-    transport: {
-      mode: "Leonardo Express",
-      detail: "FCO → Termini 約 32 分、每 15 分。出站一台計程車去公寓。",
-      drive: "定價計程車約 €50。四人加兩顆箱通常一台。",
-    },
-    slots: [
-      { t: "07:15", title: "FCO T3 抵達", d: "以你的航班為準。申根＋行李 60–90 分。" },
-      { t: "09:00", title: "Leonardo Express", d: "不要在租車櫃台停留。", buf: true },
-      { t: "10:00", title: "Termini 出站叫車", d: "不要石板路拖箱。" },
-      { t: "11:00", title: "寄行李、午餐、短睡", d: "週日梵蒂岡休，禁止暴走。" },
-      { t: "15:00", title: "入住", d: "鬧鐘設。傍晚再出門。" },
-      { t: "16:30", title: "特拉斯提弗列散步", d: "萬神殿可路過外觀。" },
-      { t: "18:00", title: "aperitivo", d: "Piazza Santa Maria。" },
-      { t: "19:45", title: "公寓附近晚餐", d: "走到吃到。明天梵蒂岡早，今晚早回。" },
-      { t: "21:15", title: "河岸走回", d: "22:00 睡。" },
-    ],
-  },
-  {
-    n: 3, city: "羅馬", title: "梵蒂岡博物館＋西斯汀",
-    stay: "羅馬第 2 晚　2/8 週一",
-    cover: "photos/italy/rome-vatican.jpg",
-    rent: { yes: false, label: "不租車", reason: "metro A 或走路。" },
-    hotel: { name: "續住", arrive: "已在公寓", checkIn: "已入住" },
-    photos: [
-      { src: "photos/italy/rome-vatican.jpg", cap: "週一開館。2/11 休，所以必須今天或明天" },
-      { src: "photos/italy/rome-trastevere.jpg", cap: "下午不要再排遠" },
-    ],
-    transport: { mode: "步行／地鐵 A", detail: "Ottaviano／Cipro。入口 Viale Vaticano。", drive: "沒有停車場這回事。" },
-    slots: [
-      { t: "07:40", title: "出發", d: "肩、膝蓋住。四人同一時段。" },
-      { t: "08:30", title: "梵蒂岡博物館", d: "先拉斐爾廳→西斯汀。" },
-      { t: "11:30", title: "西斯汀", d: "禁拍。出來可進聖伯多祿，量力。" },
-      { t: "13:30", title: "午餐", d: "不要加競技場。" },
-      { t: "15:30", title: "聖天使堡外觀＋天使橋", d: "家庭走外觀就夠。" },
-      { t: "17:30", title: "聖伯多祿廣場黃昏", d: "免費。" },
-      { t: "19:00", title: "Prati 晚餐", d: "Via Cola di Rienzo。" },
-      { t: "21:00", title: "回公寓", d: "明天競技場。" },
-    ],
-  },
-  {
-    n: 4, city: "羅馬", title: "競技場、廣場、帕拉提諾",
-    stay: "羅馬第 3 晚　2/9 週二",
-    cover: "photos/italy/rome-colosseum.jpg",
-    rent: { yes: false, label: "不租車", reason: "metro B Colosseo。" },
-    hotel: { name: "續住", arrive: "已在公寓", checkIn: "已入住" },
-    photos: [
-      { src: "photos/italy/rome-colosseum.jpg", cap: "官方聯票含廣場與帕拉提諾" },
-      { src: "photos/italy/rome-pantheon.jpg", cap: "下午不要再加長隊" },
-    ],
-    transport: { mode: "地鐵 B", detail: "時段提前 20 分。", drive: "ZTL。" },
-    slots: [
-      { t: "08:40", title: "競技場入場", d: "家庭 90 分。" },
-      { t: "10:30", title: "廣場＋帕拉提諾", d: "同一張聯票。" },
-      { t: "13:00", title: "午餐", d: "離開遺址再吃。" },
-      { t: "15:00", title: "Campidoglio", d: "看古羅馬屋頂，免費。" },
-      { t: "17:30", title: "競技場外牆夜燈", d: "不用門票。" },
-      { t: "19:30", title: "Monti 晚餐", d: "競技場後面街區。" },
-      { t: "21:15", title: "地鐵回", d: "21:30 到家。" },
-    ],
-  },
-  {
-    n: 5, city: "龐貝", title: "龐貝遺址，不進拿坡里",
-    stay: "羅馬第 4 晚　2/10 週三　當晚回羅馬打包",
-    cover: "photos/italy/pompeii.jpg",
-    rent: { yes: false, label: "不自駕 · 計程車", reason: "火車到拿坡里車站只為轉車。出站叫一台計程車去遺址，看完直接回。禁止 Circumvesuviana。" },
-    hotel: { name: "續住羅馬；今晚打包", arrive: "下午 Freccia 回 Termini", checkIn: "已入住" },
-    photos: [
-      { src: "photos/italy/pompeii.jpg", cap: "龐貝，二月較空但風大" },
-      { src: "photos/italy/frecciarossa.jpg", cap: "羅馬到拿坡里車站約 1 時 10 分，市區不進" },
-      { src: "photos/italy/rome-trastevere.jpg", cap: "傍晚回羅馬吃、打包" },
-    ],
-    transport: {
-      mode: "Frecciarossa ＋ 一台計程車",
-      detail: "Termini→Napoli Centrale 約 1 時 10 分。出站直接叫車到 Pompei Scavi，不進拿坡里。看完原車或另一台回車站，搭下一班 Freccia 回羅馬。",
-      drive: "不從羅馬開車。A1 約 2 時 15 分，比火車慢。",
-    },
-    slots: [
-      { t: "07:30", title: "Termini Freccia", d: "對號。帶水、帽子。大箱留羅馬。不必趕 7 點那班。" },
-      { t: "09:00", title: "車站叫一台計程車", d: "直達遺址入口。不走路去披薩店、不進老城。" },
-      { t: "09:40", title: "龐貝遺址", d: "官方票。選一條線，約 2–2.5 小時。風大就縮短。" },
-      { t: "12:15", title: "入口簡單吃", d: "門口或回車站吃。不訂拿坡里名店。" },
-      { t: "13:30", title: "計程車回車站、Freccia 回羅馬", d: "約 1 時 10 分。誤點下一班。", buf: true },
-      { t: "16:30", title: "Termini 回公寓", d: "休息。簡單晚餐、打包。明天轉佛羅倫斯。" },
-      { t: "20:30", title: "早睡", d: "明天退房。" },
-    ],
-  },
-  {
-    n: 6, city: "佛羅倫斯", title: "轉場，舊橋定位",
-    stay: "Oltrarno／SMN，連住 4 晚　2/11 週四",
-    cover: "photos/italy/florence-ponte.jpg",
-    rent: { yes: false, label: "不租車", reason: "Freccia 約 1 時 30 分。ZTL。出站一台計程車。" },
-    hotel: { name: "整套公寓", arrive: "約 13:30–14:30", checkIn: "15:00" },
-    photos: [
-      { src: "photos/italy/frecciarossa.jpg", cap: "羅馬→佛羅倫斯約 1 時 30 分" },
-      { src: "photos/italy/florence-ponte.jpg", cap: "舊橋，下午只走外觀" },
-      { src: "photos/italy/florence-duomo.jpg", cap: "主教堂外觀" },
-    ],
-    transport: { mode: "Frecciarossa ＋ 計程車", detail: "Termini 約 10:00 → SMN 約 11:30。Oltrarno 過河叫一台計程車（可進 ZTL）。2/11 梵蒂岡休，當轉場日正好。", drive: "ZTL。不自己開。" },
-    slots: [
-      { t: "09:00", title: "羅馬退房", d: "Termini 對號。昨天龐貝若誤點，改 11:00 那班。" },
-      { t: "10:00", title: "Freccia 往 SMN", d: "這段最短。" },
-      { t: "11:40", title: "SMN 抵達", d: "一台計程車去公寓。" },
-      { t: "13:00", title: "寄行李、午餐", d: "不進烏菲茲。" },
-      { t: "16:00", title: "主教堂外觀＋舊橋", d: "建立方位。" },
-      { t: "17:40", title: "舊橋黃昏", d: "二月日落約 17:40。" },
-      { t: "18:30", title: "Santo Spirito aperitivo", d: "廣場坐。" },
-      { t: "19:45", title: "Oltrarno 晚餐", d: "明天烏菲茲早場。" },
-      { t: "21:15", title: "阿諾河夜走", d: "22:00 睡。" },
-    ],
-  },
-  {
-    n: 7, city: "佛羅倫斯", title: "烏菲茲",
-    stay: "佛羅倫斯第 2 晚　2/12 週五",
-    cover: "photos/italy/florence-uffizi.jpg",
-    rent: { yes: false, label: "不租車", reason: "全步行。不要同一天加大衛。" },
-    hotel: { name: "續住", arrive: "已在公寓", checkIn: "已入住" },
-    photos: [
-      { src: "photos/italy/florence-uffizi.jpg", cap: "波提切利在這裡，大衛不在" },
-      { src: "photos/italy/florence-duomo.jpg", cap: "出來後看主教堂" },
-      { src: "photos/italy/florence-ponte.jpg", cap: "舊橋黃昏" },
-    ],
-    transport: { mode: "步行", detail: "公寓到烏菲茲 10–20 分。", drive: "ZTL。" },
-    slots: [
-      { t: "08:40", title: "烏菲茲門口", d: "提前 15 分。" },
-      { t: "09:00", title: "烏菲茲", d: "看波提切利那幾間就出。小孩累就 90 分鐘結束，不要走完整館。" },
-      { t: "12:00", title: "午餐", d: "走出走廊再吃。" },
-      { t: "14:30", title: "主教堂外觀", d: "不爬 463 級圓頂。有力氣再進內部，沒有就回公寓。" },
-      { t: "16:30", title: "舊橋", d: "看完就走。金鋪不用進。" },
-      { t: "19:30", title: "晚餐", d: "南岸或聖十字。" },
-      { t: "21:00", title: "主教堂夜燈", d: "22:00 回。明天工坊，不用早起趕火車。" },
-    ],
-  },
-  {
-    n: 8, city: "佛羅倫斯", title: "留城，或臨時去斜塔外觀",
-    stay: "佛羅倫斯第 3 晚　2/13 週六",
-    cover: "photos/italy/florence-oltrarno.jpg",
-    rent: { yes: false, label: "不租車", reason: "預設走路。只有決定去斜塔才坐區域火車，當天買票，不先訂登塔。" },
-    hotel: { name: "續住", arrive: "已在公寓；若去斜塔傍晚回", checkIn: "已入住" },
-    photos: [
-      { src: "photos/italy/florence-oltrarno.jpg", cap: "不去的話：Santo Spirito 慢慢走" },
-      { src: "photos/italy/pisa.jpg", cap: "要去才看外觀，不爬塔" },
-      { src: "photos/italy/florence-ponte.jpg", cap: "晚上都回佛羅倫斯睡" },
-    ],
-    transport: { mode: "步行，或當天的 Regionale", detail: "早上看天氣和小孩。留下：過河走路。要去：SMN→Pisa Centrale 約 1 時–1 時 15 分，出站一台計程車到廣場，拍完就回，大約下午 4 點回公寓。不先買登塔票。", drive: "不需要。" },
-    slots: [
-      { t: "08:30", title: "決定", d: "出太陽、小孩睡夠，才去斜塔。下雨或還累，就留在佛羅倫斯。" },
-      { t: "09:10", title: "若去：SMN 區域火車", d: "車站買即可。大箱留公寓。只拍廣場，不爬。" },
-      { t: "10:30", title: "若留：Oltrarno", d: "工坊看到不想看就停。小件可買。" },
-      { t: "12:30", title: "午餐", d: "斜塔廣場簡單吃，或 Santo Spirito。" },
-      { t: "14:00", title: "若去：火車回", d: "不要加錫耶納，不要拖到傍晚。" },
-      { t: "16:30", title: "回公寓休息", d: "兩種走法都在這之前結束。" },
-      { t: "19:30", title: "晚餐", d: "南岸走到吃到。" },
-      { t: "21:00", title: "早回", d: "明天大衛，不用夜走。" },
-    ],
-  },
-  {
-    n: 9, city: "佛羅倫斯", title: "學院大衛，然後收",
-    stay: "佛羅倫斯第 4 晚　2/14 週日",
-    cover: "photos/italy/florence-david.jpg",
-    rent: { yes: false, label: "不租車", reason: "今天只做大衛。下午休息、打包。晚餐隨便吃。" },
-    hotel: { name: "續住；今晚打包", arrive: "已在公寓", checkIn: "已入住" },
-    photos: [
-      { src: "photos/italy/florence-david.jpg", cap: "學院 Accademia，看大衛就出" },
-      { src: "photos/italy/florence-oltrarno.jpg", cap: "工坊昨天走完" },
-      { src: "photos/italy/florence-ponte.jpg", cap: "晚上隨便走一段就回" },
-    ],
-    transport: { mode: "步行", detail: "學院北岸，中午過河。", drive: "不需要。" },
-    slots: [
-      { t: "09:30", title: "學院 Accademia", d: "只看大衛。時段票提前買，因為週日人多，不是因為情人節。" },
-      { t: "11:00", title: "午餐", d: "市場二樓或公寓附近。不要找情人節餐廳。" },
-      { t: "13:00", title: "回公寓休息、打包", d: "明天去威尼斯。下午不再加景點。" },
-      { t: "19:00", title: "晚餐", d: "公寓附近即可。2/14 餐廳會推套餐，不追。" },
-      { t: "20:30", title: "回", d: "明天 10:00 SMN。不夜走。" },
-    ],
-  },
-  {
-    n: 10, city: "威尼斯", title: "轉場水城（嘉年華已過）",
-    stay: "Cannaregio／Dorsoduro，連住 3 晚　2/15 週一",
-    cover: "photos/italy/venice-canal.jpg",
-    rent: { yes: false, label: "不自駕 · 計程車", reason: "島上沒車。大箱在車站碼頭叫水上計程車（威尼斯的計程車）。" },
-    hotel: { name: "碼頭 5 分內整套；有電梯更好", arrive: "約 14:00–15:00", checkIn: "15:00" },
-    photos: [
-      { src: "photos/italy/frecciarossa.jpg", cap: "佛羅倫斯→威尼斯約 2 時 05 分" },
-      { src: "photos/italy/venice-sanmarco.jpg", cap: "聖馬可，沒有面具高峰" },
-      { src: "photos/italy/venice-canal.jpg", cap: "大運河" },
-    ],
-    transport: { mode: "Frecciarossa ＋ 水上計程車", detail: "SMN 約 10:25 → S. Lucia 約 12:30。出站碼頭現場叫一艘水上計程車。vaporetto 3 日卡留給後面兩天觀光。", drive: "島上沒車。沒有 Uber。" },
-    slots: [
-      { t: "09:20", title: "SMN 退房", d: "對號。" },
-      { t: "10:25", title: "Freccia 往威尼斯", d: "約 2 小時。" },
-      { t: "12:40", title: "碼頭叫水上計程車", d: "現場叫，不是預包一日。不要抬大箱擠 vaporetto。" },
-      { t: "14:00", title: "寄行李、午餐", d: "不排總督宮。" },
-      { t: "16:00", title: "聖馬可外觀", d: "建立方位。現在可以買 vaporetto 3 日卡。" },
-      { t: "18:00", title: "aperitivo", d: "離開廣場兩條街。" },
-      { t: "19:30", title: "晚餐", d: "Cannaregio／Dorsoduro。" },
-      { t: "21:00", title: "走回或 vaporetto（不帶箱）", d: "22:00 睡。" },
-    ],
-  },
-  {
-    n: 11, city: "威尼斯", title: "總督宮＋Mercerie",
-    stay: "威尼斯第 2 晚　2/16 週二",
-    cover: "photos/italy/venice-rialto.jpg",
-    rent: { yes: false, label: "不租車", reason: "走路＋vaporetto。" },
-    hotel: { name: "續住", arrive: "已在公寓", checkIn: "已入住" },
-    photos: [
-      { src: "photos/italy/venice-sanmarco.jpg", cap: "總督宮" },
-      { src: "photos/italy/venice-rialto.jpg", cap: "里亞托逛街" },
-      { src: "photos/italy/venice-canal.jpg", cap: "1 號線看燈" },
-    ],
-    transport: { mode: "步行／vaporetto", detail: "Mercerie 約 15–20 分。", drive: "無法駕駛。" },
-    slots: [
-      { t: "09:00", title: "總督宮", d: "官方票。" },
-      { t: "12:30", title: "午餐", d: "離開廣場。" },
-      { t: "15:00", title: "Mercerie → 里亞托", d: "紙品、面具工坊。大買仍留米蘭。" },
-      { t: "17:30", title: "vaporetto 1 號線", d: "天黑看燈。" },
-      { t: "18:45", title: "Cannaregio aperitivo", d: "河邊。" },
-      { t: "19:45", title: "晚餐", d: "避開英文套餐。" },
-      { t: "21:15", title: "走回", d: "22:00 睡。" },
-    ],
-  },
-  {
-    n: 12, city: "威尼斯", title: "島上走或 Murano 選配",
-    stay: "威尼斯第 3 晚　2/17 週三",
-    cover: "photos/italy/venice-canal.jpg",
-    rent: { yes: false, label: "不租車", reason: "單島即可。不要兩島。" },
-    hotel: { name: "續住；今晚打包", arrive: "已在公寓", checkIn: "已入住" },
-    photos: [
-      { src: "photos/italy/venice-canal.jpg", cap: "水城走就夠" },
-      { src: "photos/italy/venice-sanmarco.jpg", cap: "或再走聖馬可" },
-      { src: "photos/italy/venice-rialto.jpg", cap: "附近吃，不追餐廳" },
-    ],
-    transport: { mode: "vaporetto", detail: "3 日卡含穆拉諾。", drive: "無法駕駛。" },
-    slots: [
-      { t: "09:30", title: "選配 A：Murano 半日", d: "一家工坊。14:00 前回。" },
-      { t: "10:00", title: "選配 B：Dorsoduro 走", d: "不進第二大館也沒關係。" },
-      { t: "18:00", title: "打包", d: "明天 Freccia 去米蘭，開始購物段。" },
-      { t: "19:30", title: "晚餐", d: "公寓附近。不用訂位。" },
-      { t: "21:30", title: "回公寓", d: "明天碼頭叫水上計程車去 S. Lucia，約 08:15。" },
-    ],
-  },
-  {
-    n: 13, city: "米蘭", title: "轉場，金四角開始",
-    stay: "杜奧莫／金四角，連住 3 晚　2/18 週四",
-    cover: "photos/italy/milan-montenapoleone.jpg",
-    rent: { yes: false, label: "不自駕", reason: "Freccia 直達 Centrale。購物三晚住杜奧莫。大箱出站叫計程車。" },
-    hotel: { name: "杜奧莫步行 10 分內整套", arrive: "約 14:00–15:00", checkIn: "15:00" },
-    photos: [
-      { src: "photos/italy/frecciarossa.jpg", cap: "威尼斯→米蘭約 2 時 25 分" },
-      { src: "photos/galleria.jpg", cap: "迴廊，傍晚開始逛" },
-      { src: "photos/italy/milan-montenapoleone.jpg", cap: "金四角，袋子只從這裡帶回家" },
-    ],
-    transport: { mode: "水上計程車 ＋ Frecciarossa ＋計程車", detail: "公寓碼頭現場叫船到 S. Lucia，約 10:35 Freccia → Centrale 約 13:00。出站 Free Now／一台計程車去杜奧莫，不要地鐵搬箱。", drive: "ZTL。不自己開。" },
-    slots: [
-      { t: "08:15", title: "碼頭叫水上計程車去車站", d: "大箱上船。不要 vaporetto。" },
-      { t: "10:35", title: "Freccia 往米蘭", d: "約 2 時 25 分。" },
-      { t: "13:10", title: "Centrale → 杜奧莫", d: "一台計程車或 Free Now。寄行李。今天不當 Outlet 日。" },
-      { t: "15:30", title: "迴廊＋Montenapoleone 櫥窗", d: "記店。大買明天進店、後天 Outlet。" },
-      { t: "18:30", title: "金四角 aperitivo", d: "Cova 或附近。" },
-      { t: "19:45", title: "晚餐", d: "迴廊／Brera。明天最後的晚餐早場或下午場。" },
-      { t: "21:15", title: "杜奧莫夜燈", d: "22:00 睡。" },
-    ],
-  },
-  {
-    n: 14, city: "米蘭", title: "最後的晚餐、屋頂、金四角進店",
-    stay: "米蘭第 2 晚　2/19 週五",
-    cover: "photos/last-supper.jpg",
-    rent: { yes: false, label: "不租車", reason: "步行＋地鐵。" },
-    hotel: { name: "續住", arrive: "已在公寓", checkIn: "已入住" },
-    photos: [
-      { src: "photos/last-supper.jpg", cap: "15 分鐘，四人同一場" },
-      { src: "photos/duomo-roof.jpg", cap: "屋頂選電梯" },
-      { src: "photos/italy/milan-montenapoleone.jpg", cap: "今天進店，過季留明天 Outlet" },
-      { src: "photos/grazie.jpg", cap: "Santa Maria delle Grazie" },
-    ],
-    transport: { mode: "步行／地鐵", detail: "杜奧莫 → 感恩教堂約 20–25 分。", drive: "不需要。" },
-    slots: [
-      { t: "08:40", title: "出發感恩教堂", d: "場次以官方或含票導覽為準。上午場則屋頂下午。" },
-      { t: "09:15", title: "《最後的晚餐》", d: "約 15 分。四人同一 slot。" },
-      { t: "10:30", title: "大教堂內部＋屋頂", d: "電梯。" },
-      { t: "13:00", title: "午餐", d: "迴廊。" },
-      { t: "15:00", title: "金四角進店／Corso Buenos Aires", d: "旗艦今天買。平價走 Buenos Aires。不要兩條都爆走。" },
-      { t: "18:00", title: "Brera aperitivo", d: "畫廊外觀即可。" },
-      { t: "19:30", title: "Navigli 晚餐", d: "明天 Outlet 9:00 接駁，21:30 前回。" },
-    ],
-  },
-  {
-    n: 15, city: "米蘭", title: "Serravalle Outlet（袋子明天托運）",
-    stay: "米蘭第 3 晚　2/20 週六",
-    cover: "photos/centrale.jpg",
-    rent: { yes: false, label: "不自駕", reason: "官方接駁。明天早飛，不要租車還車。" },
-    hotel: { name: "續住；今晚收袋進託運", arrive: "接駁回程後回公寓", checkIn: "已入住" },
-    photos: [
-      { src: "photos/centrale.jpg", cap: "接駁多半從 Centrale 出發" },
-      { src: "photos/italy/milan-montenapoleone.jpg", cap: "過季、折扣今天買" },
-      { src: "photos/duomo.jpg", cap: "明天早飛，21:30 前要回杜奧莫公寓" },
-    ],
-    transport: {
-      mode: "官方 Outlet 接駁",
-      detail: "Centrale 9:00 或 9:30，約 1 時 15–30 分。回程 16:15／17:15 寫死。週四人多，但這是唯一「買完隔天就上飛機」的日子。成人約 €25。",
-      drive: "A7 約 1 時。明天早飛不租。",
-    },
-    slots: [
-      { t: "08:30", title: "Centrale 接駁點", d: "地鐵去車站。箱留公寓。" },
-      { t: "09:00", title: "去 Serravalle", d: "先攻寫好的 4 個品牌。" },
-      { t: "10:15", title: "開門", d: "冬末 saldi 可能還在。戶外，穿防寒。" },
-      { t: "13:00", title: "午餐＋市區退稅", d: "Global Blue 現場做。明天 MXP 還要海關 Otello 感應，沒蓋章款會被扣回。" },
-      { t: "16:15", title: "票面回程", d: "17:15 也行。19:15 太晚。", buf: true },
-      { t: "18:30", title: "回公寓收箱", d: "袋進託運。這就是「最後才買、不用拖兩週」。" },
-      { t: "19:30", title: "杜奧莫附近晚餐", d: "不要再跑 Navigli。" },
-      { t: "21:30", title: "睡覺", d: "06:30 起床。06:50 叫一台計程車。" },
-    ],
-  },
-  {
-    n: 16, city: "台北方向", title: "米蘭早班起飛",
-    stay: "BR96 機上（2/22 清晨抵桃園）",
-    cover: "photos/duomo.jpg",
-    rent: { yes: false, label: "不自駕 · 計程車", reason: "行李不要擠地鐵。Free Now 或一台計程車直送 T1。米蘭 Uber 是 Black，通常更貴。" },
-    hotel: { name: "機上", arrive: "2/22 約 06:10 桃園 T2", checkIn: "—" },
-    photos: [
-      { src: "photos/centrale.jpg", cap: "備用：叫不到車才改 Cadorna Express" },
-      { src: "photos/italy/milan-montenapoleone.jpg", cap: "購物袋已在託運裡" },
-      { src: "photos/italy/rome-colosseum.jpg", cap: "這趟從羅馬開始" },
-    ],
-    transport: {
-      mode: "計程車 ＋ BR96",
-      detail: "06:50 杜奧莫 Free Now 或一台白色計程車，高速約 50 分到 MXP T1。冬令 BR96 目前 11:00，以機票為準。TPE 2/22 約 06:10，長榮 T2。叫不到車才改 Cadorna Malpensa Express（約 37 分）。",
-      drive: "不租還車。",
-    },
-    slots: [
-      { t: "06:30", title: "起床退房", d: "護照、登機證、退稅單、水。Outlet 袋已在箱。" },
-      { t: "06:50", title: "一台計程車上樓", d: "Free Now 預先叫。不要地鐵 M3。", buf: true },
-      { t: "07:50", title: "MXP T1 下車", d: "先海關 Otello 感應退稅條，再去長榮報到。8–9 點退稅常排隊。" },
-      { t: "08:30", title: "報到＋托運", d: "國際線商務也要留時間。退稅沒感應，款會被扣回外加罰金。" },
-      { t: "11:00", title: "BR96 起飛", d: "以機票時刻為準。時區改回台灣。" },
-      { t: "2/22 06:10", title: "桃園 T2", d: "長榮航廈。" },
-    ],
-  },
-];
+  // ── 總覽 ──
+  function renderStatus() {
+    let text;
+    if (tripIdx < 0) text = `距出發 ${-tripIdx} 天`;
+    else if (inTrip) text = `今天 D${tripIdx + 1}　${DAYS[tripIdx].city}`;
+    else text = "旅程已結束";
+    $("#hero-chip").textContent = `2027.02.06（六）出發　·　${text}`;
+    $("#bar-status").textContent = `2/6 – 2/21　·　${text}`;
+  }
 
-const ROUTE = [
-  ["D1 2/6", "台北夜航→羅馬 FCO"],
-  ["D2–5", "羅馬 4 晚（梵蒂岡 2/8、競技場、2/10 龐貝）"],
-  ["D6–9", "佛羅倫斯 4 晚（烏菲茲、工坊、大衛）"],
-  ["D10–12", "威尼斯（嘉年華後）"],
-  ["D13–15", "米蘭金四角＋Serravalle"],
-  ["D16 2/21", "計程車 → MXP BR96"],
-];
-const WEEK = ["日", "一", "二", "三", "四", "五", "六"];
+  function renderStats() {
+    $("#stats").innerHTML = [
+      ["16", "天", "2/6 夜航到 2/21 起飛"],
+      ["14", "晚", "羅馬 4、佛羅倫斯 4、威尼斯 3、米蘭 3"],
+      ["5", "段火車", "全部 Frecciarossa 對號"],
+      ["4", "人", "三大一小，兩顆大箱"],
+    ].map(([n, u, d]) => `<div><dt>${d}</dt><dd><b>${n}</b>${u}</dd></div>`).join("");
+  }
 
-function addDays(iso, n) {
-  const d = new Date(iso + "T12:00:00");
-  d.setDate(d.getDate() + n);
-  return d;
-}
-function fmtDate(d) {
-  return `${d.getFullYear()}.${String(d.getMonth() + 1).padStart(2, "0")}.${String(d.getDate()).padStart(2, "0")}（${WEEK[d.getDay()]}）`;
-}
+  function renderNow() {
+    const done = store.get(TASK_KEY);
+    const all = sortedTasks(done);
+    const open = all.filter((x) => x.s.key !== "done");
+    const urgent = open.filter((x) => x.s.key === "late" || x.s.key === "now");
+    const upcoming = open.filter((x) => x.s.key === "later" && x.t.from);
+    const show = urgent.concat(upcoming).slice(0, Math.max(4, Math.min(urgent.length, 6)));
+    $("#now-list").innerHTML = show.length
+      ? show.map(({ t, s }) => `
+        <li class="s-${s.key}">
+          <a href="#task-${t.id}">
+            <span class="dot"></span>
+            <span class="now-title">${t.title}</span>
+            <span class="now-when">${s.label}</span>
+          </a>
+        </li>`).join("")
+      : `<li class="empty">全部訂完了。</li>`;
+    const n = TASKS.filter((t) => !done[t.id] && taskState(t, done).key !== "later").length;
+    const badge = $("#tab-count");
+    badge.textContent = n || "";
+    badge.hidden = !n;
+  }
 
-function render() {
-  const start = START_DATE;
-  document.getElementById("start-date").value = START_DATE;
-  document.getElementById("stats").innerHTML = [
-    ["出發", "2027.02.06"],
-    ["地面", "14 晚"],
-    ["住宿", "4 段包棟"],
-    ["回程", "米蘭 MXP"],
-  ].map(([k, v]) => `<div><dt>${k}</dt><dd>${v}</dd></div>`).join("");
+  function renderRoute() {
+    const total = STOPS.reduce((a, s) => a + (s.nights || 0), 0);
+    $("#nightbar").innerHTML = STOPS.filter((s) => s.nights)
+      .map((s) => `<span class="c-${s.k}" style="flex:${s.nights / total}">${s.name} ${s.nights} 晚</span>`).join("");
+    $("#stops").innerHTML = STOPS.map((s) => `
+      <li class="c-${s.k}">
+        <div class="stop-main">
+          <b>${s.name}</b>${s.nights ? `<i>${s.nights} 晚</i>` : ""}
+          <span>${s.sub}</span>
+        </div>
+        ${s.leg ? `<p class="leg">${s.leg}</p>` : ""}
+      </li>`).join("");
+  }
 
-  const sg = document.getElementById("season-grid");
-  if (sg) {
-    sg.innerHTML = SEASON.map(([place, tag, body]) => `
-      <article class="season-card">
-        <p class="tag">${tag}</p>
-        <h3>${place}</h3>
+  function renderCal() {
+    // 週一開頭。2/6 是週六，前面補 5 格空白。
+    const lead = (START.getDay() + 6) % 7;
+    const head = ["一", "二", "三", "四", "五", "六", "日"].map((w) => `<div class="cal-h">${w}</div>`).join("");
+    const blanks = Array.from({ length: lead }, () => `<div class="cal-x"></div>`).join("");
+    const cells = DAYS.map((d, i) => {
+      const date = dayDate(i);
+      const today = i === tripIdx ? " today" : "";
+      return `<a class="cal-d c-${CITY[d.city]}${today}" href="#day-${d.n}">
+        <span class="cal-date">${md(date)}</span>
+        <span class="cal-n">D${d.n}</span>
+        <span class="cal-t">${SHORT[i]}</span>
+      </a>`;
+    }).join("");
+    $("#cal").innerHTML = head + blanks + cells;
+  }
+
+  function renderRisks() {
+    const label = { high: "先解決", mid: "要決定", low: "留意" };
+    $("#risks").innerHTML = RISKS.map((r) => `
+      <article class="risk r-${r.level}">
+        <p class="tag">${label[r.level]}</p>
+        <h3>${r.title}</h3>
+        <p>${r.body}</p>
+      </article>`).join("");
+  }
+
+  function renderSeason() {
+    $("#season-grid").innerHTML = SEASON.map(([place, tag, body]) => `
+      <article class="card">
+        <p class="tag">${place}</p>
+        <h3>${tag}</h3>
         <p>${body}</p>
       </article>`).join("");
+    $("#shop").innerHTML = SHOP.map(([date, k, title, body]) => `
+      <li class="c-${k}">
+        <time>${date}</time>
+        <div><b>${title}</b><span>${body}</span></div>
+      </li>`).join("");
   }
 
-  const tg = document.getElementById("ticket-list");
-  if (tg) {
-    tg.innerHTML = TICKETS.map((tk) => `
-      <article class="ticket ${tk.must ? "must" : ""} ${tk.premium ? "has-premium" : ""}">
-        <p class="when">${tk.must ? "必訂" : "建議"}　·　${tk.when}</p>
-        <h3>${tk.title}</h3>
-        <p>${tk.standard}</p>
-        ${tk.premium ? `<div class="premium ${tk.premium.rec ? "rec" : ""}"><strong>高級艙等：${tk.premium.name}</strong><p>${tk.premium.note}</p></div>` : ""}
-      </article>`).join("");
-  }
-
-  document.getElementById("route-line").innerHTML = ROUTE.map(
-    ([d, t]) => `<li><b>${d}</b>${t}</li>`
-  ).join("");
-
-  document.getElementById("compare-body").innerHTML = COMPARE.map(
-    (r) => `<tr>${r.map((c) => `<td>${c}</td>`).join("")}</tr>`
-  ).join("");
-
-  document.getElementById("booking-list").innerHTML = BOOKINGS.map((b) => `<li>${b}</li>`).join("");
-
-  const saved = JSON.parse(localStorage.getItem("j-check-italy") || "{}");
-  document.getElementById("check-grid").innerHTML = CHECKS.map((c, i) => `
-    <label><input type="checkbox" data-i="${i}" ${saved[i] ? "checked" : ""} />${c}</label>
-  `).join("");
-
-  const rail = document.getElementById("day-rail");
-  const list = document.getElementById("day-list");
-  rail.innerHTML = "";
-  list.innerHTML = "";
-
-  DAYS.forEach((day, idx) => {
-    const dateLabel = start ? fmtDate(addDays(start, idx)) : `第 ${day.n} 天`;
-    const a = document.createElement("a");
-    a.href = `#day-${day.n}`;
-    a.innerHTML = `D${day.n}<small>${day.city}</small>`;
-    a.addEventListener("click", () => {
-      document.querySelectorAll(".day").forEach((d) => d.classList.remove("open"));
-      const target = document.getElementById(`day-${day.n}`);
-      if (target) {
-        target.classList.add("open");
-        target.querySelector(".day-summary").setAttribute("aria-expanded", "true");
-      }
-    });
-    rail.appendChild(a);
-
-    const el = document.createElement("article");
-    el.className = "day" + (idx === 1 ? " open" : "");
-    el.id = `day-${day.n}`;
-    el.innerHTML = `
-      <button class="day-summary" type="button" aria-expanded="${idx === 1}">
-        <img class="day-thumb" src="${day.cover}" alt="${day.title}" onerror="this.onerror=null;this.src='photos/duomo.jpg'" />
-        <div class="day-meta">
-          <h3>D${day.n}　${day.city}　${day.title}</h3>
-          <p>${dateLabel}　·　${day.stay}</p>
-        </div>
-        <div class="pills">
-          <span class="pill ${day.rent.yes ? "ok" : "no"}">${day.rent.label}</span>
-          <span class="pill hotel">飯店 ${day.hotel.checkIn === "已入住" || day.hotel.checkIn === "—" ? day.hotel.arrive : day.hotel.checkIn + " 入住"}</span>
-        </div>
-      </button>
-      <div class="day-body">
-        <div class="day-grid">
-          <div>
-            <div class="photos">
-              ${day.photos.map((p) => `
-                <figure>
-                  <img src="${p.src}" alt="${p.cap}" data-cap="${p.cap}" onerror="this.onerror=null;this.src='photos/duomo.jpg'" />
+  // ── 每日 ──
+  function dayHtml(day) {
+    const i = day.n - 1;
+    const date = dayDate(i);
+    const k = CITY[day.city];
+    const tix = TASKS.filter((t) => t.days && t.days.includes(day.n) && t.must);
+    const isEve = (t) => /^\d\d:\d\d$/.test(t) && t >= "18:00";
+    let eveMarked = false;
+    const slots = day.slots.map((s) => {
+      let sep = "";
+      if (!eveMarked && isEve(s.t)) { eveMarked = true; sep = `<li class="eve-sep">晚上</li>`; }
+      return `${sep}<li class="${s.buf ? "buf" : ""}${isEve(s.t) ? " eve" : ""}">
+        <time>${s.t}</time>
+        <div><b>${s.title}</b>${s.buf ? `<em>不能晚</em>` : ""}<span>${s.d}</span></div>
+      </li>`;
+    }).join("");
+    const stay = day.hotel.checkIn === "—"
+      ? `<dt>今晚</dt><dd>${day.hotel.name}　${day.hotel.arrive}</dd>`
+      : `<dt>今晚</dt><dd>${day.hotel.name}</dd><dt>抵達</dt><dd>${day.hotel.arrive}${/^\d/.test(day.hotel.checkIn) ? `（標準入住 ${day.hotel.checkIn}）` : ""}</dd>`;
+    return `
+      <article class="day c-${k}${i === tripIdx ? " today" : ""}" id="day-${day.n}">
+        <button class="day-sum" type="button" aria-expanded="false" aria-controls="day-body-${day.n}">
+          <span class="day-date"><b>${md(date)}</b><i>週${WEEK[date.getDay()]}</i></span>
+          <img class="day-thumb" src="${day.cover}" alt="" loading="lazy" />
+          <span class="day-meta">
+            <span class="day-n">D${day.n}　${day.city}${i === tripIdx ? "　· 今天" : ""}</span>
+            <strong>${day.title}</strong>
+            <span class="badges">
+              <span class="badge">${day.transport.mode}</span>
+              ${tix.map((t) => `<span class="badge tix">要訂票</span>`).slice(0, 1).join("")}
+            </span>
+          </span>
+          <span class="chev" aria-hidden="true"></span>
+        </button>
+        <div class="day-body" id="day-body-${day.n}" hidden>
+          <div class="day-grid">
+            <ol class="timeline">${slots}</ol>
+            <aside>
+              <div class="box">
+                <h4>交通</h4>
+                <p><b>${day.transport.mode}</b></p>
+                <p>${day.transport.detail}</p>
+                <p class="note">${day.rent.reason}</p>
+              </div>
+              <div class="box">
+                <h4>住宿</h4>
+                <dl class="kv">${stay}</dl>
+                <p class="note">${day.stay}</p>
+              </div>
+              ${tix.length ? `<div class="box">
+                <h4>這天用到的票</h4>
+                <ul class="tix-list">${tix.map((t) => `<li><a href="#task-${t.id}">${t.title}</a></li>`).join("")}</ul>
+              </div>` : ""}
+              <div class="photos">
+                ${day.photos.map((p) => `<figure>
+                  <img src="${p.src}" alt="${p.cap}" loading="lazy" />
                   <figcaption>${p.cap}</figcaption>
                 </figure>`).join("")}
-            </div>
-            <ol class="timeline">
-              ${day.slots.map((s) => `
-                <li class="${s.buf ? "buf" : ""}">
-                  <time>${s.t}</time>
-                  <div>
-                    <div class="tl-title">${s.title}</div>
-                    <div class="tl-detail">${s.d}</div>
-                  </div>
-                </li>`).join("")}
-            </ol>
+              </div>
+            </aside>
           </div>
-          <aside>
-            <div class="transport-box">
-              <h4>交通　／　要不要租車</h4>
-              <dl class="kv">
-                <dt>裁決</dt><dd><strong>${day.rent.label}</strong></dd>
-                <dt>大眾運輸</dt><dd>${day.transport.detail}</dd>
-                <dt>若開車</dt><dd>${day.transport.drive}</dd>
-              </dl>
-              <p class="reason">${day.rent.reason}</p>
-            </div>
-            <div class="hotel-box">
-              <h4>飯店抵達</h4>
-              <dl class="kv">
-                <dt>住宿</dt><dd>${day.hotel.name}</dd>
-                <dt>抵達／入住</dt><dd>${day.hotel.arrive}</dd>
-                <dt>標準 check-in</dt><dd>${day.hotel.checkIn}</dd>
-              </dl>
-            </div>
-          </aside>
+          <nav class="day-nav">
+            ${day.n > 1 ? `<a href="#day-${day.n - 1}">← D${day.n - 1}</a>` : `<span></span>`}
+            ${day.n < DAYS.length ? `<a href="#day-${day.n + 1}">D${day.n + 1} →</a>` : `<span></span>`}
+          </nav>
         </div>
-      </div>
-    `;
-    el.querySelector(".day-summary").addEventListener("click", () => {
-      const open = el.classList.toggle("open");
-      el.querySelector(".day-summary").setAttribute("aria-expanded", open);
+      </article>`;
+  }
+
+  function renderDays() {
+    $("#strip").innerHTML = DAYS.map((d, i) => `
+      <a class="c-${CITY[d.city]}${i === tripIdx ? " today" : ""}" href="#day-${d.n}" data-n="${d.n}">
+        <b>${md(dayDate(i))}</b><span>${SHORT[i]}</span>
+      </a>`).join("");
+
+    const byN = (n) => DAYS[n - 1];
+    const stayOf = (key) => STAYS.find((s) => s.id === key);
+    let html = dayHtml(byN(1));
+    GROUPS.forEach((g) => {
+      const s = stayOf(g.key);
+      const a = noon(s.inn), b = noon(s.out);
+      html += `
+        <header class="city-head c-${g.key}">
+          <h3>${g.name}</h3>
+          <p>${md(a)} – ${md(b)}　·　${s.nights} 晚　·　${s.place.replace(/^\S+\s/, "")}</p>
+        </header>` + g.days.map((n) => dayHtml(byN(n))).join("");
     });
-    list.appendChild(el);
-  });
+    html += `<header class="city-head c-fly"><h3>回程</h3><p>2/21 米蘭 MXP → 2/22 清晨桃園</p></header>` + dayHtml(byN(16));
+    $("#day-list").innerHTML = html;
+  }
 
-  bindLightbox();
-}
+  function setDay(el, open) {
+    el.classList.toggle("open", open);
+    $(".day-sum", el).setAttribute("aria-expanded", open);
+    $(".day-body", el).hidden = !open;
+  }
+  function openDay(n, scroll) {
+    const el = $(`#day-${n}`);
+    if (!el) return;
+    setDay(el, true);
+    $$("#strip a").forEach((a) => a.classList.toggle("on", +a.dataset.n === n));
+    const chip = $(`#strip a[data-n="${n}"]`);
+    if (chip) chip.scrollIntoView({ block: "nearest", inline: "center" });
+    if (scroll) el.scrollIntoView({ block: "start" });
+  }
+  function syncToggleAll() {
+    const allOpen = $$(".day").every((d) => d.classList.contains("open"));
+    $("#toggle-all").textContent = allOpen ? "全部收合" : "全部展開";
+  }
 
-function bindLightbox() {
-  const box = document.getElementById("lightbox");
-  const img = box.querySelector("img");
-  const p = box.querySelector("p");
-  document.querySelectorAll(".photos img").forEach((el) => {
-    el.addEventListener("click", () => {
-      img.src = el.src;
-      img.alt = el.alt;
-      p.textContent = el.dataset.cap || el.alt;
-      box.hidden = false;
+  // ── 待訂 ──
+  function renderTasks() {
+    const done = store.get(TASK_KEY);
+    const all = sortedTasks(done);
+    const sections = [
+      ["late", "已過建議期限"],
+      ["now", "現在可以訂"],
+      ["later", "還沒到時間"],
+      ["done", "已完成"],
+    ];
+    $("#task-list").innerHTML = sections.map(([key, title]) => {
+      const rows = all.filter((x) => x.s.key === key);
+      if (!rows.length) return "";
+      return `<section class="task-group g-${key}">
+        <h3>${title}<i>${rows.length}</i></h3>
+        ${rows.map(({ t, s }) => `
+          <article class="task s-${s.key}" id="task-${t.id}">
+            <label class="task-check">
+              <input type="checkbox" data-task="${t.id}" ${done[t.id] ? "checked" : ""} />
+              <span class="sr">標記完成：${t.title}</span>
+            </label>
+            <div class="task-main">
+              <p class="task-when">${t.must ? "必訂" : "建議"}　·　${s.label}</p>
+              <h4>${t.title}</h4>
+              <p>${t.body}</p>
+              ${t.premium ? `<p class="premium${t.premium.rec ? " rec" : ""}"><b>${t.premium.rec ? "值得升級" : "可選升級"}：${t.premium.name}</b>${t.premium.note}</p>` : ""}
+              ${t.url ? `<a class="btn small" href="${t.url}" ${t.url[0] === "#" ? "" : `target="_blank" rel="noopener"`}>${t.link}</a>` : ""}
+            </div>
+          </article>`).join("")}
+      </section>`;
+    }).join("");
+    const n = TASKS.filter((t) => done[t.id]).length;
+    progress($("#book-progress"), n, TASKS.length);
+  }
+
+  function progress(el, n, total) {
+    el.innerHTML = `<span>${n} / ${total}</span><div class="meter"><i style="width:${(n / total) * 100}%"></i></div>`;
+  }
+
+  // ── 住宿 ──
+  function renderStays() {
+    $("#hotel-list").innerHTML = STAYS.map((s) => {
+      const apt = aptTotal(s), h2 = hotel3Total(s), hi = highHotelTotal(s), hiApt = highAptTotal(s);
+      const a = noon(s.inn), b = noon(s.out);
+      return `
+      <article class="stay c-${s.id}">
+        <header>
+          <div>
+            <h3>${s.place}</h3>
+            <p>${s.why}</p>
+          </div>
+          <p class="stay-dates"><b>${md(a)} – ${md(b)}</b>${s.nights} 晚</p>
+        </header>
+        <div class="stay-opts">
+          <div class="opt pick">
+            <p class="tag">建議　·　整套公寓</p>
+            <h4>${s.apt.name}</h4>
+            <p>${s.apt.note}</p>
+            <p class="price"><b>${nt(apt)}</b>${s.nights} 晚　·　每晚約 € ${s.apt.night}</p>
+            <div class="btns">
+              <a class="btn small" href="${bookingApt(s.apt.search, s.inn, s.out)}" target="_blank" rel="noopener">Booking 整套</a>
+              <a class="btn small ghost" href="${airbnbSearch(s.apt.search, s.inn, s.out)}" target="_blank" rel="noopener">Airbnb</a>
+            </div>
+          </div>
+          <div class="opt">
+            <p class="tag">對照　·　飯店 ${PARTY.hotelRooms} 間</p>
+            <h4>${s.hotel3.name}</h4>
+            <p>${s.hotel3.note}</p>
+            <p class="price"><b>${nt(h2)}</b>比整套多 ${nt(h2 - apt)}</p>
+            <div class="btns">
+              <a class="btn small ghost" href="${bookingHotelSearch(s.place, s.inn, s.out)}" target="_blank" rel="noopener">Booking ${PARTY.hotelRooms} 間</a>
+            </div>
+          </div>
+          <div class="opt">
+            <p class="tag">最高等</p>
+            <h4>${s.high.name}</h4>
+            <p>${s.high.note}</p>
+            <p class="price"><b>${nt(hi)}</b>${PARTY.hotelRooms} 間　·　豪華整套約 ${nt(hiApt)}</p>
+            <div class="btns">
+              <a class="btn small ghost" href="${bookingHotelSearch(s.place, s.inn, s.out)}" target="_blank" rel="noopener">Booking 搜尋</a>
+            </div>
+          </div>
+        </div>
+      </article>`;
+    }).join("");
+  }
+
+  // ── 交通 ──
+  function renderMove() {
+    $("#legs").innerHTML = COMPARE.map(([leg, train, taxi]) => `
+      <article class="leg-card">
+        <h3>${leg}</h3>
+        <dl class="kv">
+          <dt>大眾運輸</dt><dd>${train}</dd>
+          <dt>計程車</dt><dd>${taxi}</dd>
+        </dl>
+      </article>`).join("");
+    $("#luggage-body").innerHTML = LUGGAGE.map(([d, leg, how]) =>
+      `<tr><td class="mono">${d}</td><td>${leg}</td><td>${how}</td></tr>`).join("");
+  }
+
+  // ── 預算 ──
+  function renderBudget() {
+    const groups = [];
+    let std = 0, high = 0;
+    BUDGET_ROWS.forEach((row) => {
+      const s = rowStd(row), h = rowHigh(row);
+      std += s; high += h;
+      let g = groups.find((x) => x.name === row.group);
+      if (!g) { g = { name: row.group, std: 0, high: 0, rows: [] }; groups.push(g); }
+      g.std += s; g.high += h; g.rows.push({ row, s, h });
     });
-  });
-  box.querySelector(".lb-close").onclick = () => { box.hidden = true; };
-  box.onclick = (e) => { if (e.target === box) box.hidden = true; };
-}
 
-function loadCredits() {
-  fetch("photos/italy-credits.json")
-    .then((r) => r.ok ? r.json() : [])
-    .then((rows) => {
-      const ul = document.getElementById("credit-list");
-      if (!rows.length) {
-        ul.innerHTML = "<li>照片來自 Wikimedia Commons，授權見各檔案頁。米蘭圖與瑞士頁共用。</li>";
+    $("#budget-summary").innerHTML = `
+      <article>
+        <p class="tag">普通</p>
+        <h3>${nt(std)}</h3>
+        <p>每人約 ${nt(std / PARTY.size)}</p>
+        <p class="muted">經濟艙、Freccia 2 等、整套公寓</p>
+      </article>
+      <article class="high">
+        <p class="tag">全部最高等</p>
+        <h3>${nt(high)}</h3>
+        <p>每人約 ${nt(high / PARTY.size)}</p>
+        <p class="muted">商務艙拆票、Freccia Business、五星 ${PARTY.hotelRooms} 間</p>
+      </article>`;
+
+    const bar = (label, key, total) => `
+      <div class="bbar">
+        <p><b>${label}</b><span>${nt(total)}</span></p>
+        <div class="bbar-track">${groups.map((g, i) =>
+          `<i class="g${i}" style="flex:${g[key] / total}" title="${g.name} ${nt(g[key])}"></i>`).join("")}</div>
+      </div>`;
+    $("#budget-bars").innerHTML = bar("普通", "std", std) + bar("最高等", "high", high) + `
+      <ul class="legend">${groups.map((g, i) => `
+        <li><i class="g${i}"></i><b>${g.name}</b><span>${nt(g.std)}　／　${nt(g.high)}</span></li>`).join("")}</ul>`;
+
+    $("#budget-body").innerHTML = groups.map((g) => `
+      <tr class="grp"><th>${g.name}</th><th>${nt(g.std)}</th><th>${nt(g.high)}</th></tr>
+      ${g.rows.map(({ row, s, h }) => `<tr>
+        <td>${row.name}</td>
+        <td><b>${nt(s)}</b><span class="sub">${rowStdNote(row)}</span></td>
+        <td><b>${nt(h)}</b><span class="sub">${rowHighNote(row)}</span></td>
+      </tr>`).join("")}`).join("");
+    $("#budget-foot").innerHTML = `
+      <tr><th>四人合計</th><th>${nt(std)}</th><th>${nt(high)}</th></tr>
+      <tr><th>每人</th><th>${nt(std / PARTY.size)}</th><th>${nt(high / PARTY.size)}</th></tr>`;
+  }
+
+  // ── 清單 ──
+  function renderPack() {
+    const saved = store.get(PACK_KEY);
+    let total = 0, n = 0;
+    $("#check-groups").innerHTML = CHECK_GROUPS.map(([name, items], gi) => {
+      const rows = items.map((c, ii) => {
+        const key = `${gi}-${ii}`;
+        total++; if (saved[key]) n++;
+        return `<label><input type="checkbox" data-pack="${key}" ${saved[key] ? "checked" : ""} /><span>${c}</span></label>`;
+      }).join("");
+      const got = items.filter((_, ii) => saved[`${gi}-${ii}`]).length;
+      return `<section class="check-group"><h3>${name}<i>${got} / ${items.length}</i></h3>${rows}</section>`;
+    }).join("");
+    progress($("#pack-progress"), n, total);
+  }
+
+  // ── 分頁 ──
+  function route() {
+    let h = decodeURIComponent(location.hash.slice(1)) || "overview";
+    let day = null, task = null;
+    let m = h.match(/^day-(\d+)$/);
+    if (m) { day = +m[1]; h = "days"; }
+    m = h.match(/^task-(.+)$/);
+    if (m) { task = m[1]; h = "book"; }
+    h = ALIAS[h] || h;
+    if (!VIEWS.includes(h)) h = "overview";
+    $$(".view").forEach((v) => v.classList.toggle("on", v.id === h));
+    $$("#tabs a").forEach((a) => {
+      const on = a.getAttribute("href") === "#" + h;
+      a.classList.toggle("on", on);
+      if (on) { a.setAttribute("aria-current", "page"); a.scrollIntoView({ block: "nearest", inline: "center" }); }
+      else a.removeAttribute("aria-current");
+    });
+    if (day) { openDay(day, true); syncToggleAll(); }
+    else if (task) {
+      const el = document.getElementById("task-" + task);
+      if (el) { el.scrollIntoView({ block: "center" }); el.classList.add("flash"); setTimeout(() => el.classList.remove("flash"), 1600); }
+    } else window.scrollTo({ top: 0, behavior: "instant" });
+  }
+
+  // ── 事件 ──
+  function bind() {
+    $("#day-list").addEventListener("click", (e) => {
+      const sum = e.target.closest(".day-sum");
+      if (sum) {
+        const el = sum.closest(".day");
+        setDay(el, !el.classList.contains("open"));
+        syncToggleAll();
         return;
       }
-      ul.innerHTML = rows.map((c) => {
-        const artist = (c.artist || "").replace(/<[^>]+>/g, "");
-        return `<li><a href="${c.commons}" target="_blank" rel="noopener">${c.file}</a>　${c.license || ""}　${artist}</li>`;
-      }).join("") + "<li>米蘭大教堂、迴廊、最後的晚餐等與瑞士頁共用，見 photos/credits.json。</li>";
-    })
-    .catch(() => {
-      document.getElementById("credit-list").innerHTML = "<li>Wikimedia Commons</li>";
+      const img = e.target.closest(".photos img");
+      if (img) showLightbox(img);
     });
-}
+    $("#toggle-all").addEventListener("click", () => {
+      const days = $$(".day");
+      const open = !days.every((d) => d.classList.contains("open"));
+      days.forEach((d) => setDay(d, open));
+      syncToggleAll();
+    });
+    $("#task-list").addEventListener("change", (e) => {
+      const id = e.target.dataset.task;
+      if (!id) return;
+      const done = store.get(TASK_KEY);
+      done[id] = e.target.checked;
+      store.set(TASK_KEY, done);
+      renderTasks();
+      renderNow();
+    });
+    $("#check-groups").addEventListener("change", (e) => {
+      const key = e.target.dataset.pack;
+      if (!key) return;
+      const saved = store.get(PACK_KEY);
+      saved[key] = e.target.checked;
+      store.set(PACK_KEY, saved);
+      renderPack();
+    });
+    $("#pack-reset").addEventListener("click", () => { store.set(PACK_KEY, {}); renderPack(); });
 
-document.getElementById("check-grid").addEventListener("change", (e) => {
-  if (e.target.matches("input[type=checkbox]")) {
-    const saved = JSON.parse(localStorage.getItem("j-check-italy") || "{}");
-    saved[e.target.dataset.i] = e.target.checked;
-    localStorage.setItem("j-check-italy", JSON.stringify(saved));
+    const box = $("#lightbox");
+    const close = () => { box.hidden = true; };
+    $(".lb-close", box).addEventListener("click", close);
+    box.addEventListener("click", (e) => { if (e.target === box) close(); });
+    document.addEventListener("keydown", (e) => { if (e.key === "Escape") close(); });
+
+    window.addEventListener("hashchange", route);
+
+    // 黏在頂端的日期列要知道 header 多高
+    const head = $("#head");
+    const setH = () => document.documentElement.style.setProperty("--head-h", head.offsetHeight + "px");
+    setH();
+    if (window.ResizeObserver) new ResizeObserver(setH).observe(head);
+    else window.addEventListener("resize", setH);
   }
-});
 
-document.addEventListener("keydown", (e) => {
-  if (e.key === "Escape") document.getElementById("lightbox").hidden = true;
-});
+  function showLightbox(img) {
+    const box = $("#lightbox");
+    $("img", box).src = img.src;
+    $("img", box).alt = img.alt;
+    $("p", box).textContent = img.alt;
+    box.hidden = false;
+  }
 
-const heroCycle = [
-  ["photos/italy/venice-sanmarco.jpg", "威尼斯聖馬可廣場"],
-  ["photos/last-supper.jpg", "最後的晚餐"],
-  ["photos/italy/florence-duomo.jpg", "佛羅倫斯主教堂"],
-  ["photos/italy/rome-colosseum.jpg", "羅馬競技場"],
-  ["photos/italy/florence-oltrarno.jpg", "佛羅倫斯 Oltrarno"],
-  ["photos/italy/pisa.jpg", "比薩斜塔，2/13 才決定去不去"],
-  ["photos/italy/pompeii.jpg", "龐貝廣場"],
-  ["photos/italy/rome-vatican.jpg", "梵蒂岡聖伯多祿"],
-];
-let heroI = 0;
-setInterval(() => {
-  heroI = (heroI + 1) % heroCycle.length;
-  const img = document.getElementById("hero-img");
-  img.src = heroCycle[heroI][0];
-  img.alt = heroCycle[heroI][1];
-  const cap = img.parentElement.querySelector("figcaption");
-  if (cap) cap.textContent = heroCycle[heroI][1] + "　·　Wikimedia Commons 實拍";
-}, 7000);
+  // ── 首圖輪播 ──
+  function heroCycle() {
+    const shots = [
+      ["photos/italy/rome-colosseum.jpg", "羅馬競技場"],
+      ["photos/italy/florence-duomo.jpg", "佛羅倫斯主教堂"],
+      ["photos/italy/venice-sanmarco.jpg", "威尼斯聖馬可廣場"],
+      ["photos/italy/milan-montenapoleone.jpg", "米蘭 Via Montenapoleone"],
+      ["photos/italy/pompeii.jpg", "龐貝"],
+    ];
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const img = $("#hero-img"), cap = $("#hero-cap");
+    let i = 0;
+    setInterval(() => {
+      if (!$("#overview").classList.contains("on") || document.hidden) return;
+      i = (i + 1) % shots.length;
+      const next = new Image();
+      next.onload = () => {
+        img.classList.add("fade");
+        setTimeout(() => {
+          img.src = shots[i][0];
+          img.alt = shots[i][1];
+          cap.textContent = shots[i][1] + "　·　Wikimedia Commons";
+          img.classList.remove("fade");
+        }, 400);
+      };
+      next.src = shots[i][0];
+    }, 8000);
+  }
 
-render();
-loadCredits();
+  function loadCredits() {
+    const ul = $("#credit-list");
+    fetch("photos/italy-credits.json")
+      .then((r) => (r.ok ? r.json() : []))
+      .then((rows) => {
+        ul.innerHTML = rows.map((c) => {
+          const artist = (c.artist || "").replace(/<[^>]+>/g, "");
+          return `<li><a href="${c.commons}" target="_blank" rel="noopener">${c.file}</a>　${c.license || ""}　${artist}</li>`;
+        }).join("") + "<li>米蘭大教堂、迴廊、最後的晚餐與瑞士頁共用，見 photos/credits.json。</li>";
+      })
+      .catch(() => { ul.innerHTML = "<li>Wikimedia Commons，授權見各檔案頁。</li>"; });
+  }
+
+  renderStatus();
+  renderStats();
+  renderNow();
+  renderRoute();
+  renderCal();
+  renderRisks();
+  renderSeason();
+  renderDays();
+  renderTasks();
+  renderStays();
+  renderMove();
+  renderBudget();
+  renderPack();
+  bind();
+  // 旅途中預設打開今天；出發前打開落地那天。
+  setDay($(`#day-${inTrip ? tripIdx + 1 : 2}`), true);
+  route();
+  heroCycle();
+  loadCredits();
+})();
