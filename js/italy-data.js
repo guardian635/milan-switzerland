@@ -97,6 +97,12 @@ const TASKS = [
     url: "https://palazzoducale.visitmuve.it/en/", link: "visitmuve.it",
   },
   {
+    id: "sanmarco", must: false, from: "2027-01-01", due: "2027-02-04", days: [11],
+    title: "聖馬可大教堂　2/16（二）",
+    body: "官方網站訂 11:30 前後的時段，排在總督宮之後。只買大教堂本體，票面 €10；黃金祭壇屏和博物館陽台是加購，各再加 €10，帶小孩不用全買。兒童票價和開放時間訂票時再確認（查到是週一到週六 09:30–17:15）。",
+    url: "https://tickets.basilicasanmarco.it/en/", link: "tickets.basilicasanmarco.it",
+  },
+  {
     id: "etias", must: true, from: "2027-01-06", due: "2027-01-23",
     title: "確認 ETIAS 是否上路",
     body: "目前官方寫尚未運作。出發前再查一次；上路的話四人各自線上申請，€20／人（未滿 18 免費）。只認 europa.eu 官方網站。",
@@ -167,6 +173,7 @@ const CHECK_GROUPS = [
     "萬神殿 2/11",
     "烏菲茲 2/13、學院 2/14",
     "總督宮 2/16",
+    "聖馬可大教堂 2/16",
     "《最後的晚餐》2/18",
     "米蘭大教堂屋頂 2/18",
     "Serravalle 接駁 2/19",
@@ -216,7 +223,7 @@ const STOPS = [
   { k: "fly", name: "台北", sub: "2/6（六）夜航", leg: "華航直飛約 14 時" },
   { k: "rome", name: "羅馬", nights: 5, sub: "2/7–12　梵蒂岡、競技場、龐貝、舊城", leg: "Freccia 1 時 30 分" },
   { k: "florence", name: "佛羅倫斯", nights: 3, sub: "2/12–15　烏菲茲、工坊、大衛", leg: "Freccia 2 時 05 分" },
-  { k: "venice", name: "威尼斯", nights: 2, sub: "2/15–17　總督宮、里亞托", leg: "Freccia 2 時 25 分" },
+  { k: "venice", name: "威尼斯", nights: 2, sub: "2/15–17　總督宮、聖馬可大教堂、里亞托", leg: "Freccia 2 時 25 分" },
   { k: "milan", name: "米蘭", nights: 4, sub: "2/17–21　最後的晚餐、Outlet、金四角", leg: "長榮 BR96 約 12 時" },
   { k: "fly", name: "台北", sub: "2/22（一）清晨" },
 ];
@@ -455,20 +462,21 @@ const DAYS = [
     ],
   },
   {
-    n: 11, city: "威尼斯", title: "總督宮＋Mercerie",
+    n: 11, city: "威尼斯", title: "總督宮、聖馬可大教堂、Mercerie",
     stay: "威尼斯第 2 晚　2/16 週二",
     cover: "photos/italy/venice-rialto.jpg",
     rent: { yes: false, label: "不租車", reason: "走路＋vaporetto。" },
     hotel: { name: "續住；今晚打包", arrive: "已在公寓", checkIn: "已入住" },
     photos: [
-      { src: "photos/italy/venice-sanmarco.jpg", cap: "總督宮" },
+      { src: "photos/italy/venice-sanmarco.jpg", cap: "總督宮和大教堂在同一個廣場" },
       { src: "photos/italy/venice-rialto.jpg", cap: "里亞托逛街" },
       { src: "photos/italy/venice-canal.jpg", cap: "1 號線看燈" },
     ],
     transport: { mode: "步行／vaporetto", detail: "Mercerie 約 15–20 分。傍晚 1 號線買單程票，€9.50／人，75 分鐘有效。當天會搭三趟以上才換 1 日卡 €25。", drive: "無法駕駛。" },
     slots: [
-      { t: "09:00", title: "總督宮", d: "官方票。" },
-      { t: "12:30", title: "午餐", d: "離開廣場。" },
+      { t: "09:00", title: "總督宮", d: "官方票。約 2 小時，嘆息橋在動線裡。" },
+      { t: "11:30", title: "聖馬可大教堂", d: "就在隔壁。官方網站訂時段票，只買大教堂本體（€10）就好，裡面約 30–40 分。肩膀膝蓋要遮，大背包要寄放。" },
+      { t: "12:45", title: "午餐", d: "離開廣場。" },
       { t: "15:00", title: "Mercerie → 里亞托", d: "紙品、面具工坊。大買仍留米蘭。" },
       { t: "17:30", title: "vaporetto 1 號線", d: "天黑看燈。" },
       { t: "18:45", title: "Cannaregio aperitivo", d: "河邊。" },
@@ -796,8 +804,8 @@ const BUDGET_ROWS = [
   },
   {
     group: "門票",
-    name: "威尼斯總督宮＋聖馬可博物館",
-    std: { twd: twd(30 * 3 + 15, "EUR"), note: "街道免費。總督宮兒童減免依年齡，這裡先按一張半票。" },
+    name: "威尼斯總督宮＋聖馬可大教堂",
+    std: { twd: twd(30 * 3 + 15 + 10 * 4, "EUR"), note: "總督宮兒童先按一張半票。大教堂只買本體，€10 × 4，兒童票價未確認先算全票。" },
     high: { twd: twd(85 * 4, "EUR"), note: "含導覽。舞會不排。" },
   },
   {
