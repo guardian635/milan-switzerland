@@ -5,10 +5,10 @@
   const $$ = (s, r = document) => Array.from(r.querySelectorAll(s));
   const WEEK = ["日", "一", "二", "三", "四", "五", "六"];
   const CITY = { 台北: "fly", 台北方向: "fly", 羅馬: "rome", 龐貝: "rome", 佛羅倫斯: "florence", 威尼斯: "venice", 米蘭: "milan" };
-  const SHORT = ["起飛", "落地", "梵蒂岡", "競技場", "龐貝", "到佛羅倫斯", "烏菲茲", "留城／斜塔", "大衛", "到威尼斯", "總督宮", "到米蘭", "最後的晚餐", "Outlet", "金四角", "回程"];
+  const SHORT = ["起飛", "落地", "梵蒂岡", "競技場", "龐貝", "舊城", "到佛羅倫斯", "烏菲茲", "大衛", "到威尼斯", "總督宮", "到米蘭", "最後的晚餐", "Outlet", "金四角", "回程"];
   const GROUPS = [
-    { key: "rome", name: "羅馬", days: [2, 3, 4, 5] },
-    { key: "florence", name: "佛羅倫斯", days: [6, 7, 8, 9] },
+    { key: "rome", name: "羅馬", days: [2, 3, 4, 5, 6] },
+    { key: "florence", name: "佛羅倫斯", days: [7, 8, 9] },
     { key: "venice", name: "威尼斯", days: [10, 11] },
     { key: "milan", name: "米蘭", days: [12, 13, 14, 15] },
   ];
@@ -25,6 +25,12 @@
     set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) { /* 私密視窗 */ } },
   };
   const TASK_KEY = "j-italy-tasks";
+  // 資料裡標 done 的預設打勾；使用者自己勾過的以瀏覽器紀錄為準。
+  const taskDone = () => {
+    const d = {};
+    TASKS.forEach((t) => { if (t.done) d[t.id] = true; });
+    return Object.assign(d, store.get(TASK_KEY));
+  };
   const PACK_KEY = "j-italy-pack";
 
   // ── 日期 ──
@@ -63,14 +69,14 @@
   function renderStats() {
     $("#stats").innerHTML = [
       ["16", "天", "2/6 夜航到 2/21 起飛"],
-      ["14", "晚", "羅馬 4、佛羅倫斯 4、威尼斯 2、米蘭 4"],
+      ["14", "晚", "羅馬 5、佛羅倫斯 3、威尼斯 2、米蘭 4"],
       ["5", "段火車", "全部 Frecciarossa 對號"],
       ["4", "人", "三大一小，兩顆大箱"],
     ].map(([n, u, d]) => `<div><dt>${d}</dt><dd><b>${n}</b>${u}</dd></div>`).join("");
   }
 
   function renderNow() {
-    const done = store.get(TASK_KEY);
+    const done = taskDone();
     const all = sortedTasks(done);
     const open = all.filter((x) => x.s.key !== "done");
     const urgent = open.filter((x) => x.s.key === "late" || x.s.key === "now");
@@ -259,7 +265,7 @@
 
   // ── 待訂 ──
   function renderTasks() {
-    const done = store.get(TASK_KEY);
+    const done = taskDone();
     const all = sortedTasks(done);
     const sections = [
       ["late", "已過建議期限"],
