@@ -78,9 +78,9 @@ const TASKS = [
     premium: { name: "官方早場", rec: true, note: "落地隔天，早場人少。" },
   },
   {
-    id: "uffizi", must: true, from: "2026-12-01", due: "2027-01-09", days: [8, 9],
+    id: "uffizi", must: true, from: "2026-12-20", due: "2027-01-16", days: [8, 9],
     title: "烏菲茲 2/13（六）＋學院 2/14（日）",
-    body: "官方時段票。兩館不要同一天。未滿 18 免費仍要預約。週末人多，兩館都訂最早場。",
+    body: "2027 年的票還沒開賣（12/10 查），官方沒有公布日期，「12/20 起」是估的，每週看一次。兩館是不同網站：烏菲茲選「GLI UFFIZI - INGRESSO」（不是 SCUOLE）；學院從 galleriaaccademiafirenze.it 點進 B-ticket，買單館票，不買 48／72 小時聯票。各訂 3 張 Intero 加 1 張 18 歲以下 Gratuito，同一筆訂單、最早場。",
     url: "https://www.uffizi.it/en/tickets", link: "uffizi.it",
   },
   {
