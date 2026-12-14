@@ -320,11 +320,11 @@
         </header>
         <div class="stay-opts one">
           <div class="opt pick">
-            <p class="tag">已訂　·　${k.rooms} 間　·　${k.room}</p>
+            <p class="tag">已訂${k.rooms ? `　·　${k.rooms} 間　·　${k.room}` : ""}</p>
             <p><b>位置</b>　${k.near}</p>
             <p><b>優惠</b>　${k.perks}</p>
             <p><b>取消</b>　${k.cancel}</p>
-            <p class="price"><b>${nt(twd(k.total, k.cur))}</b>€ ${k.total.toLocaleString("en-US")} 含稅　·　${k.rooms} 間 × ${s.nights} 晚</p>
+            ${k.total ? `<p class="price"><b>${nt(twd(k.total, k.cur))}</b>€ ${k.total.toLocaleString("en-US")} 含稅　·　${k.rooms} 間 × ${s.nights} 晚</p>` : `<p class="price">房價還沒登記，預算頁先用估的。</p>`}
           </div>
         </div>
       </article>`;

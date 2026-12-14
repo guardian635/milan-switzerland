@@ -17,7 +17,7 @@ const COMPARE = [
   ["S. Lucia → Gritti Palace（帶大箱）", "vaporetto 有大箱限制", "水上計程車＝威尼斯的計程車，車站碼頭現場叫"],
   ["威尼斯 → 米蘭 Centrale", "Frecciarossa 約 2 時 25 分（採用）", "A4 約 2 時 45 分，不自己開"],
   ["米蘭 → Serravalle", "官方接駁約 1 時 15–30 分（回程寫死）", "這天箱留飯店，接駁即可"],
-  ["杜奧莫 → MXP T1", "地鐵搬箱不要", "Free Now／一台計程車約 50 分。Uber 在米蘭是 Black，更貴"],
+  ["Hilton Milan → MXP T1", "Centrale 的 Malpensa Express 約 55 分，當備案", "請櫃檯預約計程車，約 50 分。Uber 在米蘭是 Black，更貴"],
 ];
 
 // 行前審視：會動到整趟的事。每條都要有人去確認，確認完改這裡。
@@ -52,11 +52,11 @@ const TASKS = [
     body: "兩段都買好了。去程 2/6 CI75 23:25 桃園→羅馬 FCO；回程 2/21 BR96 11:00 米蘭 MXP→桃園。兩個 PNR，各自線上報到、各自選位。",
   },
   {
-    id: "stay", must: true, from: "2026-11-01", due: "2026-12-14",
-    title: "住宿：三段已訂，米蘭還沒有",
-    body: "運通已訂（各 2 間）：羅馬 NH Collection Fori Imperiali 2/7–12、佛羅倫斯 W Florence 2/12–15、威尼斯 Gritti Palace 2/15–17。確認信裡沒有米蘭 2/17–21，要補訂。羅馬 1/31 中午前可免費取消。",
+    id: "stay", must: true, done: true, from: "2026-11-01", due: "2026-12-14",
+    title: "住宿四段都訂好了",
+    body: "羅馬 NH Collection Fori Imperiali 2/7–12、佛羅倫斯 W Florence 2/12–15、威尼斯 Gritti Palace 2/15–17（以上運通代訂，各 2 間）、米蘭 Hilton Milan 2/17–21。羅馬 1/31 中午前可免費取消。",
     url: "#stay", link: "看住宿頁",
-    premium: { name: "米蘭 Casa Brera", rec: true, note: "原本想訂的那間，近 Scala 和金四角。請運通一起處理。" },
+    premium: { name: "羅馬加訂 2/6 一晚", rec: false, note: "落地 07:15 想直接進房才需要。" },
   },
   {
     id: "supper", must: true, done: true, from: "2026-12-10", due: "2026-12-20", days: [13],
@@ -131,7 +131,7 @@ const TASKS = [
   {
     id: "serravalle", must: true, from: "2027-01-20", due: "2027-01-30", days: [14],
     title: "Serravalle 接駁　2/19（五）",
-    body: "官方 Zani Viaggi：Centrale 08:30／Largo Cairoli 09:00 發車，回程 16:15 一班。住杜奧莫從 Cairoli 上車。訂票時再核對時刻。成人約 €25。",
+    body: "官方 Zani Viaggi：Centrale 08:30／Largo Cairoli 09:00 發車，回程 16:15 一班。住 Hilton Milan，從 Centrale 上車，走路約 5–7 分。訂票時再核對時刻。成人約 €25。",
     url: "https://www.mcarthurglen.com/en/outlets/it/designer-outlet-serravalle/services/bus-connection/", link: "mcarthurglen.com",
     premium: { name: "Flex Ticket", rec: false, note: "可改回程時間。逛到一半想提早走才有用。" },
   },
@@ -172,7 +172,7 @@ const CHECK_GROUPS = [
     "《最後的晚餐》2/18",
     "米蘭大教堂屋頂 2/18",
     "Serravalle 接駁 2/19",
-    "住宿確認函：羅馬、佛羅倫斯、威尼斯（運通代訂）；米蘭待訂",
+    "住宿確認函 4 段：NH 羅馬、W 佛羅倫斯、Gritti 威尼斯、Hilton 米蘭",
     "Amex 白金卡本人帶著，入住出示才有升等和折抵",
   ]],
   ["手機", [
@@ -211,10 +211,10 @@ const LUGGAGE = [
   ["2/9", "龐貝當日來回", "大箱留羅馬。只帶背包。"],
   ["2/12", "羅馬 → 佛羅倫斯", "Freccia。SMN 出站一台計程車。"],
   ["2/15", "佛羅倫斯 → 威尼斯", "Freccia。S. Lucia 碼頭現場叫水上計程車。"],
-  ["2/17", "威尼斯 → 米蘭", "水上計程車到車站，Freccia 到 Centrale，再一台計程車去杜奧莫。"],
+  ["2/17", "威尼斯 → 米蘭", "水上計程車到車站，Freccia 到 Centrale，走到 Hilton Milan 約 5–7 分。"],
   ["2/19", "Serravalle", "大箱留飯店。袋子先放房間。"],
   ["2/20", "金四角", "買完當晚把所有袋子塞進託運。"],
-  ["2/21", "杜奧莫 → MXP T1", "06:50 一台計程車。先 Otello 退稅再報到。"],
+  ["2/21", "Hilton Milan → MXP T1", "06:50 一台計程車。先 Otello 退稅再報到。"],
 ];
 
 const STOPS = [
@@ -486,31 +486,31 @@ const DAYS = [
   },
   {
     n: 12, city: "米蘭", title: "轉場米蘭，櫥窗先看",
-    stay: "杜奧莫／金四角，連住 4 晚　2/17 週三",
+    stay: "Hilton Milan，連住 4 晚　2/17 週三",
     cover: "photos/italy/milan-montenapoleone.jpg",
-    rent: { yes: false, label: "不自駕", reason: "Freccia 直達 Centrale。最後四晚住杜奧莫。大箱出站叫計程車。" },
-    hotel: { name: "杜奧莫步行 10 分內整套", arrive: "約 14:00–15:00", checkIn: "15:00" },
+    rent: { yes: false, label: "不自駕", reason: "Freccia 直達 Centrale。Hilton Milan 就在車站旁邊，走路約 5–7 分。" },
+    hotel: { name: "Hilton Milan", arrive: "約 13:30", checkIn: "15:00；先寄行李" },
     photos: [
       { src: "photos/italy/frecciarossa.jpg", cap: "威尼斯→米蘭約 2 時 25 分" },
       { src: "photos/galleria.jpg", cap: "迴廊，傍晚開始逛" },
       { src: "photos/italy/milan-montenapoleone.jpg", cap: "金四角，袋子只從這裡帶回家" },
     ],
-    transport: { mode: "水上計程車 ＋ Frecciarossa ＋計程車", detail: "前一晚請 Gritti 禮賓訂水上計程車，從飯店上船到 S. Lucia 約 15–20 分。10:48 Freccia → Centrale 13:16（FR 9724）。出站 Free Now／一台計程車去飯店，不要地鐵搬箱。", drive: "ZTL。不自己開。" },
+    transport: { mode: "水上計程車 ＋ Frecciarossa ＋計程車", detail: "前一晚請 Gritti 禮賓訂水上計程車，從飯店上船到 S. Lucia 約 15–20 分。10:48 Freccia → Centrale 13:16（FR 9724）。Hilton Milan 在 Via Galvani 12，出站走路約 5–7 分；箱子多就叫一台計程車。下午坐地鐵 M3 到 Duomo，4 站。", drive: "ZTL。不自己開。" },
     slots: [
       { t: "09:50", title: "飯店上水上計程車去車站", d: "船程約 15–20 分，10:15 前到站。大箱上船，不要 vaporetto。" },
       { t: "10:48", title: "Freccia 往米蘭", d: "FR 9724，13:16 到 Centrale。" },
-      { t: "13:20", title: "Centrale → 飯店", d: "一台計程車或 Free Now。寄行李。" },
-      { t: "15:30", title: "迴廊＋Montenapoleone 櫥窗", d: "只看窗、記店。後天 Outlet，大後天才進店。" },
+      { t: "13:20", title: "Centrale → Hilton Milan", d: "走路約 5–7 分，或一台計程車。寄行李、午餐。" },
+      { t: "15:30", title: "迴廊＋Montenapoleone 櫥窗", d: "M3 從 Centrale 到 Duomo 4 站。只看窗、記店。後天 Outlet，大後天才進店。" },
       { t: "18:30", title: "金四角 aperitivo", d: "Cova 或附近。" },
       { t: "19:45", title: "晚餐", d: "迴廊附近。明天《最後的晚餐》，場次以票為準。" },
-      { t: "21:15", title: "杜奧莫夜燈", d: "22:00 睡。" },
+      { t: "21:15", title: "杜奧莫夜燈", d: "M3 或計程車回飯店，22:00 睡。" },
     ],
   },
   {
     n: 13, city: "米蘭", title: "最後的晚餐、大教堂屋頂、Brera",
     stay: "米蘭第 2 晚　2/18 週四",
     cover: "photos/last-supper.jpg",
-    rent: { yes: false, label: "不租車", reason: "步行＋地鐵。" },
+    rent: { yes: false, label: "不租車 · 計程車", reason: "早上計程車去感恩教堂，之後步行＋地鐵 M3。" },
     hotel: { name: "續住", arrive: "已在飯店", checkIn: "已入住" },
     photos: [
       { src: "photos/last-supper.jpg", cap: "15 分鐘，四人同一場" },
@@ -518,15 +518,15 @@ const DAYS = [
       { src: "photos/grazie.jpg", cap: "Santa Maria delle Grazie" },
       { src: "photos/galleria.jpg", cap: "午餐在迴廊" },
     ],
-    transport: { mode: "步行／地鐵", detail: "杜奧莫 → 感恩教堂約 20–25 分。", drive: "不需要。" },
+    transport: { mode: "計程車 ＋ 地鐵", detail: "Hilton Milan 到感恩教堂計程車約 15 分，要提早 30 分鐘到驗票。之後到杜奧莫計程車約 10 分。晚上 M3 回 Centrale。", drive: "不需要。" },
     slots: [
-      { t: "08:40", title: "出發感恩教堂", d: "場次以官方或含票導覽為準。上午場則屋頂下午。" },
-      { t: "09:15", title: "《最後的晚餐》", d: "約 15 分。四人同一 slot。沒搶到今天就改 2/20 上午。" },
+      { t: "08:35", title: "計程車去感恩教堂", d: "約 15 分。時間是照 09:30 場排的，以你訂到的場次為準。" },
+      { t: "09:00", title: "《最後的晚餐》驗票、入場", d: "官方英文導覽場。提早 30 分鐘到 via Fratelli Ruffini 售票處，帶四本護照。裡面約 15 分。" },
       { t: "10:30", title: "大教堂內部＋屋頂", d: "電梯。" },
       { t: "13:00", title: "午餐", d: "迴廊。" },
       { t: "15:00", title: "Brera 散步", d: "畫廊外觀即可。今天不進店，小孩累了就回飯店休息。" },
       { t: "18:00", title: "Brera aperitivo", d: "不用訂位。" },
-      { t: "19:30", title: "Navigli 晚餐", d: "明天 Outlet 09:00 Cairoli 接駁，21:30 前回。" },
+      { t: "19:30", title: "Navigli 晚餐", d: "明天 Outlet 08:30 從 Centrale 發車，21:30 前回。" },
     ],
   },
   {
@@ -536,7 +536,7 @@ const DAYS = [
     rent: { yes: false, label: "不自駕", reason: "官方接駁，不用租車還車。" },
     hotel: { name: "續住；袋子先放飯店", arrive: "接駁回程後回飯店", checkIn: "已入住" },
     photos: [
-      { src: "photos/centrale.jpg", cap: "Centrale 08:30 也能上車；住杜奧莫走 Cairoli 較近" },
+      { src: "photos/centrale.jpg", cap: "Centrale 08:30 上車，從 Hilton 走路約 5–7 分" },
       { src: "photos/italy/milan-montenapoleone.jpg", cap: "過季、折扣今天買" },
       { src: "photos/duomo.jpg", cap: "明天還有一天，今晚不用收箱" },
     ],
@@ -546,13 +546,13 @@ const DAYS = [
       drive: "A7 約 1 時。不租。",
     },
     slots: [
-      { t: "08:40", title: "Largo Cairoli 接駁點", d: "從杜奧莫走路約 12 分，不用去 Centrale。箱留飯店。" },
-      { t: "09:00", title: "去 Serravalle", d: "先攻寫好的 4 個品牌。" },
+      { t: "08:10", title: "走到 Centrale 接駁點", d: "從 Hilton 走路約 5–7 分，08:30 發車。箱留飯店。" },
+      { t: "08:30", title: "去 Serravalle", d: "車程約 1 時 30 分。先攻寫好的 4 個品牌。" },
       { t: "10:15", title: "開門", d: "冬末 saldi 可能還在。戶外，穿防寒。" },
       { t: "13:00", title: "午餐＋現場退稅", d: "Global Blue 現場做。2/21 MXP 還要海關 Otello 感應，沒蓋章款會被扣回。" },
       { t: "16:15", title: "回程接駁", d: "官方時刻只有這一班。16:00 前到上車點。", buf: true },
       { t: "18:30", title: "回飯店放袋", d: "今晚不用收箱，明天買完一起收。" },
-      { t: "19:30", title: "杜奧莫附近晚餐", d: "不要再跑 Navigli。" },
+      { t: "19:30", title: "飯店附近晚餐", d: "不要再跑遠。" },
       { t: "21:30", title: "睡覺", d: "明天不用早起。" },
     ],
   },
@@ -560,21 +560,21 @@ const DAYS = [
     n: 15, city: "米蘭", title: "金四角進店、收箱",
     stay: "米蘭第 4 晚　2/20 週六",
     cover: "photos/italy/milan-montenapoleone.jpg",
-    rent: { yes: false, label: "不租車", reason: "步行＋地鐵。明天早飛。" },
+    rent: { yes: false, label: "不租車", reason: "地鐵 M3 來回金四角。明天早飛。" },
     hotel: { name: "續住；今晚收袋進託運", arrive: "已在飯店", checkIn: "已入住" },
     photos: [
       { src: "photos/italy/milan-montenapoleone.jpg", cap: "Outlet 沒買到的今天補" },
       { src: "photos/galleria.jpg", cap: "迴廊午餐" },
       { src: "photos/duomo.jpg", cap: "明天早飛，21:30 前回飯店" },
     ],
-    transport: { mode: "步行／地鐵", detail: "杜奧莫 → Montenapoleone 步行約 10 分。Corso Buenos Aires 坐 M1 到 Lima。", drive: "不需要。" },
+    transport: { mode: "地鐵 M3／計程車", detail: "Centrale 坐 M3 到 Montenapoleone 3 站。Corso Buenos Aires 離飯店近，走路約 10 分。買多了就叫計程車回飯店。", drive: "不需要。" },
     slots: [
       { t: "09:30", title: "晚起、早餐", d: "Outlet 隔天不排早館。《最後的晚餐》若只搶到今天，放上午。" },
       { t: "10:30", title: "金四角進店", d: "旗艦今天買，Outlet 買過的不重複。週六下午人多，最想去的店上午先進。" },
       { t: "13:00", title: "午餐", d: "迴廊或 Brera。" },
       { t: "14:30", title: "Corso Buenos Aires／La Rinascente", d: "平價與百貨。不要兩條都爆走。退稅單當場拿。" },
       { t: "17:00", title: "回飯店收箱", d: "所有袋子進託運。退稅單、護照、收據放同一個夾子。", buf: true },
-      { t: "19:00", title: "杜奧莫附近晚餐", d: "不要再跑 Navigli。" },
+      { t: "19:00", title: "飯店附近晚餐", d: "不要再跑遠。" },
       { t: "21:30", title: "睡覺", d: "06:30 起床。06:50 叫一台計程車。" },
     ],
   },
@@ -591,12 +591,12 @@ const DAYS = [
     ],
     transport: {
       mode: "計程車 ＋ BR96",
-      detail: "06:50 杜奧莫 Free Now 或一台白色計程車，高速約 50 分到 MXP T1。BR96 11:00 起飛，已買好。TPE 2/22 約 06:10，長榮 T2。叫不到車才改 Cadorna Malpensa Express（約 37 分）。",
+      detail: "06:50 從 Hilton Milan 坐計程車，高速約 50 分到 MXP T1。BR96 11:00 起飛，已買好。TPE 2/22 約 06:10，長榮 T2。叫不到車就走到 Centrale 搭 Malpensa Express，約 55 分。",
       drive: "不租還車。",
     },
     slots: [
       { t: "06:30", title: "起床退房", d: "護照、登機證、退稅單、水。Outlet 袋已在箱。" },
-      { t: "06:50", title: "一台計程車上樓", d: "Free Now 預先叫。不要地鐵 M3。", buf: true },
+      { t: "06:50", title: "飯店門口上計程車", d: "前一晚請櫃檯預約。", buf: true },
       { t: "07:50", title: "MXP T1 下車", d: "先海關 Otello 感應退稅條，再去長榮報到。8–9 點退稅常排隊。" },
       { t: "08:30", title: "報到＋托運", d: "國際線商務也要留時間。退稅沒感應，款會被扣回外加罰金。" },
       { t: "11:00", title: "BR96 起飛", d: "時區改回台灣。" },
@@ -760,7 +760,14 @@ const STAYS = [
   },
   {
     id: "milan",
-    place: "米蘭 Duomo／金四角",
+    place: "米蘭 Hilton Milan",
+    booked: {
+      name: "Hilton Milan",
+      addr: "Via Luigi Galvani 12, 20124 Milano",
+      near: "Milano Centrale 車站旁，走路約 5–7 分。Serravalle 接駁和 Malpensa Express 都從 Centrale 出發。到杜奧莫坐 M3 四站，到 Montenapoleone 三站。感恩教堂計程車約 15 分。（時間是估的）",
+      perks: "房型、間數、含不含早餐還沒登記，拿到確認信再補。",
+      cancel: "還沒登記。",
+    },
     nights: 4,
     inn: "2027-02-17",
     out: "2027-02-21",
@@ -881,7 +888,7 @@ const BUDGET_ROWS = [
 
 function bookedOf(row) {
   const s = row.stayId && STAYS.find((x) => x.id === row.stayId);
-  return s && s.booked ? s : null;
+  return s && s.booked && s.booked.total ? s : null;
 }
 function rowStd(row) {
   const bk = bookedOf(row);
