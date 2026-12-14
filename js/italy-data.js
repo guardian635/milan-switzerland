@@ -23,11 +23,6 @@ const COMPARE = [
 // 行前審視：會動到整趟的事。每條都要有人去確認，確認完改這裡。
 const RISKS = [
   {
-    level: "high",
-    title: "《最後的晚餐》已經開賣，現在就訂",
-    body: "官網公告 2027 年 1–4 月的票 12/10 中午已開賣（12/14 查到）。四人同一場，2/18 優先。官方賣完就當天改訂含票導覽團，不要等。",
-  },
-  {
     level: "mid",
     title: "落地 07:15，入住 15:00，中間 8 小時",
     body: "小孩夜航後沒床可躺。兩個解法擇一：羅馬加訂 2/6 那一晚（落地直接進房），或訂房時付提早入住。進城已改成 FCO 定價計程車直達門口（約 €55–65）。",
@@ -64,11 +59,11 @@ const TASKS = [
     premium: { name: "米蘭 Park Hyatt；羅馬 Hassler 家庭套房", rec: false, note: "最後四晚住金四角旁邊。飯店熱水比老公寓穩。" },
   },
   {
-    id: "supper", must: true, from: "2026-12-10", due: "2026-12-20", days: [13],
+    id: "supper", must: true, done: true, from: "2026-12-10", due: "2026-12-20", days: [13],
     title: "《最後的晚餐》2/18（四）",
-    body: "官網公告 1–4 月的票 12/10 中午已開賣，現在就訂。四人同一場接近秒殺。未滿 18 免費仍要訂位。優先 2/18（四），搶不到改 2/20（六）上午。2/19 去 Outlet，不能排。",
+    body: "已訂官方英文導覽場（12/14），全票 3 張加未滿 18 歲 1 張。當天提早 30 分鐘到 via Fratelli Ruffini 售票處驗票，四本護照都帶。票上姓名不能改。",
     url: "https://cenacolovinciano.org/en/", link: "cenacolovinciano.org",
-    premium: { name: "含票英文導覽（GetYourGuide／Viator）", rec: true, note: "官方沒搶到當天就改訂正規團。15 分鐘看的是同一幅畫。" },
+    premium: { name: "含票英文導覽（GetYourGuide／Viator）", rec: false, note: "官方已訂到，不需要。" },
   },
   {
     id: "vatican", must: true, done: true, from: "2026-12-10", due: "2026-12-17", days: [3],
