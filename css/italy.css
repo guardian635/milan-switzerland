@@ -363,6 +363,8 @@ input[type="checkbox"] { width: 20px; height: 20px; accent-color: var(--ok); cur
 .stay-dates { text-align: right; white-space: nowrap; }
 .stay-dates b { display: block; font-family: var(--mono); font-size: 15px; color: var(--c); }
 .stay-opts { display: grid; grid-template-columns: 1.2fr 1fr 1fr; border-top: 1px solid var(--line); }
+.stay-opts.one { grid-template-columns: 1fr; }
+.stay-opts.one .opt b { color: var(--ink); }
 .opt { padding: 16px 20px; display: flex; flex-direction: column; gap: 6px; min-width: 0; }
 .opt + .opt { border-left: 1px solid var(--line); }
 .opt .tag { color: var(--muted); margin: 0; }

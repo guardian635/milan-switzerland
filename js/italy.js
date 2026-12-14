@@ -307,6 +307,28 @@
     $("#hotel-list").innerHTML = STAYS.map((s) => {
       const apt = aptTotal(s), h2 = hotel3Total(s), hi = highHotelTotal(s), hiApt = highAptTotal(s);
       const a = noon(s.inn), b = noon(s.out);
+      if (s.booked) {
+        const k = s.booked;
+        return `
+      <article class="stay c-${s.id}">
+        <header>
+          <div>
+            <h3>${k.name}</h3>
+            <p>${k.addr}</p>
+          </div>
+          <p class="stay-dates"><b>${md(a)} – ${md(b)}</b>${s.nights} 晚</p>
+        </header>
+        <div class="stay-opts one">
+          <div class="opt pick">
+            <p class="tag">已訂　·　${k.rooms} 間　·　${k.room}</p>
+            <p><b>位置</b>　${k.near}</p>
+            <p><b>優惠</b>　${k.perks}</p>
+            <p><b>取消</b>　${k.cancel}</p>
+            <p class="price"><b>${nt(twd(k.total, k.cur))}</b>€ ${k.total.toLocaleString("en-US")} 含稅　·　${k.rooms} 間 × ${s.nights} 晚</p>
+          </div>
+        </div>
+      </article>`;
+      }
       return `
       <article class="stay c-${s.id}">
         <header>

@@ -10,13 +10,13 @@ const SEASON = [
 ];
 
 const COMPARE = [
-  ["FCO → 羅馬公寓", "Leonardo Express 約 32 分到 Termini，再一台計程車", "定價計程車直達約 €55–65、45 分。四人加兩顆箱，這個比較省力"],
+  ["FCO → 羅馬飯店", "Leonardo Express 約 32 分到 Termini，再一台計程車", "定價計程車直達約 €55–65、45 分。四人加兩顆箱，這個比較省力"],
   ["羅馬 → 龐貝", "Freccia 到拿坡里車站約 1 時 10 分，再計程車去遺址（採用）", "車站只是轉車，不進拿坡里市區。不要 Circumvesuviana"],
   ["羅馬 → 佛羅倫斯 SMN", "Frecciarossa 約 1 時 30 分（採用）", "A1 約 3 小時＋ZTL，不自己開"],
   ["佛羅倫斯 → 威尼斯 S. Lucia", "Frecciarossa 約 2 時 05 分（採用）", "島上沒車"],
-  ["S. Lucia → 公寓（帶大箱）", "vaporetto 有大箱限制", "水上計程車＝威尼斯的計程車，車站碼頭現場叫"],
+  ["S. Lucia → Gritti Palace（帶大箱）", "vaporetto 有大箱限制", "水上計程車＝威尼斯的計程車，車站碼頭現場叫"],
   ["威尼斯 → 米蘭 Centrale", "Frecciarossa 約 2 時 25 分（採用）", "A4 約 2 時 45 分，不自己開"],
-  ["米蘭 → Serravalle", "官方接駁約 1 時 15–30 分（回程寫死）", "這天箱留公寓，接駁即可"],
+  ["米蘭 → Serravalle", "官方接駁約 1 時 15–30 分（回程寫死）", "這天箱留飯店，接駁即可"],
   ["杜奧莫 → MXP T1", "地鐵搬箱不要", "Free Now／一台計程車約 50 分。Uber 在米蘭是 Black，更貴"],
 ];
 
@@ -25,7 +25,7 @@ const RISKS = [
   {
     level: "mid",
     title: "落地 07:15，入住 15:00，中間 8 小時",
-    body: "小孩夜航後沒床可躺。兩個解法擇一：羅馬加訂 2/6 那一晚（落地直接進房），或訂房時付提早入住。進城已改成 FCO 定價計程車直達門口（約 €55–65）。",
+    body: "小孩夜航後沒床可躺。NH Fori Imperiali 訂的是 2/7 起，提早入住只是「視房況」，不保證。要確定有床就請運通加訂 2/6 那一晚，或請他們先向飯店要求保證提早入住。進城已改成 FCO 定價計程車直達門口（約 €55–65）。",
   },
   {
     level: "mid",
@@ -53,10 +53,10 @@ const TASKS = [
   },
   {
     id: "stay", must: true, from: "2026-11-01", due: "2026-12-14",
-    title: "住宿四段：兩房整套",
-    body: "羅馬 2/7–12、佛羅倫斯 2/12–15、威尼斯 2/15–17、米蘭 2/17–21。必問：熱水是瞬熱或 boiler 公升數、暖氣時段、電梯。羅馬另問提早入住。",
+    title: "住宿：三段已訂，米蘭還沒有",
+    body: "運通已訂（各 2 間）：羅馬 NH Collection Fori Imperiali 2/7–12、佛羅倫斯 W Florence 2/12–15、威尼斯 Gritti Palace 2/15–17。確認信裡沒有米蘭 2/17–21，要補訂。羅馬 1/31 中午前可免費取消。",
     url: "#stay", link: "看住宿頁",
-    premium: { name: "米蘭 Park Hyatt；羅馬 Hassler 家庭套房", rec: false, note: "最後四晚住金四角旁邊。飯店熱水比老公寓穩。" },
+    premium: { name: "米蘭 Casa Brera", rec: true, note: "原本想訂的那間，近 Scala 和金四角。請運通一起處理。" },
   },
   {
     id: "supper", must: true, done: true, from: "2026-12-10", due: "2026-12-20", days: [13],
@@ -81,7 +81,7 @@ const TASKS = [
   {
     id: "freccia", must: true, from: "2026-12-13", due: "2027-01-09", days: [4, 7, 10, 12],
     title: "Frecciarossa 五段",
-    body: "2/9 羅馬⇄拿坡里、2/12 羅馬→佛羅倫斯、2/15 佛羅倫斯→威尼斯、2/17 威尼斯→米蘭。12/13 換冬季時刻表後才看得到二月的車。訂 Business，四人同車廂。2/9 那兩張買可改的。未滿 15 歲查 Bimbi Gratis 家庭優惠。",
+    body: "五班（12/14 查到的班次）：2/9 羅馬 08:53→拿坡里 10:03（FR 9601）、拿坡里 16:40→羅馬 17:55（FR 9556）；2/12 羅馬 10:05→佛羅倫斯 11:46（FR 9524）；2/15 佛羅倫斯 10:20→威尼斯 12:34（FR 9490）；2/17 威尼斯 10:48→米蘭 13:16（FR 9724）。訂 Business，四人同車廂。2/9 那兩張買 Base。未滿 15 歲查 Bimbi Gratis 家庭優惠。",
     url: "https://www.trenitalia.com/en.html", link: "trenitalia.com",
     premium: { name: "Business（優先選 Salottino 四人包廂）", rec: true, note: "座位寬、人少、行李好放。不要選 Area Silenzio 靜音車廂。" },
   },
@@ -148,7 +148,7 @@ const TASKS = [
   {
     id: "watertaxi", must: false, days: [10, 12],
     title: "威尼斯水上計程車",
-    body: "不用預訂。2/15 在 S. Lucia 碼頭、2/17 在公寓最近碼頭現場叫，一艘坐四人加行李。2/16 傍晚的 1 號線買單程票就好。",
+    body: "2/15 在 S. Lucia 碼頭現場叫，直達 Gritti Palace。2/17 前一晚請飯店禮賓代訂，09:50 從飯店上船。一艘坐四人加行李。2/16 傍晚的 1 號線買單程票就好。",
   },
 ];
 
@@ -172,7 +172,8 @@ const CHECK_GROUPS = [
     "《最後的晚餐》2/18",
     "米蘭大教堂屋頂 2/18",
     "Serravalle 接駁 2/19",
-    "住宿確認函 4 段（熱水／暖氣／電梯／碼頭已問）",
+    "住宿確認函：羅馬、佛羅倫斯、威尼斯（運通代訂）；米蘭待訂",
+    "Amex 白金卡本人帶著，入住出示才有升等和折抵",
   ]],
   ["手機", [
     "Free Now、itTaxi 已登入並綁卡",
@@ -206,12 +207,12 @@ const SHOP = [
 ];
 
 const LUGGAGE = [
-  ["2/7", "FCO → 羅馬公寓", "定價計程車直達門口。"],
+  ["2/7", "FCO → NH Fori Imperiali", "定價計程車直達門口。"],
   ["2/9", "龐貝當日來回", "大箱留羅馬。只帶背包。"],
   ["2/12", "羅馬 → 佛羅倫斯", "Freccia。SMN 出站一台計程車。"],
   ["2/15", "佛羅倫斯 → 威尼斯", "Freccia。S. Lucia 碼頭現場叫水上計程車。"],
   ["2/17", "威尼斯 → 米蘭", "水上計程車到車站，Freccia 到 Centrale，再一台計程車去杜奧莫。"],
-  ["2/19", "Serravalle", "大箱留公寓。袋子先放公寓。"],
+  ["2/19", "Serravalle", "大箱留飯店。袋子先放房間。"],
   ["2/20", "金四角", "買完當晚把所有袋子塞進託運。"],
   ["2/21", "杜奧莫 → MXP T1", "06:50 一台計程車。先 Otello 退稅再報到。"],
 ];
@@ -250,10 +251,10 @@ const DAYS = [
   },
   {
     n: 2, city: "羅馬", title: "落地、特拉斯提弗列（梵蒂岡休）",
-    stay: "Prati／metro A，連住 5 晚",
+    stay: "NH Collection Fori Imperiali，連住 5 晚",
     cover: "photos/italy/rome-trastevere.jpg",
-    rent: { yes: false, label: "不租車 · 計程車", reason: "機場定價計程車直達公寓。週日梵蒂岡休，當恢復日。" },
-    hotel: { name: "整套公寓，能到 Termini 或 metro A", arrive: "15:00 入住；先寄行李", checkIn: "15:00" },
+    rent: { yes: false, label: "不租車 · 計程車", reason: "機場定價計程車直達飯店。週日梵蒂岡休，當恢復日。" },
+    hotel: { name: "NH Collection Roma Fori Imperiali", arrive: "約 09:45 到；先寄行李", checkIn: "15:00；Amex 優惠視房況提早入住" },
     photos: [
       { src: "photos/italy/rome-trastevere.jpg", cap: "特拉斯提弗列，週日晚上吃飯走路" },
       { src: "photos/italy/rome-vatican.jpg", cap: "梵蒂岡明天再進" },
@@ -266,27 +267,27 @@ const DAYS = [
     },
     slots: [
       { t: "07:15", title: "FCO T3 抵達", d: "以機票為準。入境按指紋＋行李 60–90 分。" },
-      { t: "08:45", title: "排班處上計程車", d: "到公寓約 45 分。不要在租車櫃台停留。", buf: true },
-      { t: "09:45", title: "公寓寄行李", d: "有訂提早入住就直接進房。" },
+      { t: "08:45", title: "排班處上計程車", d: "到飯店約 45 分。不要在租車櫃台停留。", buf: true },
+      { t: "09:45", title: "飯店寄行李", d: "Via di Santa Eufemia 19。出示 Amex 白金卡，問能不能提早入住，兩間要相鄰。" },
       { t: "11:00", title: "午餐、短睡", d: "週日梵蒂岡休，禁止暴走。" },
       { t: "15:00", title: "入住", d: "鬧鐘設。傍晚再出門。" },
-      { t: "16:30", title: "特拉斯提弗列散步", d: "從 Prati 坐計程車或公車過去，不用走。" },
+      { t: "16:30", title: "特拉斯提弗列散步", d: "從飯店坐計程車約 10 分，不用走。" },
       { t: "18:00", title: "aperitivo", d: "Piazza Santa Maria。" },
       { t: "19:45", title: "晚餐", d: "走到吃到。明天梵蒂岡早，今晚早回。" },
-      { t: "21:15", title: "計程車回公寓", d: "22:00 睡。" },
+      { t: "21:15", title: "計程車回飯店", d: "22:00 睡。" },
     ],
   },
   {
     n: 3, city: "羅馬", title: "聖彼得大教堂，下午梵蒂岡博物館、西斯汀",
     stay: "羅馬第 2 晚　2/8 週一",
     cover: "photos/italy/rome-vatican.jpg",
-    rent: { yes: false, label: "不租車", reason: "metro A 或走路。" },
-    hotel: { name: "續住", arrive: "已在公寓", checkIn: "已入住" },
+    rent: { yes: false, label: "不租車 · 計程車", reason: "飯店到梵蒂岡計程車約 15–20 分，來回都叫車。" },
+    hotel: { name: "續住", arrive: "已在飯店", checkIn: "已入住" },
     photos: [
       { src: "photos/italy/rome-vatican.jpg", cap: "週一開館。2/11 休，所以必須今天或明天" },
       { src: "photos/italy/rome-trastevere.jpg", cap: "下午不要再排遠" },
     ],
-    transport: { mode: "步行／地鐵 A", detail: "Ottaviano。上午先到聖彼得廣場，下午博物館入口在 Viale Vaticano。", drive: "沒有停車場這回事。" },
+    transport: { mode: "計程車", detail: "飯店到聖彼得廣場計程車約 15–20 分。下午博物館入口在 Viale Vaticano，從廣場走約 20 分。晚餐後在 Prati 叫車回飯店。", drive: "沒有停車場這回事。" },
     slots: [
       { t: "08:00", title: "出發", d: "肩、膝蓋住。大教堂和博物館都要。" },
       { t: "08:30", title: "聖彼得大教堂", d: "免費、不用訂票，在廣場排安檢，早上隊最短。看聖殤、青銅華蓋。圓頂另外收費，看體力再決定。" },
@@ -294,8 +295,8 @@ const DAYS = [
       { t: "11:45", title: "午餐", d: "Borgo Pio 一帶，坐下來休息，下午要走三小時。" },
       { t: "13:30", title: "梵蒂岡博物館", d: "上午時段已售完，改下午。13:30 是暫定，以訂到的時段為準。入口在 Viale Vaticano，從廣場走過去約 20 分。先拉斐爾廳→西斯汀。" },
       { t: "16:00", title: "西斯汀", d: "禁拍。看完就出館，不要加競技場。" },
-      { t: "19:00", title: "Prati 晚餐", d: "Via Cola di Rienzo。" },
-      { t: "21:00", title: "回公寓", d: "明天龐貝，09:00 火車。" },
+      { t: "19:00", title: "Prati 晚餐", d: "Via Cola di Rienzo，離博物館出口近。吃完叫車回飯店。" },
+      { t: "21:00", title: "計程車回飯店", d: "明天龐貝，08:53 火車。" },
     ],
   },
   {
@@ -303,7 +304,7 @@ const DAYS = [
     stay: "羅馬第 3 晚　2/9 週二　當晚回羅馬",
     cover: "photos/italy/pompeii.jpg",
     rent: { yes: false, label: "不自駕 · 計程車", reason: "火車到拿坡里車站只為轉車。出站叫一台計程車去遺址，看完直接回。禁止 Circumvesuviana。" },
-    hotel: { name: "續住羅馬", arrive: "16:45 左右 Freccia 回 Termini", checkIn: "已入住" },
+    hotel: { name: "續住羅馬", arrive: "16:40 Freccia，17:55 回到 Termini", checkIn: "已入住" },
     photos: [
       { src: "photos/italy/pompeii.jpg", cap: "龐貝，二月較空但風大" },
       { src: "photos/italy/frecciarossa.jpg", cap: "羅馬到拿坡里車站約 1 時 10 分，市區不進" },
@@ -315,28 +316,28 @@ const DAYS = [
       drive: "不從羅馬開車。A1 約 2 時 15 分，比火車慢。",
     },
     slots: [
-      { t: "08:20", title: "飯店出發", d: "計程車到 Termini。正常吃早餐，不用摸黑出門。" },
-      { t: "09:00", title: "Termini Freccia", d: "對號。帶水、帽子、小孩的點心。大箱留羅馬。" },
+      { t: "08:15", title: "飯店出發", d: "計程車到 Termini 約 10 分，08:30 前到站。正常吃早餐，不用摸黑出門。" },
+      { t: "08:53", title: "Freccia 往拿坡里", d: "FR 9601，10:03 到 Napoli Centrale。帶水、帽子、小孩的點心。大箱留羅馬。" },
       { t: "10:15", title: "車站叫一台計程車", d: "直達遺址入口。不走路去披薩店、不進老城。" },
       { t: "11:00", title: "龐貝遺址", d: "官方票。選一條線，約 3 小時，不用趕。風大就縮短。小孩先吃點心墊著。" },
       { t: "14:00", title: "晚午餐", d: "遺址門口坐下來吃。不訂拿坡里名店。" },
       { t: "15:15", title: "計程車回拿坡里車站", d: "約 40 分，留塞車的時間。", buf: true },
-      { t: "16:45", title: "Freccia 回羅馬", d: "約 1 時 10 分。買 Base 票，提早結束就在 App 改成早一班。" },
-      { t: "18:00", title: "Termini 回飯店", d: "簡單晚餐。明天競技場 08:40 入場。" },
-      { t: "20:30", title: "早睡", d: "明天競技場，地鐵 B 一趟就到。" },
+      { t: "16:40", title: "Freccia 回羅馬", d: "FR 9556，17:55 到 Termini。買 Base 票，提早結束就在 App 改成早一班（14:55、15:50 都有）。" },
+      { t: "18:00", title: "Termini 回飯店", d: "計程車約 10 分。簡單晚餐。明天競技場 08:40 入場。" },
+      { t: "20:30", title: "早睡", d: "明天競技場，從飯店走路約 10 分就到。" },
     ],
   },
   {
     n: 5, city: "羅馬", title: "競技場、廣場、帕拉提諾",
     stay: "羅馬第 4 晚　2/10 週三",
     cover: "photos/italy/rome-colosseum.jpg",
-    rent: { yes: false, label: "不租車", reason: "metro B Colosseo。" },
-    hotel: { name: "續住", arrive: "已在公寓", checkIn: "已入住" },
+    rent: { yes: false, label: "不租車", reason: "飯店走到競技場約 10 分，今天全程走路。" },
+    hotel: { name: "續住", arrive: "已在飯店", checkIn: "已入住" },
     photos: [
       { src: "photos/italy/rome-colosseum.jpg", cap: "官方聯票含廣場與帕拉提諾" },
       { src: "photos/italy/rome-pantheon.jpg", cap: "下午不要再加長隊" },
     ],
-    transport: { mode: "地鐵 B", detail: "時段提前 20 分。", drive: "ZTL。" },
+    transport: { mode: "步行", detail: "飯店沿 Via dei Fori Imperiali 走到競技場約 10 分。時段提前 20 分到。", drive: "ZTL。" },
     slots: [
       { t: "08:40", title: "競技場入場", d: "嚮導帶，他只有今天上午有空，所以這天不能動。入場時間以嚮導約的為準，08:40 是暫定。" },
       { t: "10:30", title: "廣場＋帕拉提諾", d: "同一張聯票。" },
@@ -344,7 +345,7 @@ const DAYS = [
       { t: "15:00", title: "Campidoglio", d: "看古羅馬屋頂，免費。" },
       { t: "17:30", title: "競技場外牆夜燈", d: "不用門票。" },
       { t: "19:30", title: "Monti 晚餐", d: "競技場後面街區。" },
-      { t: "21:15", title: "地鐵回", d: "21:30 到家。明天舊城慢走，不用早起。" },
+      { t: "21:15", title: "走回飯店", d: "Monti 到飯店約 10 分。明天舊城慢走，不用早起。" },
     ],
   },
   {
@@ -352,13 +353,13 @@ const DAYS = [
     stay: "羅馬第 5 晚　2/11 週四",
     cover: "photos/italy/rome-pantheon.jpg",
     rent: { yes: false, label: "不租車", reason: "全程走路。今天梵蒂岡休館，舊城不受影響。" },
-    hotel: { name: "續住；今晚打包", arrive: "已在公寓", checkIn: "已入住" },
+    hotel: { name: "續住；今晚打包", arrive: "已在飯店", checkIn: "已入住" },
     photos: [
       { src: "photos/italy/rome-pantheon.jpg", cap: "萬神殿，指定時段票" },
       { src: "photos/italy/rome-trevi.jpg", cap: "特雷維，廣場上看不用錢" },
       { src: "photos/italy/rome-spanish.jpg", cap: "西班牙階梯，看一眼就走" },
     ],
-    transport: { mode: "計程車 ＋ 步行", detail: "Prati 坐計程車或公車到納沃納廣場，之後全程走路，約 2 公里。小孩累了從西班牙階梯叫車回公寓。", drive: "ZTL。" },
+    transport: { mode: "步行", detail: "飯店走到納沃納廣場約 20 分（或計程車 5 分），之後全程走路。特雷維噴泉離飯店約 10 分，小孩累了隨時可以先回去休息。", drive: "ZTL。" },
     slots: [
       { t: "09:30", title: "晚起、早餐", d: "連三天硬行程之後，不排早館。" },
       { t: "10:30", title: "納沃納廣場", d: "四河噴泉。免費。" },
@@ -366,27 +367,27 @@ const DAYS = [
       { t: "12:30", title: "午餐", d: "萬神殿後面的巷子，不坐廣場正面那排。" },
       { t: "14:30", title: "特雷維噴泉", d: "廣場上看免費。走到池邊 €2（09:00–22:00），要排隊。" },
       { t: "15:30", title: "西班牙階梯", d: "走路 10 分。累了就從這裡叫車。" },
-      { t: "17:00", title: "回公寓休息、打包", d: "明天 10:00 Freccia 去佛羅倫斯。" },
-      { t: "19:30", title: "Prati 晚餐", d: "公寓附近。" },
+      { t: "17:00", title: "回飯店休息、打包", d: "明天 10:05 Freccia 去佛羅倫斯。" },
+      { t: "19:30", title: "Monti 晚餐", d: "飯店旁邊的街區，走路就到。" },
       { t: "21:00", title: "早回", d: "明天退房。" },
     ],
   },
   {
     n: 7, city: "佛羅倫斯", title: "轉場，舊橋定位",
-    stay: "Oltrarno／SMN，連住 3 晚　2/12 週五",
+    stay: "W Florence，連住 3 晚　2/12 週五",
     cover: "photos/italy/florence-ponte.jpg",
-    rent: { yes: false, label: "不租車", reason: "Freccia 約 1 時 30 分。ZTL。出站一台計程車。" },
-    hotel: { name: "整套公寓", arrive: "約 13:30–14:30", checkIn: "15:00" },
+    rent: { yes: false, label: "不租車", reason: "Freccia 約 1 時 40 分。W Florence 就在車站對面，出站走路 3–5 分，不用計程車。" },
+    hotel: { name: "W Florence", arrive: "約 12:00", checkIn: "15:00；Amex FHR 視房況中午入住" },
     photos: [
       { src: "photos/italy/frecciarossa.jpg", cap: "羅馬→佛羅倫斯約 1 時 30 分" },
       { src: "photos/italy/florence-ponte.jpg", cap: "舊橋，下午只走外觀" },
       { src: "photos/italy/florence-duomo.jpg", cap: "主教堂外觀" },
     ],
-    transport: { mode: "Frecciarossa ＋ 計程車", detail: "Termini 約 10:00 → SMN 約 11:30。Oltrarno 過河叫一台計程車（可進 ZTL）。", drive: "ZTL。不自己開。" },
+    transport: { mode: "Frecciarossa ＋ 步行", detail: "Termini 10:05 → SMN 11:46（FR 9524）。W Florence 在 Piazza dell'Unità Italiana，車站對面走 3–5 分。", drive: "ZTL。不自己開。" },
     slots: [
-      { t: "09:00", title: "羅馬退房", d: "一台計程車到 Termini。對號。" },
-      { t: "10:00", title: "Freccia 往 SMN", d: "這段最短。" },
-      { t: "11:40", title: "SMN 抵達", d: "一台計程車去公寓。" },
+      { t: "09:15", title: "羅馬退房", d: "一台計程車到 Termini 約 10 分，09:40 前到站。" },
+      { t: "10:05", title: "Freccia 往 SMN", d: "FR 9524，約 1 時 40 分。" },
+      { t: "11:46", title: "SMN 抵達", d: "走到 W Florence 約 5 分，不用計程車。" },
       { t: "13:00", title: "寄行李、午餐", d: "不進烏菲茲。" },
       { t: "16:00", title: "主教堂外觀＋舊橋", d: "建立方位。不爬 463 級圓頂。" },
       { t: "17:40", title: "舊橋黃昏", d: "二月日落約 17:40。金鋪不用進。" },
@@ -400,19 +401,19 @@ const DAYS = [
     stay: "佛羅倫斯第 2 晚　2/13 週六",
     cover: "photos/italy/florence-uffizi.jpg",
     rent: { yes: false, label: "不租車", reason: "全步行。不要同一天加大衛。" },
-    hotel: { name: "續住", arrive: "已在公寓", checkIn: "已入住" },
+    hotel: { name: "續住", arrive: "已在飯店", checkIn: "已入住" },
     photos: [
       { src: "photos/italy/florence-uffizi.jpg", cap: "波提切利在這裡，大衛不在" },
       { src: "photos/italy/florence-oltrarno.jpg", cap: "下午 Santo Spirito 一帶慢慢走" },
       { src: "photos/italy/florence-duomo.jpg", cap: "晚上看主教堂夜燈" },
     ],
-    transport: { mode: "步行", detail: "公寓到烏菲茲 10–20 分。", drive: "ZTL。" },
+    transport: { mode: "步行", detail: "W Florence 走到烏菲茲約 12–15 分。", drive: "ZTL。" },
     slots: [
       { t: "08:40", title: "烏菲茲門口", d: "提前 15 分。週六人多，訂最早場。" },
       { t: "09:00", title: "烏菲茲", d: "看波提切利那幾間就出。小孩累就 90 分鐘結束，不要走完整館。" },
       { t: "12:00", title: "午餐", d: "走出走廊再吃。" },
       { t: "14:30", title: "Oltrarno 工坊", d: "看到不想看就停。小件可買。" },
-      { t: "16:30", title: "回公寓休息", d: "有力氣再進主教堂內部，沒有就不去。" },
+      { t: "16:30", title: "回飯店休息", d: "有力氣再進主教堂內部，沒有就不去。" },
       { t: "19:30", title: "晚餐", d: "南岸或聖十字。" },
       { t: "21:00", title: "主教堂夜燈", d: "22:00 回。明天大衛 09:30。" },
     ],
@@ -422,7 +423,7 @@ const DAYS = [
     stay: "佛羅倫斯第 3 晚　2/14 週日",
     cover: "photos/italy/florence-david.jpg",
     rent: { yes: false, label: "不租車", reason: "今天只做大衛。下午休息、打包。晚餐隨便吃。" },
-    hotel: { name: "續住；今晚打包", arrive: "已在公寓", checkIn: "已入住" },
+    hotel: { name: "續住；今晚打包", arrive: "已在飯店", checkIn: "已入住" },
     photos: [
       { src: "photos/italy/florence-david.jpg", cap: "學院 Accademia，看大衛就出" },
       { src: "photos/italy/florence-oltrarno.jpg", cap: "工坊昨天走完" },
@@ -431,33 +432,33 @@ const DAYS = [
     transport: { mode: "步行", detail: "學院北岸，中午過河。", drive: "不需要。" },
     slots: [
       { t: "09:30", title: "學院 Accademia", d: "只看大衛。時段票提前買，因為週日人多，不是因為情人節。" },
-      { t: "11:00", title: "午餐", d: "市場二樓或公寓附近。不要找情人節餐廳。" },
-      { t: "13:00", title: "回公寓休息、打包", d: "明天去威尼斯。下午不再加景點。" },
-      { t: "19:00", title: "晚餐", d: "公寓附近即可。2/14 餐廳會推套餐，不追。" },
+      { t: "11:00", title: "午餐", d: "市場二樓或飯店附近。不要找情人節餐廳。" },
+      { t: "13:00", title: "回飯店休息、打包", d: "明天去威尼斯。下午不再加景點。" },
+      { t: "19:00", title: "晚餐", d: "飯店附近即可。2/14 餐廳會推套餐，不追。" },
       { t: "20:30", title: "回", d: "明天 10:00 SMN。不夜走。" },
     ],
   },
   {
     n: 10, city: "威尼斯", title: "轉場水城（嘉年華已過）",
-    stay: "Cannaregio／Dorsoduro，連住 2 晚　2/15 週一",
+    stay: "The Gritti Palace，連住 2 晚　2/15 週一",
     cover: "photos/italy/venice-canal.jpg",
     rent: { yes: false, label: "不自駕 · 計程車", reason: "島上沒車。大箱在車站碼頭叫水上計程車（威尼斯的計程車）。" },
-    hotel: { name: "碼頭 5 分內整套；有電梯更好", arrive: "約 14:00–15:00", checkIn: "15:00" },
+    hotel: { name: "The Gritti Palace", arrive: "約 13:15", checkIn: "15:00；Amex FHR 視房況中午入住" },
     photos: [
       { src: "photos/italy/frecciarossa.jpg", cap: "佛羅倫斯→威尼斯約 2 時 05 分" },
       { src: "photos/italy/venice-sanmarco.jpg", cap: "聖馬可，沒有面具高峰" },
       { src: "photos/italy/venice-canal.jpg", cap: "大運河" },
     ],
-    transport: { mode: "Frecciarossa ＋ 水上計程車", detail: "SMN 約 10:25 → S. Lucia 約 12:30。出站碼頭現場叫一艘水上計程車。今天走路，不用買船票。", drive: "島上沒車。沒有 Uber。" },
+    transport: { mode: "Frecciarossa ＋ 水上計程車", detail: "SMN 10:20 → S. Lucia 12:34（FR 9490）。出站碼頭叫一艘水上計程車直達 Gritti Palace，約 15–20 分。飯店到聖馬可走路約 7 分，今天不用買船票。", drive: "島上沒車。沒有 Uber。" },
     slots: [
-      { t: "09:20", title: "SMN 退房", d: "對號。" },
-      { t: "10:25", title: "Freccia 往威尼斯", d: "約 2 小時。" },
-      { t: "12:40", title: "碼頭叫水上計程車", d: "現場叫，不是預包一日。不要抬大箱擠 vaporetto。" },
+      { t: "09:45", title: "W Florence 退房", d: "走到 SMN 約 5 分，10:00 前到月台。" },
+      { t: "10:20", title: "Freccia 往威尼斯", d: "FR 9490，12:34 到 S. Lucia。" },
+      { t: "12:45", title: "碼頭叫水上計程車", d: "跟船夫說 Gritti Palace，直接靠飯店。不要抬大箱擠 vaporetto。" },
       { t: "14:00", title: "寄行李、午餐", d: "不排總督宮。" },
       { t: "16:00", title: "聖馬可外觀", d: "建立方位。走路就到，今天不用買船票。" },
       { t: "18:00", title: "aperitivo", d: "離開廣場兩條街。" },
       { t: "19:30", title: "晚餐", d: "Cannaregio／Dorsoduro。" },
-      { t: "21:00", title: "走回公寓", d: "22:00 睡。" },
+      { t: "21:00", title: "走回飯店", d: "22:00 睡。" },
     ],
   },
   {
@@ -465,7 +466,7 @@ const DAYS = [
     stay: "威尼斯第 2 晚　2/16 週二",
     cover: "photos/italy/venice-rialto.jpg",
     rent: { yes: false, label: "不租車", reason: "走路＋vaporetto。" },
-    hotel: { name: "續住；今晚打包", arrive: "已在公寓", checkIn: "已入住" },
+    hotel: { name: "續住；今晚打包", arrive: "已在飯店", checkIn: "已入住" },
     photos: [
       { src: "photos/italy/venice-sanmarco.jpg", cap: "總督宮和大教堂在同一個廣場" },
       { src: "photos/italy/venice-rialto.jpg", cap: "里亞托逛街" },
@@ -494,11 +495,11 @@ const DAYS = [
       { src: "photos/galleria.jpg", cap: "迴廊，傍晚開始逛" },
       { src: "photos/italy/milan-montenapoleone.jpg", cap: "金四角，袋子只從這裡帶回家" },
     ],
-    transport: { mode: "水上計程車 ＋ Frecciarossa ＋計程車", detail: "公寓碼頭現場叫船到 S. Lucia，約 10:35 Freccia → Centrale 約 13:00。出站 Free Now／一台計程車去杜奧莫，不要地鐵搬箱。", drive: "ZTL。不自己開。" },
+    transport: { mode: "水上計程車 ＋ Frecciarossa ＋計程車", detail: "前一晚請 Gritti 禮賓訂水上計程車，從飯店上船到 S. Lucia 約 15–20 分。10:48 Freccia → Centrale 13:16（FR 9724）。出站 Free Now／一台計程車去飯店，不要地鐵搬箱。", drive: "ZTL。不自己開。" },
     slots: [
-      { t: "09:30", title: "碼頭叫水上計程車去車站", d: "船程約 15–20 分。大箱上船，不要 vaporetto。" },
-      { t: "10:35", title: "Freccia 往米蘭", d: "約 2 時 25 分。" },
-      { t: "13:10", title: "Centrale → 杜奧莫", d: "一台計程車或 Free Now。寄行李。" },
+      { t: "09:50", title: "飯店上水上計程車去車站", d: "船程約 15–20 分，10:15 前到站。大箱上船，不要 vaporetto。" },
+      { t: "10:48", title: "Freccia 往米蘭", d: "FR 9724，13:16 到 Centrale。" },
+      { t: "13:20", title: "Centrale → 飯店", d: "一台計程車或 Free Now。寄行李。" },
       { t: "15:30", title: "迴廊＋Montenapoleone 櫥窗", d: "只看窗、記店。後天 Outlet，大後天才進店。" },
       { t: "18:30", title: "金四角 aperitivo", d: "Cova 或附近。" },
       { t: "19:45", title: "晚餐", d: "迴廊附近。明天《最後的晚餐》，場次以票為準。" },
@@ -510,7 +511,7 @@ const DAYS = [
     stay: "米蘭第 2 晚　2/18 週四",
     cover: "photos/last-supper.jpg",
     rent: { yes: false, label: "不租車", reason: "步行＋地鐵。" },
-    hotel: { name: "續住", arrive: "已在公寓", checkIn: "已入住" },
+    hotel: { name: "續住", arrive: "已在飯店", checkIn: "已入住" },
     photos: [
       { src: "photos/last-supper.jpg", cap: "15 分鐘，四人同一場" },
       { src: "photos/duomo-roof.jpg", cap: "屋頂選電梯" },
@@ -523,7 +524,7 @@ const DAYS = [
       { t: "09:15", title: "《最後的晚餐》", d: "約 15 分。四人同一 slot。沒搶到今天就改 2/20 上午。" },
       { t: "10:30", title: "大教堂內部＋屋頂", d: "電梯。" },
       { t: "13:00", title: "午餐", d: "迴廊。" },
-      { t: "15:00", title: "Brera 散步", d: "畫廊外觀即可。今天不進店，小孩累了就回公寓休息。" },
+      { t: "15:00", title: "Brera 散步", d: "畫廊外觀即可。今天不進店，小孩累了就回飯店休息。" },
       { t: "18:00", title: "Brera aperitivo", d: "不用訂位。" },
       { t: "19:30", title: "Navigli 晚餐", d: "明天 Outlet 09:00 Cairoli 接駁，21:30 前回。" },
     ],
@@ -533,7 +534,7 @@ const DAYS = [
     stay: "米蘭第 3 晚　2/19 週五",
     cover: "photos/centrale.jpg",
     rent: { yes: false, label: "不自駕", reason: "官方接駁，不用租車還車。" },
-    hotel: { name: "續住；袋子先放公寓", arrive: "接駁回程後回公寓", checkIn: "已入住" },
+    hotel: { name: "續住；袋子先放飯店", arrive: "接駁回程後回飯店", checkIn: "已入住" },
     photos: [
       { src: "photos/centrale.jpg", cap: "Centrale 08:30 也能上車；住杜奧莫走 Cairoli 較近" },
       { src: "photos/italy/milan-montenapoleone.jpg", cap: "過季、折扣今天買" },
@@ -545,12 +546,12 @@ const DAYS = [
       drive: "A7 約 1 時。不租。",
     },
     slots: [
-      { t: "08:40", title: "Largo Cairoli 接駁點", d: "從杜奧莫走路約 12 分，不用去 Centrale。箱留公寓。" },
+      { t: "08:40", title: "Largo Cairoli 接駁點", d: "從杜奧莫走路約 12 分，不用去 Centrale。箱留飯店。" },
       { t: "09:00", title: "去 Serravalle", d: "先攻寫好的 4 個品牌。" },
       { t: "10:15", title: "開門", d: "冬末 saldi 可能還在。戶外，穿防寒。" },
       { t: "13:00", title: "午餐＋現場退稅", d: "Global Blue 現場做。2/21 MXP 還要海關 Otello 感應，沒蓋章款會被扣回。" },
       { t: "16:15", title: "回程接駁", d: "官方時刻只有這一班。16:00 前到上車點。", buf: true },
-      { t: "18:30", title: "回公寓放袋", d: "今晚不用收箱，明天買完一起收。" },
+      { t: "18:30", title: "回飯店放袋", d: "今晚不用收箱，明天買完一起收。" },
       { t: "19:30", title: "杜奧莫附近晚餐", d: "不要再跑 Navigli。" },
       { t: "21:30", title: "睡覺", d: "明天不用早起。" },
     ],
@@ -560,11 +561,11 @@ const DAYS = [
     stay: "米蘭第 4 晚　2/20 週六",
     cover: "photos/italy/milan-montenapoleone.jpg",
     rent: { yes: false, label: "不租車", reason: "步行＋地鐵。明天早飛。" },
-    hotel: { name: "續住；今晚收袋進託運", arrive: "已在公寓", checkIn: "已入住" },
+    hotel: { name: "續住；今晚收袋進託運", arrive: "已在飯店", checkIn: "已入住" },
     photos: [
       { src: "photos/italy/milan-montenapoleone.jpg", cap: "Outlet 沒買到的今天補" },
       { src: "photos/galleria.jpg", cap: "迴廊午餐" },
-      { src: "photos/duomo.jpg", cap: "明天早飛，21:30 前回公寓" },
+      { src: "photos/duomo.jpg", cap: "明天早飛，21:30 前回飯店" },
     ],
     transport: { mode: "步行／地鐵", detail: "杜奧莫 → Montenapoleone 步行約 10 分。Corso Buenos Aires 坐 M1 到 Lima。", drive: "不需要。" },
     slots: [
@@ -572,7 +573,7 @@ const DAYS = [
       { t: "10:30", title: "金四角進店", d: "旗艦今天買，Outlet 買過的不重複。週六下午人多，最想去的店上午先進。" },
       { t: "13:00", title: "午餐", d: "迴廊或 Brera。" },
       { t: "14:30", title: "Corso Buenos Aires／La Rinascente", d: "平價與百貨。不要兩條都爆走。退稅單當場拿。" },
-      { t: "17:00", title: "回公寓收箱", d: "所有袋子進託運。退稅單、護照、收據放同一個夾子。", buf: true },
+      { t: "17:00", title: "回飯店收箱", d: "所有袋子進託運。退稅單、護照、收據放同一個夾子。", buf: true },
       { t: "19:00", title: "杜奧莫附近晚餐", d: "不要再跑 Navigli。" },
       { t: "21:30", title: "睡覺", d: "06:30 起床。06:50 叫一台計程車。" },
     ],
@@ -605,7 +606,7 @@ const DAYS = [
 ];
 
 const FX = { EUR: 36, asOf: "2026-08-24" };
-const PARTY = { adults: 3, children: 1, childAge: 8, hotelRooms: 2, size: 4 };
+const PARTY = { adults: 3, children: 1, childAge: 4, hotelRooms: 2, size: 4 };
 
 function twd(amount, cur) {
   if (cur === "TWD") return Math.round(amount);
@@ -654,7 +655,16 @@ function airbnbSearch(place, checkin, checkout) {
 const STAYS = [
   {
     id: "rome",
-    place: "羅馬 Prati／metro A",
+    place: "羅馬 NH Collection Fori Imperiali",
+    booked: {
+      name: "NH Collection Roma Fori Imperiali",
+      addr: "Via di Santa Eufemia 19, 00187 Roma",
+      rooms: 2, room: "Superior 景觀房，23 ㎡",
+      total: 2543 * 2, cur: "EUR",
+      near: "競技場走路約 10 分、特雷維噴泉約 10 分、萬神殿約 15 分。Termini 計程車約 10 分，梵蒂岡計程車約 15–20 分。（步行時間是估的）",
+      perks: "Amex The Hotel Collection：每房一次 USD 100 餐飲或 SPA 折抵，升等與提早入住、延遲退房視房況。已要求高樓層、兩間相鄰。房價不含早餐。",
+      cancel: "1/31 當地時間 12:00 前免費取消，之後收全額房費。",
+    },
     nights: 5,
     inn: "2027-02-07",
     out: "2027-02-12",
@@ -680,7 +690,16 @@ const STAYS = [
   },
   {
     id: "florence",
-    place: "佛羅倫斯 Oltrarno／SMN",
+    place: "佛羅倫斯 W Florence",
+    booked: {
+      name: "W Florence",
+      addr: "Piazza dell'Unità Italiana 3/4, 50123 Firenze",
+      rooms: 2, room: "Deluxe King，24 ㎡",
+      total: 1158 * 2, cur: "EUR",
+      near: "SMN 車站對面，走路 3–5 分。烏菲茲約 12–15 分、學院美術館約 12 分、主教堂約 6 分。（步行時間是估的）",
+      perks: "Amex Fine Hotels：每房每日兩客自助早餐、視房況中午入住、可延到 16:00 退房、每房一次 USD 100 餐飲折抵。已要求高樓層、兩間相鄰。",
+      cancel: "2/12 當地時間 18:00 前免費取消，之後每間收 €396。",
+    },
     nights: 3,
     inn: "2027-02-12",
     out: "2027-02-15",
@@ -706,7 +725,16 @@ const STAYS = [
   },
   {
     id: "venice",
-    place: "威尼斯 Cannaregio／Dorsoduro",
+    place: "威尼斯 The Gritti Palace",
+    booked: {
+      name: "The Gritti Palace",
+      addr: "Campo Santa Maria del Giglio, 30124 Venezia",
+      rooms: 2, room: "Deluxe King，25–38 ㎡",
+      total: 2620 * 2, cur: "EUR",
+      near: "大運河邊，水上計程車可直接靠飯店。聖馬可廣場走路約 7 分。1 號線 Giglio 站在旁邊。（步行時間是估的）",
+      perks: "Amex Fine Hotels：每房每日早餐、保證 16:00 退房、每房一次 USD 100 餐飲折抵另加 €100 飯店消費額、迷你吧折抵。已要求高樓層、兩間相鄰。",
+      cancel: "運通信上寫 2/14 前，房價條款寫抵達前 3 天（2/12）。以 2/12 為準比較安全，請向運通確認。",
+    },
     nights: 2,
     inn: "2027-02-15",
     out: "2027-02-17",
@@ -834,13 +862,13 @@ const BUDGET_ROWS = [
   {
     group: "住宿",
     name: "城市稅（入住時另收現金或刷卡）",
-    std: { twd: twd(6 * 3 * 5 + 6 * 3 * 3 + 4 * 3 * 2 + 6 * 3 * 4, "EUR"), note: "估。整套公寓每位成人每晚約 €4–6，14 晚。小孩多半免，各城年齡門檻不同。房價裡通常不含。" },
+    std: { twd: twd(10 * 3 * 5 + 6 * 3 * 4, "EUR"), note: "佛羅倫斯和威尼斯的城市稅已含在訂房總價裡。羅馬五星估每位成人每晚 €10、米蘭估 €6，入住時另收。小孩多半免。" },
     high: { twd: twd(10 * 3 * 5 + 8 * 3 * 3 + 5 * 3 * 2 + 10 * 3 * 4, "EUR"), note: "估。五星每位成人每晚約 €5–10。" },
   },
   {
     group: "餐食",
-    name: "14 晚餐　包棟可自煮早餐",
-    std: { twd: 98000, note: "四人。公寓早餐＋普通晚餐。不另排情人節套餐。" },
+    name: "14 晚餐食",
+    std: { twd: 98000, note: "四人。佛羅倫斯、威尼斯房價含早餐，羅馬不含。普通晚餐，不另排情人節套餐。" },
     high: { twd: 240000, note: "幾乎每餐餐廳。" },
   },
   {
@@ -851,15 +879,28 @@ const BUDGET_ROWS = [
   },
 ];
 
+function bookedOf(row) {
+  const s = row.stayId && STAYS.find((x) => x.id === row.stayId);
+  return s && s.booked ? s : null;
+}
 function rowStd(row) {
+  const bk = bookedOf(row);
+  if (bk) return twd(bk.booked.total, bk.booked.cur);
   if (row.stayId) return aptTotal(STAYS.find((s) => s.id === row.stayId));
   return row.std.twd;
 }
 function rowHigh(row) {
+  const bk = bookedOf(row);
+  if (bk) return twd(bk.booked.total, bk.booked.cur);
   if (row.stayId) return highHotelTotal(STAYS.find((s) => s.id === row.stayId));
   return row.high.twd;
 }
+function bookedNote(s) {
+  return `已訂：${s.booked.name}　${s.booked.rooms} 間 × ${s.nights} 晚，含稅 € ${s.booked.total.toLocaleString("en-US")}`;
+}
 function rowStdNote(row) {
+  const bk = bookedOf(row);
+  if (bk) return bookedNote(bk);
   if (row.stayId) {
     const s = STAYS.find((x) => x.id === row.stayId);
     return `${s.apt.name}　${s.nights} 晚 × ${money(s.apt.night, s.apt.cur).split("（")[0].trim()}／套`;
@@ -867,6 +908,8 @@ function rowStdNote(row) {
   return row.std.note;
 }
 function rowHighNote(row) {
+  const bk = bookedOf(row);
+  if (bk) return bookedNote(bk);
   if (row.stayId) {
     const s = STAYS.find((x) => x.id === row.stayId);
     return `${s.high.name}　${s.nights} 晚 × ${PARTY.hotelRooms} 間 × ${money(s.high.night, s.high.cur).split("（")[0].trim()}`;
