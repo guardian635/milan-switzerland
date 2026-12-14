@@ -73,7 +73,7 @@ const TASKS = [
   {
     id: "vatican", must: true, from: "2026-12-10", due: "2026-12-17", days: [3],
     title: "梵蒂岡博物館　2/8（一）",
-    body: "官方 60 天前開賣，也就是 12/10 左右。2/7 週日休、2/11 拉特朗條約休，2/8 訂不到就改 2/10，跟競技場對調（2/9 是龐貝）。",
+    body: "官方 60 天前開賣，也就是 12/10 左右。2/7 週日休、2/11 拉特朗條約休，2/9 是龐貝、2/10 上午競技場嚮導不能動，所以梵蒂岡只有 2/8，開賣就訂。",
     url: "https://tickets.museivaticani.va/", link: "tickets.museivaticani.va",
     premium: { name: "官方早場", rec: true, note: "落地隔天，早場人少。" },
   },
@@ -111,7 +111,7 @@ const TASKS = [
   {
     id: "colosseo", must: true, from: "2027-01-11", due: "2027-01-13", days: [5],
     title: "競技場聯票　2/10（三）",
-    body: "官方 30 天前開賣，也就是 1/11。記名票，帶護照。四人同一場。",
+    body: "有約嚮導（只有 2/10 上午）。先問嚮導：票誰買、約幾點入場，問清楚再訂。官方 30 天前開賣，也就是 1/11。記名票，帶護照。四人同一場。",
     url: "https://ticketing.colosseo.it/en/", link: "ticketing.colosseo.it",
     premium: { name: "含競技場地面層／地下", rec: true, note: "名額少，開賣當天訂。" },
   },
@@ -339,7 +339,7 @@ const DAYS = [
     ],
     transport: { mode: "地鐵 B", detail: "時段提前 20 分。", drive: "ZTL。" },
     slots: [
-      { t: "08:40", title: "競技場入場", d: "家庭 90 分。昨天龐貝，今天走慢一點。" },
+      { t: "08:40", title: "競技場入場", d: "嚮導帶，他只有今天上午有空，所以這天不能動。入場時間以嚮導約的為準，08:40 是暫定。" },
       { t: "10:30", title: "廣場＋帕拉提諾", d: "同一張聯票。" },
       { t: "13:00", title: "午餐", d: "離開遺址再吃。" },
       { t: "15:00", title: "Campidoglio", d: "看古羅馬屋頂，免費。" },
