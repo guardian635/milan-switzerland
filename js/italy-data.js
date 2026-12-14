@@ -81,9 +81,9 @@ const TASKS = [
   {
     id: "freccia", must: true, from: "2026-12-13", due: "2027-01-09", days: [4, 7, 10, 12],
     title: "Frecciarossa 五段",
-    body: "2/9 羅馬⇄拿坡里、2/12 羅馬→佛羅倫斯、2/15 佛羅倫斯→威尼斯、2/17 威尼斯→米蘭。12/13 換冬季時刻表後才看得到二月的車。四人同車廂。2/9 那兩張買可改的。未滿 15 歲查 Bimbi Gratis 家庭優惠。",
+    body: "2/9 羅馬⇄拿坡里、2/12 羅馬→佛羅倫斯、2/15 佛羅倫斯→威尼斯、2/17 威尼斯→米蘭。12/13 換冬季時刻表後才看得到二月的車。訂 Business，四人同車廂。2/9 那兩張買可改的。未滿 15 歲查 Bimbi Gratis 家庭優惠。",
     url: "https://www.trenitalia.com/en.html", link: "trenitalia.com",
-    premium: { name: "Business", rec: false, note: "家庭意義不大。" },
+    premium: { name: "Business（優先選 Salottino 四人包廂）", rec: true, note: "座位寬、人少、行李好放。不要選 Area Silenzio 靜音車廂。" },
   },
   {
     id: "doge", must: false, from: "2027-01-01", due: "2027-01-16", days: [11],
