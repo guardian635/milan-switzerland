@@ -24,8 +24,8 @@ const COMPARE = [
 const RISKS = [
   {
     level: "high",
-    title: "《最後的晚餐》放票在 12 月中，不是 9 月",
-    body: "官方每季放一次。去年 2–4 月的票是 12/17 中午開賣。今年日期還沒公布，12/10 起每天看 cenacolovinciano.org，開賣當下四人同一場直接訂。",
+    title: "《最後的晚餐》已經開賣，現在就訂",
+    body: "官網公告 2027 年 1–4 月的票 12/10 中午已開賣（12/14 查到）。四人同一場，2/18 優先。官方賣完就當天改訂含票導覽團，不要等。",
   },
   {
     level: "mid",
@@ -66,12 +66,12 @@ const TASKS = [
   {
     id: "supper", must: true, from: "2026-12-10", due: "2026-12-20", days: [13],
     title: "《最後的晚餐》2/18（四）",
-    body: "官方每季放票，預計 12 月中（去年 12/17 中午）。四人同一場接近秒殺。未滿 18 免費仍要訂位。優先 2/18（四），搶不到改 2/20（六）上午。2/19 去 Outlet，不能排。",
+    body: "官網公告 1–4 月的票 12/10 中午已開賣，現在就訂。四人同一場接近秒殺。未滿 18 免費仍要訂位。優先 2/18（四），搶不到改 2/20（六）上午。2/19 去 Outlet，不能排。",
     url: "https://cenacolovinciano.org/en/", link: "cenacolovinciano.org",
     premium: { name: "含票英文導覽（GetYourGuide／Viator）", rec: true, note: "官方沒搶到當天就改訂正規團。15 分鐘看的是同一幅畫。" },
   },
   {
-    id: "vatican", must: true, from: "2026-12-10", due: "2026-12-17", days: [3],
+    id: "vatican", must: true, done: true, from: "2026-12-10", due: "2026-12-17", days: [3],
     title: "梵蒂岡博物館　2/8（一）",
     body: "官方 60 天前開賣，也就是 12/10 左右。2/7 週日休、2/11 拉特朗條約休，2/9 是龐貝、2/10 上午競技場嚮導不能動，所以梵蒂岡只有 2/8。上午時段已售完（12/14 查），訂 13:00–14:00 之間的 Admission Tickets，上午改去聖彼得大教堂。張數：全票 3 張；小孩 4 歲，未滿 7 歲免費，不用買優待票，帶護照證明年齡。",
     url: "https://tickets.museivaticani.va/", link: "tickets.museivaticani.va",
