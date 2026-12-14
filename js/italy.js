@@ -5,7 +5,7 @@
   const $$ = (s, r = document) => Array.from(r.querySelectorAll(s));
   const WEEK = ["日", "一", "二", "三", "四", "五", "六"];
   const CITY = { 台北: "fly", 台北方向: "fly", 羅馬: "rome", 龐貝: "rome", 佛羅倫斯: "florence", 威尼斯: "venice", 米蘭: "milan" };
-  const SHORT = ["起飛", "落地", "梵蒂岡", "競技場", "龐貝", "舊城", "到佛羅倫斯", "烏菲茲", "大衛", "到威尼斯", "總督宮", "到米蘭", "最後的晚餐", "Outlet", "金四角", "回程"];
+  const SHORT = ["起飛", "落地", "梵蒂岡", "龐貝", "競技場", "舊城", "到佛羅倫斯", "烏菲茲", "大衛", "到威尼斯", "總督宮", "到米蘭", "最後的晚餐", "Outlet", "金四角", "回程"];
   const GROUPS = [
     { key: "rome", name: "羅馬", days: [2, 3, 4, 5, 6] },
     { key: "florence", name: "佛羅倫斯", days: [7, 8, 9] },

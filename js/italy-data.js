@@ -2,7 +2,7 @@ const START_DATE = "2027-02-06";
 
 const SEASON = [
   ["為什麼倒過來", "最後才米蘭，購物袋不用拖兩週", "羅馬進、米蘭出。Outlet 與金四角放最後兩天，2/21 託運就走。不是因為羅馬比較好玩，是行李。"],
-  ["羅馬", "五晚：梵蒂岡、競技場、龐貝、舊城", "2/7 落地梵蒂岡休。2/8 梵蒂岡、2/9 競技場、2/10 只去龐貝，不進拿坡里市區。2/11 舊城慢走，2/12 轉佛羅倫斯。"],
+  ["羅馬", "五晚：梵蒂岡、龐貝、競技場、舊城", "2/7 落地梵蒂岡休。2/8 梵蒂岡、2/9 只去龐貝，不進拿坡里市區、2/10 競技場。2/11 舊城慢走，2/12 轉佛羅倫斯。"],
   ["佛羅倫斯", "三晚：烏菲茲、工坊、大衛", "2/12 轉場、2/13 烏菲茲和 Oltrarno 工坊、2/14 學院大衛。不去斜塔。"],
   ["米蘭", "最後四晚：Cenacolo、Serravalle、金四角", "2/17 下午到、2/18 最後的晚餐與屋頂、2/19 週五 Serravalle、2/20 金四角進店收箱、2/21 早飛。"],
   ["晚上", "16:30 是館關門，不是一天結束", "18:00 aperitivo、19:30 晚餐、21:00–21:30 夜走。"],
@@ -34,8 +34,8 @@ const RISKS = [
   },
   {
     level: "mid",
-    title: "2/9、2/10 連兩天硬",
-    body: "競技場，隔天 07:30 火車去龐貝。2/11 已經改成舊城慢走，不用搬家。小孩撐不住時，龐貝是第一個可以砍的，票和火車都訂可退的。",
+    title: "2/8–2/10 連三天硬",
+    body: "梵蒂岡，隔天 07:30 火車去龐貝，再隔天競技場。2/11 是舊城慢走，不用搬家。小孩撐不住時，龐貝是第一個可以砍的，票和火車都訂可退的。",
   },
   {
     level: "mid",
@@ -45,7 +45,7 @@ const RISKS = [
   {
     level: "low",
     title: "罷工與淹水",
-    body: "義大利鐵路罷工通常提前公告。四個坐火車的日子（2/10、12、15、17）前一晚看 Trenitalia App。威尼斯二月偶有 acqua alta，帶防水鞋即可，不用改行程。",
+    body: "義大利鐵路罷工通常提前公告。四個坐火車的日子（2/9、12、15、17）前一晚看 Trenitalia App。威尼斯二月偶有 acqua alta，帶防水鞋即可，不用改行程。",
   },
 ];
 
@@ -73,7 +73,7 @@ const TASKS = [
   {
     id: "vatican", must: true, from: "2026-12-10", due: "2026-12-17", days: [3],
     title: "梵蒂岡博物館　2/8（一）",
-    body: "官方 60 天前開賣，也就是 12/10 左右。2/7 週日休、2/11 拉特朗條約休，只能是 2/8 或 2/9。",
+    body: "官方 60 天前開賣，也就是 12/10 左右。2/7 週日休、2/11 拉特朗條約休，2/8 訂不到就改 2/10，跟競技場對調（2/9 是龐貝）。",
     url: "https://tickets.museivaticani.va/", link: "tickets.museivaticani.va",
     premium: { name: "官方早場", rec: true, note: "落地隔天，早場人少。" },
   },
@@ -84,9 +84,9 @@ const TASKS = [
     url: "https://www.uffizi.it/en/tickets", link: "uffizi.it",
   },
   {
-    id: "freccia", must: true, from: "2026-12-13", due: "2027-01-09", days: [5, 7, 10, 12],
+    id: "freccia", must: true, from: "2026-12-13", due: "2027-01-09", days: [4, 7, 10, 12],
     title: "Frecciarossa 五段",
-    body: "2/10 羅馬⇄拿坡里、2/12 羅馬→佛羅倫斯、2/15 佛羅倫斯→威尼斯、2/17 威尼斯→米蘭。12/13 換冬季時刻表後才看得到二月的車。四人同車廂。2/10 那兩張買可改的。未滿 15 歲查 Bimbi Gratis 家庭優惠。",
+    body: "2/9 羅馬⇄拿坡里、2/12 羅馬→佛羅倫斯、2/15 佛羅倫斯→威尼斯、2/17 威尼斯→米蘭。12/13 換冬季時刻表後才看得到二月的車。四人同車廂。2/9 那兩張買可改的。未滿 15 歲查 Bimbi Gratis 家庭優惠。",
     url: "https://www.trenitalia.com/en.html", link: "trenitalia.com",
     premium: { name: "Business", rec: false, note: "家庭意義不大。" },
   },
@@ -109,15 +109,15 @@ const TASKS = [
     url: "https://travel-europe.europa.eu/etias_en", link: "travel-europe.europa.eu",
   },
   {
-    id: "colosseo", must: true, from: "2027-01-10", due: "2027-01-12", days: [4],
-    title: "競技場聯票　2/9（二）",
-    body: "官方 30 天前開賣，也就是 1/10。記名票，帶護照。四人同一場。",
+    id: "colosseo", must: true, from: "2027-01-11", due: "2027-01-13", days: [5],
+    title: "競技場聯票　2/10（三）",
+    body: "官方 30 天前開賣，也就是 1/11。記名票，帶護照。四人同一場。",
     url: "https://ticketing.colosseo.it/en/", link: "ticketing.colosseo.it",
     premium: { name: "含競技場地面層／地下", rec: true, note: "名額少，開賣當天訂。" },
   },
   {
-    id: "pompeii", must: true, from: "2027-01-10", due: "2027-01-27", days: [5],
-    title: "龐貝遺址　2/10（三）",
+    id: "pompeii", must: true, from: "2027-01-10", due: "2027-01-27", days: [4],
+    title: "龐貝遺址　2/9（二）",
     body: "官方記名票。火車到 Napoli Centrale 只為轉車，出站叫計程車去 Pompei Scavi，定價約 €70 單程另加過路費，上車前講好來回。不進拿坡里老城。",
     url: "https://pompeiisites.org/en/", link: "pompeiisites.org",
   },
@@ -168,8 +168,8 @@ const CHECK_GROUPS = [
     "華航去程 2/6 TPE→FCO",
     "長榮 BR96 2/21 MXP→TPE",
     "Frecciarossa 五段",
-    "梵蒂岡 2/8、競技場 2/9",
-    "龐貝 2/10",
+    "梵蒂岡 2/8、龐貝 2/9",
+    "競技場 2/10",
     "萬神殿 2/11",
     "烏菲茲 2/13、學院 2/14",
     "總督宮 2/16",
@@ -200,7 +200,7 @@ const CHECK_GROUPS = [
 ];
 
 const SHOP = [
-  ["2/9", "rome", "競技場後 Monti 短走", "只看不買。2/10 龐貝，不逛街。"],
+  ["2/10", "rome", "競技場後 Monti 短走", "只看不買。2/9 龐貝，不逛街。"],
   ["2/13", "florence", "Oltrarno 工坊", "烏菲茲之後。小件可買。"],
   ["2/16", "venice", "Mercerie → 里亞托", "面具、紙品工坊。仍不要大包。"],
   ["2/17", "milan", "迴廊＋Montenapoleone 櫥窗", "轉場日只看窗、記店。"],
@@ -210,7 +210,7 @@ const SHOP = [
 
 const LUGGAGE = [
   ["2/7", "FCO → 羅馬公寓", "定價計程車直達門口。"],
-  ["2/10", "龐貝當日來回", "大箱留羅馬。只帶背包。"],
+  ["2/9", "龐貝當日來回", "大箱留羅馬。只帶背包。"],
   ["2/12", "羅馬 → 佛羅倫斯", "Freccia。SMN 出站一台計程車。"],
   ["2/15", "佛羅倫斯 → 威尼斯", "Freccia。S. Lucia 碼頭現場叫水上計程車。"],
   ["2/17", "威尼斯 → 米蘭", "水上計程車到車站，Freccia 到 Centrale，再一台計程車去杜奧莫。"],
@@ -221,7 +221,7 @@ const LUGGAGE = [
 
 const STOPS = [
   { k: "fly", name: "台北", sub: "2/6（六）夜航", leg: "華航直飛約 14 時" },
-  { k: "rome", name: "羅馬", nights: 5, sub: "2/7–12　梵蒂岡、競技場、龐貝、舊城", leg: "Freccia 1 時 30 分" },
+  { k: "rome", name: "羅馬", nights: 5, sub: "2/7–12　梵蒂岡、龐貝、競技場、舊城", leg: "Freccia 1 時 30 分" },
   { k: "florence", name: "佛羅倫斯", nights: 3, sub: "2/12–15　烏菲茲、工坊、大衛", leg: "Freccia 2 時 05 分" },
   { k: "venice", name: "威尼斯", nights: 2, sub: "2/15–17　總督宮、聖馬可大教堂、里亞托", leg: "Freccia 2 時 25 分" },
   { k: "milan", name: "米蘭", nights: 4, sub: "2/17–21　最後的晚餐、Outlet、金四角", leg: "長榮 BR96 約 12 時" },
@@ -298,40 +298,19 @@ const DAYS = [
       { t: "14:30", title: "聖彼得大教堂", d: "免費、不用訂票，在廣場排安檢。看聖殤、青銅華蓋。要遮肩膝。圓頂另外收費，看體力再決定。" },
       { t: "16:30", title: "聖彼得廣場＋聖天使堡外觀", d: "沿協和大道走到天使橋看黃昏。城堡走外觀就夠。" },
       { t: "19:00", title: "Prati 晚餐", d: "Via Cola di Rienzo。" },
-      { t: "21:00", title: "回公寓", d: "明天競技場。" },
+      { t: "21:00", title: "回公寓", d: "明天龐貝，07:30 火車，早睡。" },
     ],
   },
   {
-    n: 4, city: "羅馬", title: "競技場、廣場、帕拉提諾",
-    stay: "羅馬第 3 晚　2/9 週二",
-    cover: "photos/italy/rome-colosseum.jpg",
-    rent: { yes: false, label: "不租車", reason: "metro B Colosseo。" },
-    hotel: { name: "續住", arrive: "已在公寓", checkIn: "已入住" },
-    photos: [
-      { src: "photos/italy/rome-colosseum.jpg", cap: "官方聯票含廣場與帕拉提諾" },
-      { src: "photos/italy/rome-pantheon.jpg", cap: "下午不要再加長隊" },
-    ],
-    transport: { mode: "地鐵 B", detail: "時段提前 20 分。", drive: "ZTL。" },
-    slots: [
-      { t: "08:40", title: "競技場入場", d: "家庭 90 分。" },
-      { t: "10:30", title: "廣場＋帕拉提諾", d: "同一張聯票。" },
-      { t: "13:00", title: "午餐", d: "離開遺址再吃。" },
-      { t: "15:00", title: "Campidoglio", d: "看古羅馬屋頂，免費。" },
-      { t: "17:30", title: "競技場外牆夜燈", d: "不用門票。" },
-      { t: "19:30", title: "Monti 晚餐", d: "競技場後面街區。" },
-      { t: "21:15", title: "地鐵回", d: "21:30 到家。" },
-    ],
-  },
-  {
-    n: 5, city: "龐貝", title: "龐貝遺址，不進拿坡里",
-    stay: "羅馬第 4 晚　2/10 週三　當晚回羅馬",
+    n: 4, city: "龐貝", title: "龐貝遺址，不進拿坡里",
+    stay: "羅馬第 3 晚　2/9 週二　當晚回羅馬",
     cover: "photos/italy/pompeii.jpg",
     rent: { yes: false, label: "不自駕 · 計程車", reason: "火車到拿坡里車站只為轉車。出站叫一台計程車去遺址，看完直接回。禁止 Circumvesuviana。" },
     hotel: { name: "續住羅馬", arrive: "下午 Freccia 回 Termini", checkIn: "已入住" },
     photos: [
       { src: "photos/italy/pompeii.jpg", cap: "龐貝，二月較空但風大" },
       { src: "photos/italy/frecciarossa.jpg", cap: "羅馬到拿坡里車站約 1 時 10 分，市區不進" },
-      { src: "photos/italy/rome-trastevere.jpg", cap: "傍晚回羅馬吃飯休息，明天不搬家" },
+      { src: "photos/italy/rome-trastevere.jpg", cap: "傍晚回羅馬吃飯休息，明天競技場" },
     ],
     transport: {
       mode: "Frecciarossa ＋ 一台計程車",
@@ -344,8 +323,29 @@ const DAYS = [
       { t: "09:40", title: "龐貝遺址", d: "官方票。選一條線，約 2–2.5 小時。風大就縮短。" },
       { t: "12:15", title: "入口簡單吃", d: "門口或回車站吃。不訂拿坡里名店。" },
       { t: "13:30", title: "計程車回車站、Freccia 回羅馬", d: "約 1 時 10 分。誤點下一班。", buf: true },
-      { t: "16:30", title: "Termini 回公寓", d: "休息。簡單晚餐。明天舊城慢走，不用早起。" },
-      { t: "20:30", title: "早睡", d: "明天不搬家。" },
+      { t: "16:30", title: "Termini 回公寓", d: "休息。簡單晚餐。明天競技場 08:40 入場。" },
+      { t: "20:30", title: "早睡", d: "明天競技場，地鐵 B 一趟就到。" },
+    ],
+  },
+  {
+    n: 5, city: "羅馬", title: "競技場、廣場、帕拉提諾",
+    stay: "羅馬第 4 晚　2/10 週三",
+    cover: "photos/italy/rome-colosseum.jpg",
+    rent: { yes: false, label: "不租車", reason: "metro B Colosseo。" },
+    hotel: { name: "續住", arrive: "已在公寓", checkIn: "已入住" },
+    photos: [
+      { src: "photos/italy/rome-colosseum.jpg", cap: "官方聯票含廣場與帕拉提諾" },
+      { src: "photos/italy/rome-pantheon.jpg", cap: "下午不要再加長隊" },
+    ],
+    transport: { mode: "地鐵 B", detail: "時段提前 20 分。", drive: "ZTL。" },
+    slots: [
+      { t: "08:40", title: "競技場入場", d: "家庭 90 分。昨天龐貝，今天走慢一點。" },
+      { t: "10:30", title: "廣場＋帕拉提諾", d: "同一張聯票。" },
+      { t: "13:00", title: "午餐", d: "離開遺址再吃。" },
+      { t: "15:00", title: "Campidoglio", d: "看古羅馬屋頂，免費。" },
+      { t: "17:30", title: "競技場外牆夜燈", d: "不用門票。" },
+      { t: "19:30", title: "Monti 晚餐", d: "競技場後面街區。" },
+      { t: "21:15", title: "地鐵回", d: "21:30 到家。明天舊城慢走，不用早起。" },
     ],
   },
   {
@@ -361,7 +361,7 @@ const DAYS = [
     ],
     transport: { mode: "計程車 ＋ 步行", detail: "Prati 坐計程車或公車到納沃納廣場，之後全程走路，約 2 公里。小孩累了從西班牙階梯叫車回公寓。", drive: "ZTL。" },
     slots: [
-      { t: "09:30", title: "晚起、早餐", d: "龐貝隔天，不排早館。" },
+      { t: "09:30", title: "晚起、早餐", d: "連三天硬行程之後，不排早館。" },
       { t: "10:30", title: "納沃納廣場", d: "四河噴泉。免費。" },
       { t: "11:30", title: "萬神殿", d: "官方指定時段票，成人 €7，未滿 18 免費。裡面約 30 分鐘。" },
       { t: "12:30", title: "午餐", d: "萬神殿後面的巷子，不坐廣場正面那排。" },
@@ -659,7 +659,7 @@ const STAYS = [
     nights: 5,
     inn: "2027-02-07",
     out: "2027-02-12",
-    why: "D2–D6　梵蒂岡 2/8、競技場、龐貝 2/10、舊城 2/11",
+    why: "D2–D6　梵蒂岡 2/8、龐貝 2/9、競技場 2/10、舊城 2/11",
     apt: {
       name: "Prati 或 metro A 整套（4 人、2 房）",
       note: "落地坐定價計程車直達。2/12 轉佛羅倫斯，住太深的 Trastevere 搬箱會痛。問清：瞬熱熱水或 boiler 公升數、暖氣時段、電梯是否先走半層。",
@@ -787,7 +787,7 @@ const BUDGET_ROWS = [
   {
     group: "義大利交通",
     name: "Frecciarossa　羅馬⇄拿坡里＋三段北上　四人對號",
-    std: { twd: twd(45 * 3 * 5 + 22 * 5, "EUR"), note: "2 等 Super Economy。成人 3、小孩 1 估半價。2/10 羅馬⇄拿坡里、2/12 羅馬→佛羅倫斯、2/15 佛羅倫斯→威尼斯、2/17 威尼斯→米蘭。" },
+    std: { twd: twd(45 * 3 * 5 + 22 * 5, "EUR"), note: "2 等 Super Economy。成人 3、小孩 1 估半價。2/9 羅馬⇄拿坡里、2/12 羅馬→佛羅倫斯、2/15 佛羅倫斯→威尼斯、2/17 威尼斯→米蘭。" },
     high: { twd: twd(95 * 3 * 5 + 48 * 5, "EUR"), note: "Business。家庭意義不大，Standard 即可。" },
   },
   {
@@ -817,7 +817,7 @@ const BUDGET_ROWS = [
   {
     group: "門票",
     name: "梵蒂岡博物館＋競技場聯票",
-    std: { twd: twd(25 * 3 + 18 * 3 + 8 * 3, "EUR"), note: "官方。2/8 梵蒂岡週一、2/9 競技場。小孩未滿 18 常免費，仍占名額。" },
+    std: { twd: twd(25 * 3 + 18 * 3 + 8 * 3, "EUR"), note: "官方。2/8 梵蒂岡週一、2/10 競技場。小孩未滿 18 常免費，仍占名額。" },
     high: { twd: twd(75 * 4 + 45 * 4, "EUR"), note: "官方導覽／早場。不要第三方黃牛。" },
   },
   {
