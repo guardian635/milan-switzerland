@@ -81,7 +81,7 @@ const TASKS = [
   {
     id: "freccia", must: true, from: "2026-12-13", due: "2027-01-09", days: [4, 7, 10, 12],
     title: "Frecciarossa 五段",
-    body: "五班（12/14 查到的班次）：2/9 羅馬 09:20→拿坡里 10:33（FR 9505）、拿坡里 16:50→羅馬 18:00（FR 9660）；2/12 羅馬 10:05→佛羅倫斯 11:46（FR 9524）；2/15 佛羅倫斯 10:20→威尼斯 12:34（FR 9490）；2/17 威尼斯 10:48→米蘭 13:16（FR 9724）。訂 Business、Economy 票種，四人同車廂。未滿 15 歲查 Bimbi Gratis 家庭優惠。",
+    body: "2/9 來回已買（12/14）：羅馬 09:20→拿坡里 10:33（FR 9505，3 車包廂）、拿坡里 16:50→羅馬 18:00（FR 9660，2 車）。還要買三班：2/12 羅馬 10:05→佛羅倫斯 11:46（FR 9524）；2/15 佛羅倫斯 10:20→威尼斯 12:34（FR 9490）；2/17 威尼斯 10:48→米蘭 13:16（FR 9724）。訂 Business、Economy 票種，四人同車廂。未滿 15 歲查 Bimbi Gratis 家庭優惠。",
     url: "https://www.trenitalia.com/en.html", link: "trenitalia.com",
     premium: { name: "Business（優先選 Salottino 四人包廂）", rec: true, note: "座位寬、人少、行李好放。不要選 Area Silenzio 靜音車廂。" },
   },
@@ -317,12 +317,12 @@ const DAYS = [
     },
     slots: [
       { t: "08:40", title: "飯店出發", d: "計程車到 Termini 約 10 分，09:00 前到站。正常吃早餐，不用摸黑出門。" },
-      { t: "09:20", title: "Freccia 往拿坡里", d: "FR 9505，10:33 到 Napoli Centrale。Business 包廂。帶水、帽子、小孩的點心。大箱留羅馬。" },
+      { t: "09:20", title: "Freccia 往拿坡里", d: "已買。FR 9505，10:33 到 Napoli Centrale。3 車 Salottino 包廂，座位 3A、3B、4A、4B。票含 Termini 的 FrecciaClub 貴賓室。帶水、帽子、小孩的點心。大箱留羅馬。" },
       { t: "10:45", title: "車站叫一台計程車", d: "直達遺址入口。不走路去披薩店、不進老城。" },
       { t: "11:30", title: "龐貝遺址", d: "官方票。選一條線，約 2 時 45 分，不用趕。風大就縮短。小孩先吃點心墊著。" },
       { t: "14:15", title: "晚午餐", d: "遺址門口坐下來吃。不訂拿坡里名店。" },
       { t: "15:15", title: "計程車回拿坡里車站", d: "約 40 分，留塞車的時間。", buf: true },
-      { t: "16:50", title: "Freccia 回羅馬", d: "FR 9660，18:00 到 Termini。Economy 票可改一次，要在發車前改（14:55、15:50、17:25 都有）。" },
+      { t: "16:50", title: "Freccia 回羅馬", d: "已買。FR 9660，18:00 到 Termini。2 車 Business，座位 11A、11B、12A、12B。Economy 票要改只能在發車前改（14:55、15:50、17:25 都有）。" },
       { t: "18:05", title: "Termini 回飯店", d: "計程車約 10 分。簡單晚餐。明天競技場 08:40 入場。" },
       { t: "20:30", title: "早睡", d: "明天競技場，從飯店走路約 10 分就到。" },
     ],
