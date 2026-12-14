@@ -81,7 +81,7 @@ const TASKS = [
   {
     id: "freccia", must: true, from: "2026-12-13", due: "2027-01-09", days: [4, 7, 10, 12],
     title: "Frecciarossa 五段",
-    body: "五班（12/14 查到的班次）：2/9 羅馬 09:20→拿坡里 10:33（FR 9505）、拿坡里 16:40→羅馬 17:55（FR 9556）；2/12 羅馬 10:05→佛羅倫斯 11:46（FR 9524）；2/15 佛羅倫斯 10:20→威尼斯 12:34（FR 9490）；2/17 威尼斯 10:48→米蘭 13:16（FR 9724）。訂 Business，四人同車廂。2/9 那兩張買 Base。未滿 15 歲查 Bimbi Gratis 家庭優惠。",
+    body: "五班（12/14 查到的班次）：2/9 羅馬 09:20→拿坡里 10:33（FR 9505）、拿坡里 16:50→羅馬 18:00（FR 9660）；2/12 羅馬 10:05→佛羅倫斯 11:46（FR 9524）；2/15 佛羅倫斯 10:20→威尼斯 12:34（FR 9490）；2/17 威尼斯 10:48→米蘭 13:16（FR 9724）。訂 Business、Economy 票種，四人同車廂。未滿 15 歲查 Bimbi Gratis 家庭優惠。",
     url: "https://www.trenitalia.com/en.html", link: "trenitalia.com",
     premium: { name: "Business（優先選 Salottino 四人包廂）", rec: true, note: "座位寬、人少、行李好放。不要選 Area Silenzio 靜音車廂。" },
   },
@@ -304,7 +304,7 @@ const DAYS = [
     stay: "羅馬第 3 晚　2/9 週二　當晚回羅馬",
     cover: "photos/italy/pompeii.jpg",
     rent: { yes: false, label: "不自駕 · 計程車", reason: "火車到拿坡里車站只為轉車。出站叫一台計程車去遺址，看完直接回。禁止 Circumvesuviana。" },
-    hotel: { name: "續住羅馬", arrive: "16:40 Freccia，17:55 回到 Termini", checkIn: "已入住" },
+    hotel: { name: "續住羅馬", arrive: "16:50 Freccia，18:00 回到 Termini", checkIn: "已入住" },
     photos: [
       { src: "photos/italy/pompeii.jpg", cap: "龐貝，二月較空但風大" },
       { src: "photos/italy/frecciarossa.jpg", cap: "羅馬到拿坡里車站約 1 時 10 分，市區不進" },
@@ -322,8 +322,8 @@ const DAYS = [
       { t: "11:30", title: "龐貝遺址", d: "官方票。選一條線，約 2 時 45 分，不用趕。風大就縮短。小孩先吃點心墊著。" },
       { t: "14:15", title: "晚午餐", d: "遺址門口坐下來吃。不訂拿坡里名店。" },
       { t: "15:15", title: "計程車回拿坡里車站", d: "約 40 分，留塞車的時間。", buf: true },
-      { t: "16:40", title: "Freccia 回羅馬", d: "FR 9556，17:55 到 Termini。買 Base 票，提早結束就在 App 改成早一班（14:55、15:50 都有）。" },
-      { t: "18:00", title: "Termini 回飯店", d: "計程車約 10 分。簡單晚餐。明天競技場 08:40 入場。" },
+      { t: "16:50", title: "Freccia 回羅馬", d: "FR 9660，18:00 到 Termini。Economy 票可改一次，要在發車前改（14:55、15:50、17:25 都有）。" },
+      { t: "18:05", title: "Termini 回飯店", d: "計程車約 10 分。簡單晚餐。明天競技場 08:40 入場。" },
       { t: "20:30", title: "早睡", d: "明天競技場，從飯店走路約 10 分就到。" },
     ],
   },
