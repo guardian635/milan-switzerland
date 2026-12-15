@@ -681,7 +681,7 @@ const STAYS = [
       near: "Milano Centrale 車站旁，走路約 5–7 分。Serravalle 接駁和 Malpensa Express 都從 Centrale 出發。到杜奧莫坐 M3 四站，到 Montenapoleone 三站。感恩教堂計程車約 15 分。（時間是估的）",
       perks: "房型、間數、含不含早餐還沒登記，拿到確認信再補。",
       cancel: "還沒登記。",
-      estNight: 280, cur: "EUR",
+      total: 1181.46, cur: "EUR",
     },
     nights: 4,
     inn: "2027-02-17",
@@ -694,8 +694,9 @@ const STAYS = [
 const BUDGET_ROWS = [
   {
     group: "機票",
-    name: "開腳　華航去羅馬 ＋ 長榮回米蘭　3 成人＋1 兒童（估兒童 75%）",
-    est: { twd: 62000 * 3 + 46500, note: "兩段都訂好了，但實付金額還沒登記。這裡先用兩段單程經濟艙估，艙等不同差很多。" },
+    name: "開腳　華航去羅馬 ＋ 長榮回米蘭　3 成人＋1 兒童",
+    fixed: true,
+    est: { twd: 111055 * 2 + 121953 + 92588 + twd(1940.37 * 3 + 1487.16, "EUR"), note: "去程華航 CI75：成人 NT$111,055 × 2、NT$121,953 × 1，兒童 NT$92,588，共 NT$436,651。回程長榮 BR96：成人 € 1,940.37 × 3，兒童 € 1,487.16，共 € 7,308.27。" },
   },
   { group: "住宿", name: "羅馬 5 晚", stayId: "rome" },
   { group: "住宿", name: "佛羅倫斯 3 晚", stayId: "florence" },
@@ -764,23 +765,15 @@ function bookedOf(row) {
 }
 // 已訂的住宿用確認信的含稅總價，其餘都是估的。
 function rowFixed(row) {
-  return !!bookedOf(row);
+  return !!bookedOf(row) || !!row.fixed;
 }
 function rowAmount(row) {
   const bk = bookedOf(row);
   if (bk) return twd(bk.booked.total, bk.booked.cur);
-  if (row.stayId) {
-    const s = STAYS.find((x) => x.id === row.stayId);
-    return twd(s.booked.estNight * s.nights * PARTY.hotelRooms, s.booked.cur);
-  }
   return row.est.twd;
 }
 function rowNote(row) {
   const bk = bookedOf(row);
-  if (bk) return `${bk.booked.name}　${bk.booked.rooms} 間 × ${bk.nights} 晚，含稅 € ${bk.booked.total.toLocaleString("en-US")}`;
-  if (row.stayId) {
-    const s = STAYS.find((x) => x.id === row.stayId);
-    return `${s.booked.name}　已訂，但房價還沒登記。先按 ${PARTY.hotelRooms} 間 × ${s.nights} 晚 × 每間每晚 € ${s.booked.estNight} 估。`;
-  }
+  if (bk) return `${bk.booked.name}　${bk.booked.rooms ? `${bk.booked.rooms} 間 × ` : ""}${bk.nights} 晚，€ ${bk.booked.total.toLocaleString("en-US")}${bk.booked.rooms ? " 含稅" : "（間數和含不含稅還沒登記）"}`;
   return row.est.note;
 }

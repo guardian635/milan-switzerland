@@ -322,7 +322,7 @@
             <p><b>位置</b>　${k.near}</p>
             <p><b>優惠</b>　${k.perks}</p>
             <p><b>取消</b>　${k.cancel}</p>
-            ${k.total ? `<p class="price"><b>${nt(twd(k.total, k.cur))}</b>€ ${k.total.toLocaleString("en-US")} 含稅　·　${k.rooms} 間 × ${s.nights} 晚</p>` : `<p class="price">房價還沒登記，預算頁先按每間每晚 € ${k.estNight} 估。</p>`}
+            ${k.total ? `<p class="price"><b>${nt(twd(k.total, k.cur))}</b>€ ${k.total.toLocaleString("en-US")}${k.rooms ? ` 含稅　·　${k.rooms} 間 × ${s.nights} 晚` : `　·　${s.nights} 晚`}</p>` : `<p class="price">房價還沒登記。</p>`}
           </div>
         </div>
       </article>`;
@@ -367,7 +367,7 @@
         <p class="tag">已確定的金額</p>
         <h3>${nt(fixed)}</h3>
         <p>還是估的　${nt(total - fixed)}</p>
-        <p class="muted">已確定的是訂房確認信上的含稅總價</p>
+        <p class="muted">機票和四段住宿的實付金額</p>
       </article>`;
 
     $("#budget-bars").innerHTML = `
