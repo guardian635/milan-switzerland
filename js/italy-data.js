@@ -619,39 +619,6 @@ function money(amount, cur) {
   if (cur === "TWD") return local;
   return `${local}（約 NT$${twd(amount, cur).toLocaleString("zh-Hant")}）`;
 }
-function bookingApt(ss, checkin, checkout) {
-  const q = new URLSearchParams({
-    ss, checkin, checkout,
-    group_adults: String(PARTY.adults),
-    group_children: String(PARTY.children),
-    age: String(PARTY.childAge),
-    no_rooms: "1",
-    lang: "zh-tw",
-    selected_currency: "TWD",
-    nflt: "privacy_type=3",
-  });
-  return `https://www.booking.com/searchresults.zh-tw.html?${q}`;
-}
-function bookingHotelSearch(ss, checkin, checkout) {
-  const q = new URLSearchParams({
-    ss, checkin, checkout,
-    group_adults: String(PARTY.adults),
-    group_children: String(PARTY.children),
-    age: String(PARTY.childAge),
-    no_rooms: String(PARTY.hotelRooms),
-    lang: "zh-tw",
-    selected_currency: "TWD",
-  });
-  return `https://www.booking.com/searchresults.zh-tw.html?${q}`;
-}
-function airbnbSearch(place, checkin, checkout) {
-  const q = new URLSearchParams({
-    checkin, checkout,
-    adults: String(PARTY.adults),
-    children: String(PARTY.children),
-  });
-  return `https://www.airbnb.com.tw/s/${encodeURIComponent(place)}/homes?${q}`;
-}
 
 const STAYS = [
   {
@@ -670,24 +637,6 @@ const STAYS = [
     inn: "2027-02-07",
     out: "2027-02-12",
     why: "D2–D6　梵蒂岡 2/8、龐貝 2/9、競技場 2/10、舊城 2/11",
-    apt: {
-      name: "Prati 或 metro A 整套（4 人、2 房）",
-      note: "落地坐定價計程車直達。2/12 轉佛羅倫斯，住太深的 Trastevere 搬箱會痛。問清：瞬熱熱水或 boiler 公升數、暖氣時段、電梯是否先走半層。",
-      night: 280, cur: "EUR",
-      search: "Rome Prati",
-    },
-    hotel3: {
-      name: "4 星 × 2 間",
-      note: "西班牙階梯一帶兩間會很貴。",
-      night: 250, cur: "EUR",
-    },
-    high: {
-      name: "Hassler／Hotel de Russie × 家庭套房",
-      must: true,
-      note: "三人加小孩問一間家庭套房，或兩間連通。",
-      night: 1200, cur: "EUR",
-      aptNight: 650, aptCur: "EUR",
-    },
   },
   {
     id: "florence",
@@ -705,24 +654,6 @@ const STAYS = [
     inn: "2027-02-12",
     out: "2027-02-15",
     why: "D7–D9　烏菲茲 2/13、大衛 2/14",
-    apt: {
-      name: "Oltrarno 或 SMN 步行 10 分整套（4 人、2 房）",
-      note: "有廚房。Oltrarno 過河叫計程車（可進 ZTL）。同樣問熱水、暖氣、電梯。",
-      night: 250, cur: "EUR",
-      search: "Florence Oltrarno",
-    },
-    hotel3: {
-      name: "4 星 × 2 間",
-      note: "兩間加總通常比整套貴。",
-      night: 210, cur: "EUR",
-    },
-    high: {
-      name: "Portrait Firenze／Hotel Savoy × 家庭套房",
-      must: true,
-      note: "問一間家庭套房或兩間連通。",
-      night: 950, cur: "EUR",
-      aptNight: 560, aptCur: "EUR",
-    },
   },
   {
     id: "venice",
@@ -740,24 +671,6 @@ const STAYS = [
     inn: "2027-02-15",
     out: "2027-02-17",
     why: "D10–D11　嘉年華後的水城",
-    apt: {
-      name: "運河整套公寓（2 房／4 人）",
-      note: "嘉年華已過，較好訂。最近碼頭 5 分內（進出帶箱時現場叫水上計程車）、盡量有電梯且不要先走半層。問熱水 boiler 與暖氣時段。",
-      night: 280, cur: "EUR",
-      search: "Venice Cannaregio",
-    },
-    hotel3: {
-      name: "4 星 × 2 間",
-      note: "兩間通常比整套貴。",
-      night: 280, cur: "EUR",
-    },
-    high: {
-      name: "Gritti／Danieli 家庭套房或 palazzo 整層",
-      must: true,
-      note: "問家庭套房，不必兩間。",
-      night: 1400, cur: "EUR",
-      aptNight: 800, aptCur: "EUR",
-    },
   },
   {
     id: "milan",
@@ -768,52 +681,21 @@ const STAYS = [
       near: "Milano Centrale 車站旁，走路約 5–7 分。Serravalle 接駁和 Malpensa Express 都從 Centrale 出發。到杜奧莫坐 M3 四站，到 Montenapoleone 三站。感恩教堂計程車約 15 分。（時間是估的）",
       perks: "房型、間數、含不含早餐還沒登記，拿到確認信再補。",
       cancel: "還沒登記。",
+      estNight: 280, cur: "EUR",
     },
     nights: 4,
     inn: "2027-02-17",
     out: "2027-02-21",
     why: "D12–D15　最後的晚餐、Serravalle、金四角、2/21 早飛",
-    apt: {
-      name: "杜奧莫／Montenapoleone 整套（2 房／4 人）",
-      note: "最後才逛街，袋子隔天托運。2/21 06:50 一台計程車或 Free Now 去 MXP。不要訂太靠 Navigli。",
-      night: 260, cur: "EUR",
-      search: "Milan Duomo",
-    },
-    hotel3: {
-      name: "4 星 × 2 間",
-      note: "Spadari／NH 等級。兩間加總通常比整套貴。",
-      night: 220, cur: "EUR",
-    },
-    high: {
-      name: "Park Hyatt × 家庭套房　或　杜奧莫景觀整層",
-      must: true,
-      note: "金四角旁邊。問一間家庭套房。",
-      night: 1200, cur: "EUR",
-      aptNight: 620, aptCur: "EUR",
-    },
   },
 ];
 
-
-function aptTotal(stay) {
-  return twd(stay.apt.night * stay.nights, stay.apt.cur);
-}
-function hotel3Total(stay) {
-  return twd(stay.hotel3.night * stay.nights * PARTY.hotelRooms, stay.hotel3.cur);
-}
-function highHotelTotal(stay) {
-  return twd(stay.high.night * stay.nights * PARTY.hotelRooms, stay.high.cur);
-}
-function highAptTotal(stay) {
-  return twd((stay.high.aptNight || stay.high.night) * stay.nights, stay.high.aptCur || stay.high.cur);
-}
 
 const BUDGET_ROWS = [
   {
     group: "機票",
     name: "開腳　華航去羅馬 ＋ 長榮回米蘭　3 成人＋1 兒童（估兒童 75%）",
-    std: { twd: 62000 * 3 + 46500, note: "兩段單程經濟艙估。2/6 大年初一去程仍旺。" },
-    high: { twd: (121636 + 69833) * 3 + Math.round((121636 + 69833) * 0.75), note: "你查的商務：去程羅馬 121,636＋回程米蘭 1,939.81€（約 69,833）。合計約 191,469／成人。小孩先按 75%。" },
+    est: { twd: 62000 * 3 + 46500, note: "兩段都訂好了，但實付金額還沒登記。這裡先用兩段單程經濟艙估，艙等不同差很多。" },
   },
   { group: "住宿", name: "羅馬 5 晚", stayId: "rome" },
   { group: "住宿", name: "佛羅倫斯 3 晚", stayId: "florence" },
@@ -822,68 +704,57 @@ const BUDGET_ROWS = [
   {
     group: "義大利交通",
     name: "Frecciarossa　羅馬⇄拿坡里＋三段北上　四人對號",
-    std: { twd: twd(45 * 3 * 5 + 22 * 5, "EUR"), note: "2 等 Super Economy。成人 3、小孩 1 估半價。2/9 羅馬⇄拿坡里、2/12 羅馬→佛羅倫斯、2/15 佛羅倫斯→威尼斯、2/17 威尼斯→米蘭。" },
-    high: { twd: twd(95 * 3 * 5 + 48 * 5, "EUR"), note: "Business。家庭意義不大，Standard 即可。" },
+    est: { twd: twd(377.4 + (60 * 3 + 30) * 3, "EUR"), note: "Business、Economy 票種。2/9 羅馬⇄拿坡里來回已買，實付 € 377.40（選位費有沒有另外收沒確認）。剩三段還沒買，照已買的票價估每段成人 € 60、小孩 € 30。" },
   },
   {
     group: "義大利交通",
     name: "城內計程車、拿坡里⇄龐貝、MXP、威尼斯水上計程車",
-    std: { twd: twd(20 * 4 + 150 + 110 + 120 * 2, "EUR"), note: "四人一台白計程車。短程約 4 趟、拿坡里車站⇄龐貝來回約 €150（定價約 €70 單程另加過路費）、MXP 一台 €110、威尼斯進出各一艘 €120。" },
-    high: { twd: twd(35 * 6 + 200 + 150 + 160 * 2, "EUR"), note: "改 Uber Black、龐貝包車等候。通常比白計程車貴。" },
+    est: { twd: twd(20 * 4 + 150 + 110 + 120 * 2, "EUR"), note: "四人一台白計程車。短程約 4 趟、拿坡里車站⇄龐貝來回約 €150（定價約 €70 單程另加過路費）、MXP 一台 €110、威尼斯進出各一艘 €120。" },
   },
   {
     group: "義大利交通",
     name: "FCO 計程車、vaporetto 單程、羅馬地鐵、Outlet 接駁",
-    std: { twd: twd(60 + 9.5 * 4 + 18 * 4 + 25 * 3 + 12, "EUR"), note: "FCO 定價計程車一台約 €60、威尼斯單程票 €9.50 × 4、羅馬交通、Serravalle 接駁。2/21 改計程車，不計這列。" },
-    high: { twd: twd(55 + 45 * 4 + 40 * 4 + 80, "EUR"), note: "FCO 定價計程車一台＋Outlet 私人車" },
+    est: { twd: twd(60 + 9.5 * 4 + 18 * 4 + 25 * 3 + 12, "EUR"), note: "FCO 定價計程車一台約 €60、威尼斯單程票 €9.50 × 4、羅馬交通、Serravalle 接駁。2/21 改計程車，不計這列。" },
   },
   {
     group: "門票",
     name: "威尼斯總督宮＋聖馬可大教堂",
-    std: { twd: twd(30 * 3 + 15 + 10 * 4, "EUR"), note: "總督宮兒童先按一張半票。大教堂只買本體，€10 × 4，兒童票價未確認先算全票。" },
-    high: { twd: twd(85 * 4, "EUR"), note: "含導覽。舞會不排。" },
+    est: { twd: twd(30 * 3 + 15 + 10 * 4, "EUR"), note: "總督宮兒童先按一張半票。大教堂只買本體，€10 × 4，兒童票價未確認先算全票。" },
   },
   {
     group: "門票",
     name: "烏菲茲＋學院（大衛）",
-    std: { twd: twd(29 * 3 + 20 * 3, "EUR"), note: "官方提前票。未滿 18 常免費但仍要預約。兩館不要同一天。" },
-    high: { twd: twd(70 * 4, "EUR"), note: "官方小團導覽。Vasari 走廊另計、二月不一定開。" },
+    est: { twd: twd(29 * 3 + 20 * 3, "EUR"), note: "官方提前票。未滿 18 常免費但仍要預約。兩館不要同一天。" },
   },
   {
     group: "門票",
     name: "梵蒂岡博物館＋競技場聯票",
-    std: { twd: twd(25 * 3 + 18 * 3 + 8 * 3, "EUR"), note: "官方。2/8 梵蒂岡週一、2/10 競技場。小孩未滿 18 常免費，仍占名額。" },
-    high: { twd: twd(75 * 4 + 45 * 4, "EUR"), note: "官方導覽／早場。不要第三方黃牛。" },
+    est: { twd: twd(25 * 3 + 18 * 3 + 8 * 3, "EUR"), note: "梵蒂岡 2/8 已訂，全票 3 張、4 歲免費，實付還沒登記，先按每張 € 25。競技場 2/10 聯票 € 18 × 3 加預約費，嚮導費沒算進來。" },
   },
   {
     group: "門票",
     name: "龐貝遺址",
-    std: { twd: twd(18 * 3, "EUR"), note: "官方 pompeiisites.org。成人約 €18，未滿 18 常免費仍要預約。計程車已列在交通。" },
-    high: { twd: twd(55 * 4, "EUR"), note: "官方導覽。" },
+    est: { twd: twd(18 * 3, "EUR"), note: "官方 pompeiisites.org。成人約 €18，未滿 18 常免費仍要預約。計程車已列在交通。" },
   },
   {
     group: "門票",
     name: "最後的晚餐＋米蘭大教堂屋頂＋聖天使堡",
-    std: { twd: twd(15 * 3 + 20 * 4 + 16 * 3, "EUR"), note: "Cenacolo 未滿 18 免費仍要預約，四人同一場。屋頂選電梯。" },
-    high: { twd: twd(15 * 3 + 45 * 4 + 30 * 4, "EUR"), note: "加導覽／快速通道" },
+    est: { twd: twd(15 * 3 + 20 * 4 + 16 * 3, "EUR"), note: "最後的晚餐 2/18 官方導覽場已訂，實付還沒登記，先按每張 € 15。大教堂屋頂選電梯。" },
   },
   {
     group: "住宿",
     name: "城市稅（入住時另收現金或刷卡）",
-    std: { twd: twd(10 * 3 * 5 + 6 * 3 * 4, "EUR"), note: "佛羅倫斯和威尼斯的城市稅已含在訂房總價裡。羅馬五星估每位成人每晚 €10、米蘭估 €6，入住時另收。小孩多半免。" },
-    high: { twd: twd(10 * 3 * 5 + 8 * 3 * 3 + 5 * 3 * 2 + 10 * 3 * 4, "EUR"), note: "估。五星每位成人每晚約 €5–10。" },
+    est: { twd: twd(10 * 3 * 5 + 6 * 3 * 4, "EUR"), note: "佛羅倫斯和威尼斯的城市稅已含在訂房總價裡。羅馬五星估每位成人每晚 €10、米蘭估 €6，入住時另收。小孩多半免。" },
   },
   {
     group: "餐食",
     name: "14 晚餐食",
-    std: { twd: 98000, note: "四人。佛羅倫斯、威尼斯房價含早餐，羅馬不含。普通晚餐，不另排情人節套餐。" },
-    high: { twd: 240000, note: "幾乎每餐餐廳。" },
+    est: { twd: 98000, note: "四人。佛羅倫斯、威尼斯房價含早餐，羅馬不含。普通晚餐，不另排情人節套餐。" },
   },
   {
     group: "其他",
     name: "保險、SIM、雜支、緩衝、退稅",
-    std: { twd: 22000, note: "四人旅平險＋一張歐遊卡。Outlet 購物另計，不列入。" },
-    high: { twd: 60000, note: "取消險＋行李運送" },
+    est: { twd: 22000, note: "四人旅平險＋一張歐遊卡。Outlet 購物另計，不列入。" },
   },
 ];
 
@@ -891,36 +762,25 @@ function bookedOf(row) {
   const s = row.stayId && STAYS.find((x) => x.id === row.stayId);
   return s && s.booked && s.booked.total ? s : null;
 }
-function rowStd(row) {
+// 已訂的住宿用確認信的含稅總價，其餘都是估的。
+function rowFixed(row) {
+  return !!bookedOf(row);
+}
+function rowAmount(row) {
   const bk = bookedOf(row);
   if (bk) return twd(bk.booked.total, bk.booked.cur);
-  if (row.stayId) return aptTotal(STAYS.find((s) => s.id === row.stayId));
-  return row.std.twd;
-}
-function rowHigh(row) {
-  const bk = bookedOf(row);
-  if (bk) return twd(bk.booked.total, bk.booked.cur);
-  if (row.stayId) return highHotelTotal(STAYS.find((s) => s.id === row.stayId));
-  return row.high.twd;
-}
-function bookedNote(s) {
-  return `已訂：${s.booked.name}　${s.booked.rooms} 間 × ${s.nights} 晚，含稅 € ${s.booked.total.toLocaleString("en-US")}`;
-}
-function rowStdNote(row) {
-  const bk = bookedOf(row);
-  if (bk) return bookedNote(bk);
   if (row.stayId) {
     const s = STAYS.find((x) => x.id === row.stayId);
-    return `${s.apt.name}　${s.nights} 晚 × ${money(s.apt.night, s.apt.cur).split("（")[0].trim()}／套`;
+    return twd(s.booked.estNight * s.nights * PARTY.hotelRooms, s.booked.cur);
   }
-  return row.std.note;
+  return row.est.twd;
 }
-function rowHighNote(row) {
+function rowNote(row) {
   const bk = bookedOf(row);
-  if (bk) return bookedNote(bk);
+  if (bk) return `${bk.booked.name}　${bk.booked.rooms} 間 × ${bk.nights} 晚，含稅 € ${bk.booked.total.toLocaleString("en-US")}`;
   if (row.stayId) {
     const s = STAYS.find((x) => x.id === row.stayId);
-    return `${s.high.name}　${s.nights} 晚 × ${PARTY.hotelRooms} 間 × ${money(s.high.night, s.high.cur).split("（")[0].trim()}`;
+    return `${s.booked.name}　已訂，但房價還沒登記。先按 ${PARTY.hotelRooms} 間 × ${s.nights} 晚 × 每間每晚 € ${s.booked.estNight} 估。`;
   }
-  return row.high.note;
+  return row.est.note;
 }

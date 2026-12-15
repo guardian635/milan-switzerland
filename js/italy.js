@@ -305,11 +305,9 @@
   // ── 住宿 ──
   function renderStays() {
     $("#hotel-list").innerHTML = STAYS.map((s) => {
-      const apt = aptTotal(s), h2 = hotel3Total(s), hi = highHotelTotal(s), hiApt = highAptTotal(s);
       const a = noon(s.inn), b = noon(s.out);
-      if (s.booked) {
-        const k = s.booked;
-        return `
+      const k = s.booked;
+      return `
       <article class="stay c-${s.id}">
         <header>
           <div>
@@ -324,48 +322,7 @@
             <p><b>位置</b>　${k.near}</p>
             <p><b>優惠</b>　${k.perks}</p>
             <p><b>取消</b>　${k.cancel}</p>
-            ${k.total ? `<p class="price"><b>${nt(twd(k.total, k.cur))}</b>€ ${k.total.toLocaleString("en-US")} 含稅　·　${k.rooms} 間 × ${s.nights} 晚</p>` : `<p class="price">房價還沒登記，預算頁先用估的。</p>`}
-          </div>
-        </div>
-      </article>`;
-      }
-      return `
-      <article class="stay c-${s.id}">
-        <header>
-          <div>
-            <h3>${s.place}</h3>
-            <p>${s.why}</p>
-          </div>
-          <p class="stay-dates"><b>${md(a)} – ${md(b)}</b>${s.nights} 晚</p>
-        </header>
-        <div class="stay-opts">
-          <div class="opt pick">
-            <p class="tag">建議　·　整套公寓</p>
-            <h4>${s.apt.name}</h4>
-            <p>${s.apt.note}</p>
-            <p class="price"><b>${nt(apt)}</b>${s.nights} 晚　·　每晚約 € ${s.apt.night}</p>
-            <div class="btns">
-              <a class="btn small" href="${bookingApt(s.apt.search, s.inn, s.out)}" target="_blank" rel="noopener">Booking 整套</a>
-              <a class="btn small ghost" href="${airbnbSearch(s.apt.search, s.inn, s.out)}" target="_blank" rel="noopener">Airbnb</a>
-            </div>
-          </div>
-          <div class="opt">
-            <p class="tag">對照　·　飯店 ${PARTY.hotelRooms} 間</p>
-            <h4>${s.hotel3.name}</h4>
-            <p>${s.hotel3.note}</p>
-            <p class="price"><b>${nt(h2)}</b>比整套多 ${nt(h2 - apt)}</p>
-            <div class="btns">
-              <a class="btn small ghost" href="${bookingHotelSearch(s.place, s.inn, s.out)}" target="_blank" rel="noopener">Booking ${PARTY.hotelRooms} 間</a>
-            </div>
-          </div>
-          <div class="opt">
-            <p class="tag">最高等</p>
-            <h4>${s.high.name}</h4>
-            <p>${s.high.note}</p>
-            <p class="price"><b>${nt(hi)}</b>${PARTY.hotelRooms} 間　·　豪華整套約 ${nt(hiApt)}</p>
-            <div class="btns">
-              <a class="btn small ghost" href="${bookingHotelSearch(s.place, s.inn, s.out)}" target="_blank" rel="noopener">Booking 搜尋</a>
-            </div>
+            ${k.total ? `<p class="price"><b>${nt(twd(k.total, k.cur))}</b>€ ${k.total.toLocaleString("en-US")} 含稅　·　${k.rooms} 間 × ${s.nights} 晚</p>` : `<p class="price">房價還沒登記，預算頁先按每間每晚 € ${k.estNight} 估。</p>`}
           </div>
         </div>
       </article>`;
@@ -389,49 +346,47 @@
   // ── 預算 ──
   function renderBudget() {
     const groups = [];
-    let std = 0, high = 0;
+    let total = 0, fixed = 0;
     BUDGET_ROWS.forEach((row) => {
-      const s = rowStd(row), h = rowHigh(row);
-      std += s; high += h;
+      const v = rowAmount(row), ok = rowFixed(row);
+      total += v;
+      if (ok) fixed += v;
       let g = groups.find((x) => x.name === row.group);
-      if (!g) { g = { name: row.group, std: 0, high: 0, rows: [] }; groups.push(g); }
-      g.std += s; g.high += h; g.rows.push({ row, s, h });
+      if (!g) { g = { name: row.group, sum: 0, rows: [] }; groups.push(g); }
+      g.sum += v; g.rows.push({ row, v, ok });
     });
 
     $("#budget-summary").innerHTML = `
-      <article>
-        <p class="tag">普通</p>
-        <h3>${nt(std)}</h3>
-        <p>每人約 ${nt(std / PARTY.size)}</p>
-        <p class="muted">經濟艙、Freccia 2 等、整套公寓</p>
+      <article class="total">
+        <p class="tag">四人合計</p>
+        <h3>${nt(total)}</h3>
+        <p>每人約 ${nt(total / PARTY.size)}</p>
+        <p class="muted">不含購物</p>
       </article>
-      <article class="high">
-        <p class="tag">全部最高等</p>
-        <h3>${nt(high)}</h3>
-        <p>每人約 ${nt(high / PARTY.size)}</p>
-        <p class="muted">商務艙拆票、Freccia Business、五星 ${PARTY.hotelRooms} 間</p>
+      <article>
+        <p class="tag">已確定的金額</p>
+        <h3>${nt(fixed)}</h3>
+        <p>還是估的　${nt(total - fixed)}</p>
+        <p class="muted">已確定的是訂房確認信上的含稅總價</p>
       </article>`;
 
-    const bar = (label, key, total) => `
+    $("#budget-bars").innerHTML = `
       <div class="bbar">
-        <p><b>${label}</b><span>${nt(total)}</span></p>
         <div class="bbar-track">${groups.map((g, i) =>
-          `<i class="g${i}" style="flex:${g[key] / total}" title="${g.name} ${nt(g[key])}"></i>`).join("")}</div>
-      </div>`;
-    $("#budget-bars").innerHTML = bar("普通", "std", std) + bar("最高等", "high", high) + `
+          `<i class="g${i}" style="flex:${g.sum / total}" title="${g.name} ${nt(g.sum)}"></i>`).join("")}</div>
+      </div>
       <ul class="legend">${groups.map((g, i) => `
-        <li><i class="g${i}"></i><b>${g.name}</b><span>${nt(g.std)}　／　${nt(g.high)}</span></li>`).join("")}</ul>`;
+        <li><i class="g${i}"></i><b>${g.name}</b><span>${nt(g.sum)}　·　${Math.round((g.sum / total) * 100)}%</span></li>`).join("")}</ul>`;
 
     $("#budget-body").innerHTML = groups.map((g) => `
-      <tr class="grp"><th>${g.name}</th><th>${nt(g.std)}</th><th>${nt(g.high)}</th></tr>
-      ${g.rows.map(({ row, s, h }) => `<tr>
+      <tr class="grp"><th>${g.name}</th><th>${nt(g.sum)}</th></tr>
+      ${g.rows.map(({ row, v, ok }) => `<tr>
         <td>${row.name}</td>
-        <td><b>${nt(s)}</b><span class="sub">${rowStdNote(row)}</span></td>
-        <td><b>${nt(h)}</b><span class="sub">${rowHighNote(row)}</span></td>
+        <td><b>${nt(v)}</b><i class="st${ok ? " ok" : ""}">${ok ? "已訂" : "估"}</i><span class="sub">${rowNote(row)}</span></td>
       </tr>`).join("")}`).join("");
     $("#budget-foot").innerHTML = `
-      <tr><th>四人合計</th><th>${nt(std)}</th><th>${nt(high)}</th></tr>
-      <tr><th>每人</th><th>${nt(std / PARTY.size)}</th><th>${nt(high / PARTY.size)}</th></tr>`;
+      <tr><th>四人合計</th><th>${nt(total)}</th></tr>
+      <tr><th>每人</th><th>${nt(total / PARTY.size)}</th></tr>`;
   }
 
   // ── 清單 ──
