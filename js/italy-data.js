@@ -679,7 +679,7 @@ const STAYS = [
       name: "Hilton Milan",
       addr: "Via Luigi Galvani 12, 20124 Milano",
       near: "Milano Centrale 車站旁，走路約 5–7 分。Serravalle 接駁和 Malpensa Express 都從 Centrale 出發。到杜奧莫坐 M3 四站，到 Montenapoleone 三站。感恩教堂計程車約 15 分。（時間是估的）",
-      perks: "房型、間數、含不含早餐還沒登記，拿到確認信再補。",
+      perks: "Hilton Honors 金卡：會員和同房一位登記住客每天歐陸式早餐、視房況升等、多 80% 點數。要直接跟 Hilton 訂才算，第二間房有沒有早餐要問飯店。房型、間數還沒登記。",
       cancel: "還沒登記。",
       total: 1181.46, cur: "EUR",
     },
