@@ -73,9 +73,9 @@ const TASKS = [
     premium: { name: "官方早場", rec: false, note: "2/8 上午已售完。" },
   },
   {
-    id: "uffizi", must: true, from: "2026-12-20", due: "2027-01-16", days: [8, 9],
+    id: "uffizi", must: true, from: "2026-12-14", due: "2027-01-16", days: [8, 9],
     title: "烏菲茲 2/13（六）＋學院 2/14（日）",
-    body: "2027 年的票還沒開賣（12/10 查），官方沒有公布日期，「12/20 起」是估的，每週看一次。兩館是不同網站：烏菲茲選「GLI UFFIZI - INGRESSO」（不是 SCUOLE）；學院從 galleriaaccademiafirenze.it 點進 B-ticket，買單館票，不買 48／72 小時聯票。各訂 3 張 Intero 加 1 張 18 歲以下 Gratuito，同一筆訂單、最早場。",
+    body: "烏菲茲 2027 年的票 12/14 起開賣，在 tickets.uffizi.it 買。提前買的全票 2027 年是 € 30；未滿 18 歲不分國籍免費，入場看護照。學院的票要另外查有沒有開賣。兩館是不同網站：烏菲茲選「GLI UFFIZI - INGRESSO」（不是 SCUOLE）；學院從 galleriaaccademiafirenze.it 點進 B-ticket，買單館票，不買 48／72 小時聯票。各訂 3 張 Intero 加 1 張 18 歲以下 Gratuito，同一筆訂單、最早場。",
     url: "https://www.uffizi.it/en/tickets", link: "uffizi.it",
   },
   {
@@ -731,7 +731,7 @@ const BUDGET_ROWS = [
   {
     group: "門票",
     name: "烏菲茲＋學院（大衛）",
-    est: { twd: twd(29 * 3 + 20 * 3, "EUR"), note: "官方提前票。未滿 18 常免費但仍要預約。兩館不要同一天。" },
+    est: { twd: twd(30 * 3 + 20 * 3, "EUR"), note: "烏菲茲 2027 年提前票 € 30 × 3，4 歲免費。學院按 € 20 × 3 估。兩館不要同一天。" },
   },
   {
     group: "門票",
